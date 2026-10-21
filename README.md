@@ -87,6 +87,30 @@ response, the Claude skill names, the MCP install command, and all four FAQ
 answers.
 
 
+## SEO
+
+| What | Where |
+| --- | --- |
+| `robots.txt` | Allows everything, disallows `/api/`, points to the sitemap |
+| `sitemap.xml` | All seven pages with `lastmod`, `changefreq`, `priority` |
+| Canonicals | `www` absolute URL per page; apex 308-redirects to `www` |
+| Titles / descriptions | Unique per page, titles ≤60 chars, descriptions ≤160 |
+| Open Graph / Twitter | `summary_large_image` + `/assets/og.png` (1200×630) |
+| Structured data | Organization + WebSite + SoftwareApplication on `/`, FAQPage on `/faq` |
+| `404.html` | Custom, `noindex, follow`, no canonical. Vercel serves it automatically |
+
+**`assets/og.png` is generated, not hand-drawn.** The source template is a
+throwaway HTML file rendered headless at 1200×630. If the headline or branding
+changes, the card has to be re-rendered — it will not update itself.
+
+**The FAQPage structured data mirrors the page's placeholder answers**, which
+means strings beginning "Placeholder." are eligible to appear in Google rich
+results. Rewrite the four FAQ answers before requesting indexing.
+
+Adding a page means: a `<head>` block (title, description, canonical, OG,
+pixel), an entry in `sitemap.xml`, and the header/footer chrome — same
+duplication caveat as elsewhere.
+
 ## Analytics
 
 The Meta Pixel (`1825568108268829`) is on all seven pages. The loader sits at the
