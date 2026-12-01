@@ -81,10 +81,14 @@ everywhere. A pointer click on a hover device only opens, never toggles, or the
 hover that just opened it would be undone; keyboard activation (`event.detail
 === 0`) still toggles properly.
 
-**Everything user-facing is placeholder copy.** Before launch, replace the monitor
-rail numbers, every `beta`/`alpha`/`soon` chip, the API routes and sample
-response, the Claude skill names, the MCP install command, and all four FAQ
-answers.
+**The monitor rail on the home page is an illustrative mockup**, labelled
+"illustrative example, not live data". Its numbers are invented and the domains
+are `example.com` / `example.io` (reserved for documentation). Replace with real
+output when there is some, or the label has to stay.
+
+**Still needs your facts:** actual monitoring coverage (how many blacklists,
+which seed networks), real placement figures, beta timing, and pricing. The copy
+currently claims none of these rather than inventing them.
 
 
 ## SEO
@@ -103,9 +107,9 @@ answers.
 throwaway HTML file rendered headless at 1200×630. If the headline or branding
 changes, the card has to be re-rendered — it will not update itself.
 
-**The FAQPage structured data mirrors the page's placeholder answers**, which
-means strings beginning "Placeholder." are eligible to appear in Google rich
-results. Rewrite the four FAQ answers before requesting indexing.
+**The FAQPage structured data is generated from the rendered `<summary>`/`<p>`
+pairs**, so it must be regenerated whenever an answer changes — editing the
+answer alone leaves the JSON-LD stale, and Google would serve the old text.
 
 Adding a page means: a `<head>` block (title, description, canonical, OG,
 pixel), an entry in `sitemap.xml`, and the header/footer chrome — same
