@@ -179,6 +179,11 @@ a { color: inherit; }
 
 .tab:focus-visible { outline: 1px solid var(--green-dim); outline-offset: -2px; }
 
+.tab.is-active {
+  color: var(--text);
+  border-bottom-color: var(--green);
+}
+
 .chev { font-size: 11px; transition: transform .15s ease; }
 .tab[aria-expanded="true"] .chev { transform: rotate(180deg); }
 
@@ -187,7 +192,7 @@ a { color: inherit; }
 
 .dropdown {
   position: absolute;
-  top: calc(100% + 6px);
+  top: 100%;
   right: 0;
   z-index: 5;
   min-width: 15rem;
@@ -721,6 +726,71 @@ main {
 .faq details[open] summary { margin-bottom: 10px; }
 .faq p { margin: 0; color: var(--dim); font-size: 13px; }
 
+/* ── join / opt-in page ── */
+
+.join { padding: 72px 0 40px; }
+
+.join-inner {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 40px 34px 44px;
+  border: 1px solid var(--line-lit);
+  background:
+    radial-gradient(40rem 20rem at 50% 120%, rgba(74, 222, 128, 0.1), transparent 70%),
+    var(--panel);
+  text-align: center;
+}
+
+.join-inner h1 {
+  margin: 10px 0 0;
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.join-inner .section-sub { margin: 12px auto 0; }
+.join-inner .form { margin: 26px auto 0; text-align: left; }
+
+.join-h {
+  margin: 34px 0 12px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.join-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  font-size: 13px;
+  color: var(--dim);
+}
+
+.join-steps li {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.join-steps li:last-child { border-bottom: 0; }
+.join-num { color: var(--green); font-weight: 700; flex: 0 0 auto; }
+.join-steps a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line-lit); }
+.join-steps a:hover { color: var(--green); border-bottom-color: var(--green-dim); }
+
+.join-foot { margin: 26px 0 0; font-size: 12.5px; color: var(--dim); }
+.join-foot a { color: var(--green); text-decoration: none; }
+.join-foot a:hover { text-decoration: underline; }
+
+@media (max-width: 620px) {
+  .join { padding-top: 40px; }
+  .join-inner { padding: 28px 18px 32px; }
+}
+
 /* ── footer ── */
 
 .footer {
@@ -730,34 +800,57 @@ main {
   border-top: 1px solid var(--line);
 }
 
+/* one row: wordmark · links · copyright */
 .footer-bar {
   width: 100%;
-  padding: 22px 34px;
+  padding: 13px 34px;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: wrap;           /* never overflow; it folds instead */
+  align-items: center;
   justify-content: space-between;
-  gap: 14px 28px;
+  gap: 10px 26px;
   font-size: 12.5px;
-}
-
-.footer-bar a {
   color: var(--dim);
-  text-decoration: none;
-  transition: color .15s ease;
 }
 
-.footer-bar a:hover { color: var(--green); }
-
-.footer-meta-row {
-  width: 100%;
-  padding: 0 34px 30px;
+.footer-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 12px;
-  color: var(--dim);
+  gap: 4px 0;               /* spacing comes from the separators below */
+}
+
+.footer-links a {
+  color: #9ab0a5;           /* 8.6:1 on the page background, up from 4.9:1 */
+  text-decoration: none;
+  white-space: nowrap;      /* "what we monitor" must not break mid-phrase */
+  letter-spacing: 0.015em;
+  transition: color .15s ease;
+}
+
+.footer-links a:hover { color: var(--green); }
+
+/* Multi-word lowercase links separated only by whitespace read as one run-on
+   string, so each pair gets a visible divider. */
+.footer-links a:not(:last-child)::after {
+  content: "·";
+  display: inline-block;
+  margin: 0 16px;
+  color: #4a6155;
+  pointer-events: none;
+}
+
+.footer .brand-name { font-size: 12.5px; white-space: nowrap; }
+.footer-meta { white-space: nowrap; }
+
+/* Mid widths: tighten both bands rather than dropping the tabs early.
+   The nav needs ~1154px at full padding, which left an overflow window
+   between the tabs breakpoint (1080px) and that width. */
+@media (max-width: 1320px) {
+  .nav { padding-left: 24px; padding-right: 24px; gap: 14px; }
+  .tab { padding-left: 11px; padding-right: 11px; }
+  .footer-bar { padding-left: 24px; padding-right: 24px; gap: 10px 18px; }
+  .footer-links a:not(:last-child)::after { margin: 0 11px; }
 }
 
 /* ── responsive ── */
@@ -787,9 +880,13 @@ main {
   .submit { flex: 1 1 100%; border-left: 0; border-top: 1px solid var(--green-dim); }
   .section { padding-top: 56px; }
   .nav { padding-left: 16px; padding-right: 16px; }
-  .footer-bar { justify-content: flex-start; gap: 12px 20px; padding-left: 16px; padding-right: 16px; }
-  .footer-meta-row { padding-left: 16px; padding-right: 16px; }
-  .footer-meta-row { flex-direction: column; align-items: flex-start; }
+  .footer-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px;
+  }
+  .footer-links a:not(:last-child)::after { margin: 0 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

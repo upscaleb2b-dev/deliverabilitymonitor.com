@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# POST-only waitlist endpoint; nothing to crawl
+Disallow: /api/
+
+Sitemap: https://www.deliverabilitymonitor.com/sitemap.xml

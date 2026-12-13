@@ -42,23 +42,92 @@ the letter by editing the path.
 
 ## Page structure
 
-| Section | `#id` | Notes |
+Multi-page static site. Tabs in the header are real pages, not anchors, so the
+home page stays short.
+
+| Path | File | Contents |
 | --- | --- | --- |
-| Hero console | — | Headline, waitlist form, placeholder monitor rail |
-| Connect & monitor | `#monitor` | 6 panels — inboxes, infrastructure, placement signals, campaign health, benchmarks, integrations |
-| Built AI native | `#ai` | Claude skills, GPT/Grok/Perplexity prompt packs, MCP server |
-| The API | `#api` | Endpoint list + sample response |
-| How it works | `#how` | 4 steps |
-| CTA band | — | "Built for the future of outbound" |
-| FAQ | `#faq` | 4 placeholder Q&As |
+| `/` | `index.html` | Hero console with the waitlist form, monitor rail, closing CTA |
+| `/what-we-monitor` | `what-we-monitor.html` | Six panels — inboxes, infrastructure, placement signals, campaign health, benchmarks, integrations |
+| `/how-it-works` | `how-it-works.html` | Connect → Monitor → Diagnose → Act |
+| `/ai-native` | `ai-native.html` | Claude skills, GPT/Grok prompt packs, MCP server |
+| `/api-docs` | `api-docs.html` | Endpoint list and sample response |
+| `/faq` | `faq.html` | Four Q&As |
+| `/join` | `join.html` | Opt-in page — the old closing CTA band, now with its own waitlist form and a "what happens next" list |
 
-**Everything user-facing is placeholder copy.** Before launch, replace: the monitor
-rail numbers, the `beta`/`alpha`/`soon` status chips on every feature line, the
-API routes and sample response, the Claude skill names, the MCP install command,
-and all four FAQ answers.
+Every "join the closed beta" CTA — nav, section-page bands — points at `/join`.
+The home page keeps its own form in the hero console, so two pages carry a
+waitlist form; both use the same `#waitlist` markup and the same handler.
 
-Status chips are `.chip-beta` (green), `.chip-alpha` (amber) and `.chip-soon`
-(grey) — swap the class to change a line's status.
+Clean URLs come from `"cleanUrls": true` in `vercel.json`, which serves
+`what-we-monitor.html` at `/what-we-monitor`. The API page is `/api-docs` rather
+than `/api` so it cannot collide with the `api/` serverless function directory.
+
+**The header and footer are duplicated across all six files.** There is no build
+step, so changing a nav link or a footer entry means editing every page. They are
+byte-identical, so a find-and-replace across `*.html` works.
+
+`assets/js/app.js` runs on every page. Each block guards its own elements: the
+typed wordmark and resources dropdown run everywhere, the waitlist logic returns
+early when `#waitlist` is absent.
+
+The wordmark text is in the markup, so it renders before JS and without JS. The
+typing animation replays only on the first page of a visit (tracked in
+`sessionStorage`) — every tab is a full page load, so animating each time would
+blank the header on every navigation.
+
+The resources menu opens on hover where the pointer supports it, and on click
+everywhere. A pointer click on a hover device only opens, never toggles, or the
+hover that just opened it would be undone; keyboard activation (`event.detail
+=== 0`) still toggles properly.
+
+**The monitor rail on the home page is an illustrative mockup**, labelled
+"illustrative example, not live data". Its numbers are invented and the domains
+are `example.com` / `example.io` (reserved for documentation). Replace with real
+output when there is some, or the label has to stay.
+
+**Still needs your facts:** actual monitoring coverage (how many blacklists,
+which seed networks), real placement figures, beta timing, and pricing. The copy
+currently claims none of these rather than inventing them.
+
+
+## SEO
+
+| What | Where |
+| --- | --- |
+| `robots.txt` | Allows everything, disallows `/api/`, points to the sitemap |
+| `sitemap.xml` | All seven pages with `lastmod`, `changefreq`, `priority` |
+| Canonicals | `www` absolute URL per page; apex 308-redirects to `www` |
+| Titles / descriptions | Unique per page, titles ≤60 chars, descriptions ≤160 |
+| Open Graph / Twitter | `summary_large_image` + `/assets/og.png` (1200×630) |
+| Structured data | Organization + WebSite + SoftwareApplication on `/`, FAQPage on `/faq` |
+| `404.html` | Custom, `noindex, follow`, no canonical. Vercel serves it automatically |
+
+**`assets/og.png` is generated, not hand-drawn.** The source template is a
+throwaway HTML file rendered headless at 1200×630. If the headline or branding
+changes, the card has to be re-rendered — it will not update itself.
+
+**The FAQPage structured data is generated from the rendered `<summary>`/`<p>`
+pairs**, so it must be regenerated whenever an answer changes — editing the
+answer alone leaves the JSON-LD stale, and Google would serve the old text.
+
+Adding a page means: a `<head>` block (title, description, canonical, OG,
+pixel), an entry in `sitemap.xml`, and the header/footer chrome — same
+duplication caveat as elsewhere.
+
+## Analytics
+
+The Meta Pixel (`1825568108268829`) is on all seven pages. The loader sits at the
+end of `<head>`; the `<noscript>` fallback image sits at the top of `<body>`,
+because `<img>` is not valid inside `<head>` — the parser hoists it out anyway,
+so this just does it explicitly.
+
+It fires `PageView` on every page. No conversion events are wired up yet; a
+waitlist signup would be a natural `Lead` event, fired from the `.then()` in
+`app.js` where the form reports success.
+
+Adding it to a new page means editing that page's `<head>` and `<body>` — same
+duplication caveat as the header and footer.
 
 ## Connecting GoHighLevel
 
