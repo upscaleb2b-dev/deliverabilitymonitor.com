@@ -71,7 +71,7 @@ inconsistently). Rendered from the SVG source, so re-render if the mark changes.
 | Terms of service | https://www.deliverabilitymonitor.com/terms |
 | Documentation | https://www.deliverabilitymonitor.com/api-docs |
 | Support | hello@deliverabilitymonitor.com |
-| MCP server | **does not exist yet** — see Blocking |
+| MCP server | https://www.deliverabilitymonitor.com/mcp — see `docs/mcp-server.md` |
 
 ## Example prompts
 
@@ -96,26 +96,31 @@ Check SPF, DKIM and DMARC across all my sending domains and list what needs fixi
 
 ---
 
-## Blocking — why neither submission can go in yet
+## Status — what is left before submitting
 
-Both directories list a **publicly reachable MCP server** as the thing being
-submitted. The listing copy, icon and policy pages are the wrapper around it.
-This site currently advertises `mcp server · shipping soon` and
-`claude skills · in development` in its own status ticker, so there is nothing
-to point a submission at.
+Both directories submit a **publicly reachable MCP server**; the listing copy,
+icon and policy pages are the wrapper around it. That server now exists in this
+repo (`api/mcp.js`, documented in `docs/mcp-server.md`) with six read-only
+tools over public DNS.
 
-In dependency order:
-
-1. **Ship the MCP server** at a public HTTPS endpoint.
-2. **Give every tool a human-readable title and safety annotations.** Anthropic's
-   review specifically checks `readOnlyHint` and `destructiveHint` on each tool.
-   For a monitoring product almost every tool is read-only, which is a help —
-   read-only connectors clear review far more easily than ones that write.
-3. **Create the reviewer test account** — a real account, pre-populated with a
-   couple of connected domains and inboxes showing non-empty results. An account
-   that returns empty state reads as broken to a reviewer. Needs the product to
-   exist first.
-4. **Submit.**
+1. ~~**Ship the MCP server** at a public HTTPS endpoint.~~ Written and tested;
+   deploys with the site to `/mcp`. **Still needs one live check after deploy** —
+   see "Verification status" in `docs/mcp-server.md`. The container it was built
+   in had no DNS egress, so the lookups are proven against fixtures, not against
+   the real internet.
+2. ~~**Give every tool a human-readable title and safety annotations.**~~ Done
+   and enforced by a test: all six carry `readOnlyHint: true`,
+   `destructiveHint: false`, a title and a real description.
+3. **Reviewer test account — largely moot now.** The server has no auth and no
+   accounts, so a reviewer can exercise every tool against any domain they like.
+   An account only becomes necessary when account-backed tools (inbox placement,
+   connected mailboxes, bounce rates) ship.
+4. **Decide the blocklist resolver question.** The major DNSBL zones refuse
+   public resolvers, so blocklist answers are currently partial-but-honest. A
+   Spamhaus DQS key fixes it. Not a blocker for submission, but a reviewer may
+   notice.
+5. **Update the site ticker**, which still says `mcp server · shipping soon`.
+6. **Submit.**
 
 ## Where the submissions go
 
