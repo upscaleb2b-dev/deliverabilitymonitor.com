@@ -3,7 +3,15 @@
  * code without touching the network.
  */
 
+import crypto from 'node:crypto';
+
 import { RCODE } from '../api/_lib/resolver.js';
+
+/** A real 2048-bit RSA public key, so DKIM fixtures parse like the real thing. */
+export const TEST_DKIM_KEY = crypto
+  .generateKeyPairSync('rsa', { modulusLength: 2048 })
+  .publicKey.export({ type: 'spki', format: 'der' })
+  .toString('base64');
 
 export function stubResolver(zone = {}) {
   const txt = zone.txt || {};
@@ -48,8 +56,7 @@ export const HEALTHY_ZONE = {
     'good.test': 'v=spf1 include:_spf.provider.test -all',
     '_spf.provider.test': 'v=spf1 ip4:198.51.100.0/24 -all',
     '_dmarc.good.test': 'v=DMARC1; p=reject; rua=mailto:dmarc@good.test; adkim=s; aspf=s',
-    'google._domainkey.good.test':
-      'v=DKIM1; k=rsa; p=' + 'A'.repeat(392),
+    'google._domainkey.good.test': 'v=DKIM1; k=rsa; p=' + TEST_DKIM_KEY,
   },
   mx: {
     'good.test': [

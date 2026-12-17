@@ -177,7 +177,7 @@ export function registerTools(server, resolver) {
         line(`DKIM for ${d}`, dkim),
         dkim.found
           ? dkim.keys
-              .map((k) => `  ${k.selector}: ${k.revoked ? 'REVOKED (empty p=)' : `${k.keyType}, ~${k.approxKeyBits} bits${k.testMode ? ', test mode' : ''}`}`)
+              .map((k) => `  ${k.selector}: ${k.revoked ? 'REVOKED (empty p=)' : `${k.keyType}, ${k.keyBits ? k.keyBits + "-bit" : "size unknown"}${k.testMode ? ', test mode' : ''}`}`)
               .join('\n')
           : `Selectors tried: ${list.join(', ')}`,
       ].join('\n');

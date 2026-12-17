@@ -10,9 +10,10 @@ import {
   evaluateMx,
   detectMxProvider,
   gradeAuth,
+  publicKeyBits,
 } from '../api/_lib/analyze.js';
 import { classifyAnswers, reverseIpv4, checkDomain } from '../api/_lib/blacklist.js';
-import { stubResolver, HEALTHY_ZONE, OVER_LIMIT_ZONE } from './stub-resolver.js';
+import { stubResolver, HEALTHY_ZONE, OVER_LIMIT_ZONE, TEST_DKIM_KEY } from './stub-resolver.js';
 
 /* ── resolver helpers ────────────────────────────────────────────── */
 
@@ -135,6 +136,56 @@ test('evaluateDmarc warns on partial pct and on missing aggregate reporting', as
 
 /* ── DKIM ────────────────────────────────────────────────────────── */
 
+test('publicKeyBits reads the true modulus size of real RSA keys', async () => {
+  // Estimating from the base64 length undershoots by a non-constant amount
+  // (-48 bits at 1024, -16 at 2048), so a genuine 1024-bit key reported as
+  // 976 and tripped the "weak key" warning. Seen live on github.com's
+  // selector1 and k1 before this was parsed properly.
+  const crypto = await import('node:crypto');
+  for (const bits of [1024, 2048, 4096]) {
+    const der = crypto
+      .generateKeyPairSync('rsa', { modulusLength: bits })
+      .publicKey.export({ type: 'spki', format: 'der' })
+      .toString('base64');
+    assert.equal(publicKeyBits(der), bits, `expected exactly ${bits} bits`);
+  }
+});
+
+test('publicKeyBits returns null for a key it cannot parse, never a guess', () => {
+  // null means "unknown size" and must not be reported as weak.
+  assert.equal(publicKeyBits('A'.repeat(392)), null);
+  assert.equal(publicKeyBits(''), null);
+  assert.equal(publicKeyBits(null), null);
+});
+
+test('a real 1024-bit key is not reported as weak', async () => {
+  const crypto = await import('node:crypto');
+  const der = crypto
+    .generateKeyPairSync('rsa', { modulusLength: 1024 })
+    .publicKey.export({ type: 'spki', format: 'der' })
+    .toString('base64');
+  const dkim = await evaluateDkim('ok.test', ['s1'], stubResolver({
+    txt: { 's1._domainkey.ok.test': 'v=DKIM1; k=rsa; p=' + der },
+  }));
+  assert.equal(dkim.keys[0].keyBits, 1024);
+  assert.equal(dkim.verdict, 'pass');
+  assert.doesNotMatch(dkim.summary, /weak/);
+});
+
+test('a genuinely weak 512-bit key is still flagged', async () => {
+  const crypto = await import('node:crypto');
+  const der = crypto
+    .generateKeyPairSync('rsa', { modulusLength: 512 })
+    .publicKey.export({ type: 'spki', format: 'der' })
+    .toString('base64');
+  const dkim = await evaluateDkim('weakkey.test', ['s1'], stubResolver({
+    txt: { 's1._domainkey.weakkey.test': 'v=DKIM1; k=rsa; p=' + der },
+  }));
+  assert.equal(dkim.keys[0].keyBits, 512);
+  assert.equal(dkim.verdict, 'warn');
+  assert.match(dkim.summary, /512-bit key; below 1024/);
+});
+
 test('evaluateDkim finds a key on a known selector', async () => {
   const dkim = await evaluateDkim('good.test', ['google'], stubResolver(HEALTHY_ZONE));
   assert.equal(dkim.found, true);
@@ -164,7 +215,7 @@ test('evaluateDkim is honest that a miss only covers the selectors tried', async
 
 test('evaluateDkim flags a test-mode key', async () => {
   const dkim = await evaluateDkim('t.test', ['s1'], stubResolver({
-    txt: { 's1._domainkey.t.test': 'v=DKIM1; k=rsa; t=y; p=' + 'A'.repeat(392) },
+    txt: { 's1._domainkey.t.test': 'v=DKIM1; k=rsa; t=y; p=' + TEST_DKIM_KEY },
   }));
   assert.equal(dkim.verdict, 'warn');
   assert.match(dkim.summary, /test mode/);

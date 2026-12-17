@@ -80,22 +80,28 @@ product's backend, which does not exist yet. Shipping them as stubs that return
 
 ## Verification status
 
-Run `npm test` — 45 tests, all passing:
+Run `npm test` — 51 tests, all passing:
 
 | Suite | Covers |
 |---|---|
-| `test/analyze.test.js` (22) | SPF lookup-budget maths, circular includes, DMARC grading, revoked DKIM, MX provider detection, blocklist refusal classification, A–F grading |
+| `test/analyze.test.js` (26) | SPF lookup-budget maths, circular includes, DMARC grading, revoked DKIM, MX provider detection, blocklist refusal classification, DKIM key sizing against real RSA keys, A–F grading |
 | `test/mcp.test.js` (12) | A real MCP `Client` against the real server over an in-memory transport: initialize, instructions, `tools/list`, annotations, every tool call, error paths |
 | `test/http.test.js` (7) | The exported Vercel handler over a real socket: initialize, `tools/list`, GET refusal, CORS preflight, malformed body, and the real DoH request/response path with only the DoH host intercepted |
 | `test/waitlist.test.js` (6) | Unchanged |
 
-**Not yet verified:** live DNS. The container this was written in has no DNS or
-arbitrary HTTPS egress, so every lookup is driven through fixtures or an
-intercepted `fetch`. The parsing, protocol and transport layers are exercised
-for real; the one thing a deploy will confirm is that Cloudflare DoH is
-reachable from the Vercel runtime and returns what the fixtures model.
+**Verified live** against production on 17 December 2026: `initialize`
+negotiates correctly, and `check_domain_auth` on `github.com` returned a real
+report — SPF parsed to exactly 10 of 10 lookups, seven DKIM selectors found,
+`p=quarantine; sp=reject`, MX on Microsoft 365. Cloudflare DoH is reachable
+from the Vercel runtime.
 
-First check after deploy:
+That first live call also found a bug worth recording: DKIM key size had been
+estimated from the base64 length, which undershoots by a non-constant amount
+(-48 bits at 1024, -16 at 2048). Real 1024-bit keys were reported as 976 and
+flagged weak. The SPKI DER is now walked to the modulus for an exact size, and
+an unparseable key returns `null` — unknown, never "weak".
+
+To re-check after a deploy:
 
 ```bash
 curl -sS https://www.deliverabilitymonitor.com/mcp \
