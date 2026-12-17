@@ -2,10 +2,14 @@
   "name": "deliverabilitymonitor-com",
   "version": "1.0.0",
   "private": true,
-  "description": "Coming-soon lander and waitlist capture for deliverabilitymonitor.com",
+  "description": "Lander, waitlist capture and MCP server for deliverabilitymonitor.com",
   "type": "module",
   "scripts": {
     "dev": "vercel dev",
-    "test": "node test/waitlist.test.js"
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
   }
 }
