@@ -221,6 +221,74 @@ export const COMMON_DKIM_SELECTORS = [
   'mailjet', 'postmark', 'sparkpost', 'amazonses', 'everlytickey1', 'pm',
 ];
 
+function readDerLength(buf, pos) {
+  let len = buf[pos++];
+  if (len & 0x80) {
+    const n = len & 0x7f;
+    if (n === 0 || n > 4) return [null, pos];
+    len = 0;
+    for (let i = 0; i < n; i++) len = len * 256 + buf[pos++];
+  }
+  return [len, pos];
+}
+
+/**
+ * True modulus size of a DKIM public key.
+ *
+ * Estimating this from the base64 length does not work: the DER wrapper is not
+ * a constant overhead, so a real 1024-bit key reads as 976 and trips a
+ * "weak key" warning that is simply wrong. (Observed against github.com's
+ * live selector1 and k1 records.) Walking the SPKI structure to the modulus
+ * is the only way to get it right.
+ *
+ * Returns null when the key cannot be parsed, which callers must treat as
+ * "unknown size" rather than "weak".
+ */
+export function publicKeyBits(b64, keyType = 'rsa') {
+  if (!b64) return null;
+  let der;
+  try {
+    der = Buffer.from(b64, 'base64');
+  } catch {
+    return null;
+  }
+  if (der.length === 0) return null;
+  // ed25519 keys are a raw 32-byte point, not DER.
+  if (/ed25519/i.test(keyType)) return der.length === 32 ? 256 : null;
+
+  let pos = 0;
+  let len;
+  if (der[pos++] !== 0x30) return null; // SubjectPublicKeyInfo
+  [len, pos] = readDerLength(der, pos);
+  if (len === null) return null;
+
+  if (der[pos++] !== 0x30) return null; // AlgorithmIdentifier
+  [len, pos] = readDerLength(der, pos);
+  if (len === null) return null;
+  pos += len;
+
+  if (der[pos++] !== 0x03) return null; // BIT STRING
+  [len, pos] = readDerLength(der, pos);
+  if (len === null) return null;
+  pos += 1; // unused-bits octet
+
+  if (der[pos++] !== 0x30) return null; // RSAPublicKey
+  [len, pos] = readDerLength(der, pos);
+  if (len === null) return null;
+
+  if (der[pos++] !== 0x02) return null; // modulus INTEGER
+  let modLen;
+  [modLen, pos] = readDerLength(der, pos);
+  if (modLen === null || pos + modLen > der.length) return null;
+
+  const end = pos + modLen;
+  let start = pos;
+  while (start < end && der[start] === 0x00) start += 1; // strip DER sign padding
+  const byteCount = end - start;
+  if (byteCount <= 0) return null;
+  return (byteCount - 1) * 8 + (32 - Math.clz32(der[start]));
+}
+
 export function parseDkim(record) {
   const tags = {};
   for (const part of record.split(';')) {
@@ -245,8 +313,7 @@ export async function evaluateDkim(domain, selectors, resolver) {
       // is not a working one, and conflating either way misleads.
       revoked: key === '',
       keyType: tags.k || 'rsa',
-      // base64 → bytes → bits, close enough to flag a weak 512/768-bit key.
-      approxKeyBits: key ? Math.round((key.length * 3) / 4) * 8 - 320 : null,
+      keyBits: key ? publicKeyBits(key, tags.k || 'rsa') : null,
       testMode: /y/i.test(tags.t || ''),
     });
   }
@@ -270,9 +337,11 @@ export async function evaluateDkim(domain, selectors, resolver) {
     notes.push(`${live.length} active key${live.length === 1 ? '' : 's'}: ${live.map((f) => f.selector).join(', ')}.`);
   }
   for (const f of live) {
-    if (f.approxKeyBits && f.approxKeyBits < 1024) {
+    // Only warn on a size we actually parsed. An unparseable key is unknown,
+    // not weak — guessing produced false positives on real 1024-bit keys.
+    if (f.keyBits !== null && f.keyBits < 1024) {
       verdict = 'warn';
-      notes.push(`Selector ${f.selector} looks like roughly a ${f.approxKeyBits}-bit key; below 1024 bits is weak and some receivers ignore it.`);
+      notes.push(`Selector ${f.selector} has a ${f.keyBits}-bit key; below 1024 bits is weak and some receivers ignore it.`);
     }
     if (f.testMode) {
       verdict = verdict === 'fail' ? 'fail' : 'warn';
