@@ -897,3 +897,106 @@ main {
   }
   .ticker-track { animation: none; }
 }
+
+/* ── legal prose (privacy, terms) ─────────────────────────────────── */
+
+/* Policy text is the one place on the site with real reading length, so it
+   gets a narrower measure than the 1180px shell and a softer body colour. */
+.legal { max-width: 50rem; }
+
+.legal-meta {
+  margin: 0 0 36px;
+  padding: 11px 15px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--green-dim);
+  background: var(--panel);
+  color: var(--dim);
+  font-size: 12.5px;
+}
+
+.legal-meta strong { color: var(--text); font-weight: 500; }
+
+.legal h2 {
+  margin: 42px 0 12px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.legal h2::before { content: "## "; color: var(--green); font-weight: 400; }
+
+.legal h3 {
+  margin: 26px 0 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+.legal p,
+.legal li { font-size: 14px; color: #b8c8c0; }
+
+.legal p { margin: 0 0 14px; }
+
+.legal ul { margin: 0 0 18px; padding-left: 0; list-style: none; }
+
+.legal li { position: relative; margin: 0 0 8px; padding-left: 20px; }
+
+.legal li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--green-dim);
+}
+
+.legal strong { color: var(--text); font-weight: 700; }
+
+.legal a {
+  color: var(--green);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.legal a:hover { border-bottom-color: var(--green); }
+
+/* Processor table — the part a reviewer actually reads. Scrolls rather than
+   overflowing the page on a phone. */
+.legal-table-wrap { margin: 0 0 20px; overflow-x: auto; }
+
+.legal-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.legal-table th,
+.legal-table td {
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid var(--line);
+}
+
+.legal-table th {
+  background: var(--panel-2);
+  color: var(--green);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.legal-table td { color: #b8c8c0; }
+
+.legal-table td:first-child { color: var(--text); white-space: nowrap; }
+
+.legal code {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #070b0a;
+  color: var(--cyan);
+  font-family: inherit;
+  font-size: 0.92em;
+  white-space: nowrap;
+}
