@@ -323,7 +323,7 @@ export async function evaluateDkim(domain, selectors, resolver) {
       found: false,
       selectorsTried: selectors.length,
       verdict: 'warn',
-      summary: `No DKIM key found on ${selectors.length} common selector${selectors.length === 1 ? '' : 's'}. That does not prove there is none — DKIM selectors are arbitrary, so pass your own with the selectors argument if you know it.`,
+      summary: `No DKIM key found on ${selectors.length} common selector${selectors.length === 1 ? '' : 's'}. That does not prove there is none — DKIM selectors are arbitrary, so check your own selector directly if you know it.`,
     };
   }
 
