@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Onboarding — Deliverability Monitor preview</title>
+<meta name="description" content="Connecting a sequencer and an AI assistant during Deliverability Monitor setup." />
+<!-- These are design mock-ups of a product in closed beta, not content for
+     search. They stay out of the sitemap and out of the index. -->
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="https://www.deliverabilitymonitor.com/preview/onboarding" />
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" sizes="any" />
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180" />
+<meta name="theme-color" content="#F6F7F9" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: #F6F7F9; }
+  img, svg { max-width: 100%; }
+  /* These are fixed-width comps drawn on a 1440px canvas, not responsive
+     layouts. Rewriting their inline styles would be redesigning them, so the
+     comp scrolls inside its own box instead of overflowing the document. */
+  .dc-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1825568108268829');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+<!-- Tracking: WarmInboxes network (GTM, GA4, Meta, X, OpenAI), the same IDs as warminboxes.com
+     so a visitor is one audience across every site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E7DJJB6E4D');
+  !function(e,t,n,s){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+  },s.version='1.1',s.queue=[])}(window,document,'script');
+  twq('config','r5gy0');
+  !function(w){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q}(window);
+  oaiq("init",{pixelId:"KWLAA4TJp59qW7nXZQF1kw"});
+  (function () {
+    var srcs = [
+      'https://www.googletagmanager.com/gtm.js?id=GTM-N4S35S8Z',
+      'https://www.googletagmanager.com/gtag/js?id=G-E7DJJB6E4D',
+      'https://static.ads-twitter.com/uwt.js',
+      'https://bzrcdn.openai.com/sdk/oaiq.min.js'
+    ];
+    for (var i = 0; i < srcs.length; i++) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = srcs[i];
+      document.head.appendChild(s);
+    }
+  })();
+</script>
+<!-- End tracking -->
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N4S35S8Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
+/></noscript>
+<div style="background:#101828;color:#F6F7F9;font-family:Inter,system-ui,sans-serif;font-size:13px;line-height:1.5;padding:10px 20px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:center;text-align:center">
+  <strong style="font-weight:600">Design preview</strong>
+  <span style="color:#98A2B3">Deliverability Monitor is in closed beta — this screen is a mock-up with illustrative data, not a working product.</span>
+  <a href="/" style="color:#4ADE80;text-decoration:none;font-weight:600;white-space:nowrap">Back to the site &rsaquo;</a>
+</div>
+<div class="dc-canvas">
+<div style="min-height: 100vh; background: #F6F7F9; font-family: Inter, system-ui, sans-serif; color: #101828; font-size: 14px">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E7EC">
+<div style="max-width: 1360px; margin: 0 auto; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">Deliverability Monitor</span>
+<span style="color: #475467">Free forever. No card needed.</span>
+</div>
+</header>
+<main style="max-width: 880px; margin: 0 auto; padding: 40px 32px 56px; display: flex; flex-direction: column; gap: 20px">
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 600">Set up your monitor</h1>
+<p style="margin: 8px 0 0; color: #475467; font-size: 16px">Three steps, about five minutes. Your first health grades arrive as soon as step 1 is done.</p>
+</div>
+
+<section aria-labelledby="s1" style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 12px; padding: 24px; display: flex; gap: 16px">
+<div style="flex: 0 0 32px; height: 32px; border-radius: 999px; background: #E7F6EC; color: #067647; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div>
+<div style="flex: 1 1 auto; min-width: 0">
+<h2 id="s1" style="margin: 4px 0 0; font-size: 18px; font-weight: 600">1. Connect your sequencer</h2>
+<p style="margin: 6px 0 0; color: #475467">Instantly connected. 144 mailboxes and 6 campaigns found.</p>
+<div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 6px 10px; border-radius: 8px; background: #F2F4F7; color: #344054">Instantly, connected</span>
+<a href="#" style="padding: 6px 10px; border-radius: 8px; border: 1px solid #D0D5DD; color: #101828; text-decoration: none">Add Smartlead</a>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="s2" style="background: #FFFFFF; border: 2px solid #1D4ED8; border-radius: 12px; padding: 24px; display: flex; gap: 16px">
+<div style="flex: 0 0 32px; height: 32px; border-radius: 999px; background: #1D4ED8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 600">2</div>
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div>
+<h2 id="s2" style="margin: 4px 0 0; font-size: 18px; font-weight: 600">2. Bring your own AI</h2>
+<p style="margin: 6px 0 0; color: #475467">Your AI advisor reads your fleet and our playbooks, and tells you what to fix. Use it where you already work.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<div style="border: 1px solid #E4E7EC; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 600">Add to ChatGPT</div>
+<div style="color: #475467">Install the Deliverability Monitor connector and ask about your fleet in ChatGPT.</div>
+<a href="#" style="align-self: flex-start; padding: 10px 14px; border-radius: 8px; background: #101828; color: #FFFFFF; text-decoration: none; font-weight: 600">Add connector</a>
+</div>
+<div style="border: 1px solid #E4E7EC; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 600">Add to Claude</div>
+<div style="color: #475467">Add the Deliverability Monitor connector in Claude and ask it anything about your fleet.</div>
+<a href="#" style="align-self: flex-start; padding: 10px 14px; border-radius: 8px; background: #101828; color: #FFFFFF; text-decoration: none; font-weight: 600">Add connector</a>
+</div>
+<div style="border: 1px solid #E4E7EC; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 600">Power Ask AI here</div>
+<div style="color: #475467">Sign in with ChatGPT so Ask AI in this app runs on your Plus or Pro plan.</div>
+<a href="#" style="align-self: flex-start; padding: 10px 14px; border-radius: 8px; border: 1px solid #D0D5DD; color: #101828; text-decoration: none; font-weight: 600">Sign in with ChatGPT</a>
+</div>
+</div>
+<a href="#" style="align-self: flex-start; color: #475467">Skip for now. Ask AI in this app works with a daily limit.</a>
+</div>
+</section>
+
+<section aria-labelledby="s3" style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 12px; padding: 24px; display: flex; gap: 16px">
+<div style="flex: 0 0 32px; height: 32px; border-radius: 999px; background: #F2F4F7; color: #344054; display: flex; align-items: center; justify-content: center; font-weight: 600">3</div>
+<div style="flex: 1 1 auto; min-width: 0">
+<h2 id="s3" style="margin: 4px 0 0; font-size: 18px; font-weight: 600">3. Get your first report</h2>
+<p style="margin: 6px 0 0; color: #475467">Grades for every domain and mailbox in a few minutes. Your daily digest arrives each morning by email.</p>
+<label style="display: flex; flex-direction: column; gap: 6px; margin-top: 14px; color: #344054; font-weight: 500; max-width: 420px">Send alerts to
+<input type="email" value="you@agency.com" style="padding: 10px 12px; border: 1px solid #D0D5DD; border-radius: 8px; color: #101828"></label>
+</div>
+</section>
+
+<div style="display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap">
+<a href="/preview/dashboard" style="padding: 12px 20px; border-radius: 8px; background: #1D4ED8; color: #FFFFFF; text-decoration: none; font-weight: 600">Go to my dashboard</a>
+</div>
+</main>
+</div>
+</div>
+</body>
+</html>
