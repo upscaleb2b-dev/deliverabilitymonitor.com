@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ask AI advisor — Deliverability Monitor preview</title>
+<meta name="description" content="The AI advisor answering deliverability questions, shown at its daily limit." />
+<!-- These are design mock-ups of a product in closed beta, not content for
+     search. They stay out of the sitemap and out of the index. -->
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="https://www.deliverabilitymonitor.com/preview/ask-ai" />
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" sizes="any" />
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180" />
+<meta name="theme-color" content="#F6F7F9" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: #F6F7F9; }
+  img, svg { max-width: 100%; }
+  /* These are fixed-width comps drawn on a 1440px canvas, not responsive
+     layouts. Rewriting their inline styles would be redesigning them, so the
+     comp scrolls inside its own box instead of overflowing the document. */
+  .dc-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1825568108268829');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+<!-- Tracking: WarmInboxes network (GTM, GA4, Meta, X, OpenAI), the same IDs as warminboxes.com
+     so a visitor is one audience across every site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E7DJJB6E4D');
+  !function(e,t,n,s){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+  },s.version='1.1',s.queue=[])}(window,document,'script');
+  twq('config','r5gy0');
+  !function(w){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q}(window);
+  oaiq("init",{pixelId:"KWLAA4TJp59qW7nXZQF1kw"});
+  (function () {
+    var srcs = [
+      'https://www.googletagmanager.com/gtm.js?id=GTM-N4S35S8Z',
+      'https://www.googletagmanager.com/gtag/js?id=G-E7DJJB6E4D',
+      'https://static.ads-twitter.com/uwt.js',
+      'https://bzrcdn.openai.com/sdk/oaiq.min.js'
+    ];
+    for (var i = 0; i < srcs.length; i++) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = srcs[i];
+      document.head.appendChild(s);
+    }
+  })();
+</script>
+<!-- End tracking -->
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N4S35S8Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
+/></noscript>
+<div style="background:#101828;color:#F6F7F9;font-family:Inter,system-ui,sans-serif;font-size:13px;line-height:1.5;padding:10px 20px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:center;text-align:center">
+  <strong style="font-weight:600">Design preview</strong>
+  <span style="color:#98A2B3">Deliverability Monitor is in closed beta — this screen is a mock-up with illustrative data, not a working product.</span>
+  <a href="/" style="color:#4ADE80;text-decoration:none;font-weight:600;white-space:nowrap">Back to the site &rsaquo;</a>
+</div>
+<div class="dc-canvas">
+<div style="min-height: 100vh; background: #F6F7F9; font-family: Inter, system-ui, sans-serif; color: #101828; font-size: 14px">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E7EC">
+<div style="max-width: 1360px; margin: 0 auto; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">Deliverability <span style="color: #475467; font-family: Inter, sans-serif; font-weight: 400; font-size: 14px">Monitor</span></span>
+<a href="/preview/dashboard" style="padding: 10px 14px; border-radius: 8px; border: 1px solid #D0D5DD; color: #101828; text-decoration: none; font-weight: 500">Back to dashboard</a>
+</div>
+</header>
+<main style="max-width: 1360px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+<aside aria-labelledby="ctx-h" style="flex: 1 1 280px; max-width: 360px; background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<h2 id="ctx-h" style="margin: 0; font-size: 16px; font-weight: 600">What the advisor sees</h2>
+<div style="display: flex; flex-direction: column; gap: 6px; color: #344054">
+<div>Filters: Acme Corp, all ESPs</div>
+<div>48 domains, 144 mailboxes</div>
+<div>3 open alerts</div>
+</div>
+<div style="border-top: 1px solid #E4E7EC; padding-top: 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-weight: 600">Knows from our operators</div>
+<div style="color: #475467">Operator playbooks, placement log, blacklist and reputation studies</div>
+</div>
+<div style="border-top: 1px solid #E4E7EC; padding-top: 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-weight: 600">Today's free questions</div>
+<div style="height: 8px; border-radius: 999px; background: #F2F4F7; overflow: hidden"><div style="width: 100%; height: 100%; background: #B54708"></div></div>
+<div style="color: #475467">All used. Resets at midnight.</div>
+</div>
+</aside>
+
+<section aria-labelledby="chat-h" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 12px; display: flex; flex-direction: column">
+<div style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<h1 id="chat-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Ask AI</h1>
+<span style="color: #475467">Deliverability Monitor assistant</span>
+</div>
+<div style="padding: 24px 20px; display: flex; flex-direction: column; gap: 20px">
+<div style="align-self: flex-end; max-width: 70%; background: #F2F4F7; border-radius: 12px; padding: 12px 16px">Why did jake@getacme-mail.com drop, and what should I do?</div>
+<div style="max-width: 82%; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.55">
+<p style="margin: 0">Its reply rate halved, from a 1.2% baseline to 0.6%, while bounces stayed normal and the domain is clean. That pattern usually means mail is landing in spam rather than being rejected.</p>
+<p style="margin: 0">What I'd do, in order:</p>
+<ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px">
+<li>Pause it in both campaigns and keep warmup running for 7 days.</li>
+<li>Run a placement test now. You have 3 free tests left this month.</li>
+<li>If the test shows mostly spam, replace it rather than nursing it back.</li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="/preview/autopilot" style="padding: 10px 14px; border-radius: 8px; background: #101828; color: #FFFFFF; text-decoration: none; font-weight: 600">Pause and re-warm</a>
+<a href="#" style="padding: 10px 14px; border-radius: 8px; border: 1px solid #D0D5DD; color: #101828; text-decoration: none; font-weight: 500">Run placement test</a>
+<a href="#" style="padding: 10px 14px; border-radius: 8px; border: 1px solid #D0D5DD; color: #101828; text-decoration: none; font-weight: 500">Get replacement inboxes</a>
+</div>
+<p style="margin: 0; color: #475467; font-size: 14px">Only need cheap inboxes without the monitoring suite? <a href="#">Upscale Your Systems</a> is the budget option.</p>
+</div>
+
+<div style="border: 1px solid #F79009; background: #FFFAEB; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div>
+<div style="font-weight: 600; font-size: 16px">You've used today's free questions</div>
+<p style="margin: 4px 0 0; color: #344054">Keep going now, and this conversation comes with you.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 600">Connect your own AI</div>
+<div style="color: #475467">Sign in with ChatGPT and Ask AI keeps working here on your Plus or Pro plan.</div>
+<a href="#" style="align-self: flex-start; padding: 10px 14px; border-radius: 8px; background: #1D4ED8; color: #FFFFFF; text-decoration: none; font-weight: 600">Sign in with ChatGPT</a>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 600">Add our connector</div>
+<div style="color: #475467">Same advisor and fleet data inside ChatGPT or Claude, with no daily limit from us.</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="#" style="padding: 10px 14px; border-radius: 8px; border: 1px solid #D0D5DD; color: #101828; text-decoration: none; font-weight: 600">Add to ChatGPT</a>
+<a href="#" style="padding: 10px 14px; border-radius: 8px; border: 1px solid #D0D5DD; color: #101828; text-decoration: none; font-weight: 600">Add to Claude</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div style="padding: 16px 20px; border-top: 1px solid #E4E7EC">
+<label style="display: flex; flex-direction: column; gap: 6px; color: #344054; font-weight: 500">Message
+<textarea rows="2" disabled="" placeholder="Connect your own AI to keep asking" style="padding: 12px; border: 1px solid #D0D5DD; border-radius: 8px; background: #F9FAFB; color: #475467; resize: none"></textarea></label>
+</div>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

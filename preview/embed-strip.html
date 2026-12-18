@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Embeddable health strip — Deliverability Monitor preview</title>
+<meta name="description" content="A compact inbox health strip for embedding in another product." />
+<!-- These are design mock-ups of a product in closed beta, not content for
+     search. They stay out of the sitemap and out of the index. -->
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="https://www.deliverabilitymonitor.com/preview/embed-strip" />
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" sizes="any" />
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180" />
+<meta name="theme-color" content="#F6F7F9" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: #F6F7F9; }
+  img, svg { max-width: 100%; }
+  /* These are fixed-width comps drawn on a 1440px canvas, not responsive
+     layouts. Rewriting their inline styles would be redesigning them, so the
+     comp scrolls inside its own box instead of overflowing the document. */
+  .dc-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1825568108268829');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+<!-- Tracking: WarmInboxes network (GTM, GA4, Meta, X, OpenAI), the same IDs as warminboxes.com
+     so a visitor is one audience across every site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E7DJJB6E4D');
+  !function(e,t,n,s){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+  },s.version='1.1',s.queue=[])}(window,document,'script');
+  twq('config','r5gy0');
+  !function(w){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q}(window);
+  oaiq("init",{pixelId:"KWLAA4TJp59qW7nXZQF1kw"});
+  (function () {
+    var srcs = [
+      'https://www.googletagmanager.com/gtm.js?id=GTM-N4S35S8Z',
+      'https://www.googletagmanager.com/gtag/js?id=G-E7DJJB6E4D',
+      'https://static.ads-twitter.com/uwt.js',
+      'https://bzrcdn.openai.com/sdk/oaiq.min.js'
+    ];
+    for (var i = 0; i < srcs.length; i++) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = srcs[i];
+      document.head.appendChild(s);
+    }
+  })();
+</script>
+<!-- End tracking -->
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N4S35S8Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
+/></noscript>
+
+<div class="dc-canvas">
+<div style="width: 960px; height: 380px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: {{radius}}px; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #101828; font-size: 13px; padding: 16px 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<div data-picture-slot="contain" style="width: 28px; height: 28px; border-radius: 6px; background: #F2F4F7; color: #475467; font-size: 9px; display: flex; align-items: center; justify-content: center">Logo</div>
+<div style="font-weight: 600; font-size: 15px">Inbox health</div>
+<span style="color: #475467">48 domains · 144 mailboxes · checked today at 06:00</span>
+<div style="flex: 1 1 auto"></div>
+<a href="/preview/ask-ai" style="padding: 8px 12px; border-radius: 8px; border: 1px solid #D0D5DD; color: #101828; text-decoration: none; font-weight: 600">Ask AI</a>
+<a href="/preview/dashboard" style="padding: 8px 12px; border-radius: 8px; background: #1D4ED8; color: #FFFFFF; text-decoration: none; font-weight: 600">Open full view</a>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<div style="border: 1px solid #E4E7EC; border-radius: 8px; padding: 12px"><div style="display: flex; justify-content: space-between; color: #475467; font-size: 12px"><span>Deliverability Score</span><span style="color: #101828; font-weight: 600">82</span></div><svg viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true" style="width: 100%; height: 44px; margin-top: 8px"><polyline points="0,12 40,11 80,13 120,15 160,19 200,21" fill="none" stroke="#1D4ED8" stroke-width="2" vector-effect="non-scaling-stroke"></polyline></svg></div>
+<div style="border: 1px solid #E4E7EC; border-radius: 8px; padding: 12px"><div style="display: flex; justify-content: space-between; color: #475467; font-size: 12px"><span>Reply rate</span><span style="color: #101828; font-weight: 600">1.0%</span></div><svg viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true" style="width: 100%; height: 44px; margin-top: 8px"><line x1="0" y1="14" x2="200" y2="14" stroke="#98A2B3" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"></line><polyline points="0,14 40,13 80,15 120,18 160,27 200,24" fill="none" stroke="#1D4ED8" stroke-width="2" vector-effect="non-scaling-stroke"></polyline></svg></div>
+<div style="border: 1px solid #E4E7EC; border-radius: 8px; padding: 12px"><div style="display: flex; justify-content: space-between; color: #475467; font-size: 12px"><span>Human reply rate</span><span style="color: #101828; font-weight: 600">0.7%</span></div><svg viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true" style="width: 100%; height: 44px; margin-top: 8px"><polyline points="0,16 40,15 80,18 120,20 160,26 200,27" fill="none" stroke="#1D4ED8" stroke-width="2" vector-effect="non-scaling-stroke"></polyline></svg></div>
+<div style="border: 1px solid #E4E7EC; border-radius: 8px; padding: 12px"><div style="display: flex; justify-content: space-between; color: #475467; font-size: 12px"><span>Blacklist listings</span><span style="color: #B42318; font-weight: 600">1</span></div><svg viewBox="0 0 200 48" preserveAspectRatio="none" aria-hidden="true" style="width: 100%; height: 44px; margin-top: 8px"><line x1="0" y1="46" x2="200" y2="46" stroke="#E4E7EC"></line><rect x="166" y="26" width="9" height="20" fill="#B42318"></rect><rect x="178" y="26" width="9" height="20" fill="#B42318"></rect><rect x="190" y="26" width="9" height="20" fill="#B42318"></rect></svg></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #E4E7EC; border-radius: 8px">
+<span style="padding: 2px 8px; border-radius: 999px; background: #FFF4E5; color: #93370D; font-weight: 600; font-size: 11px">At risk</span>
+<span style="flex: 1 1 auto; min-width: 0">jake@getacme-mail.com reply rate fell from its 1.2% baseline to 0.6%</span>
+<button type="button" style="padding: 6px 10px; border-radius: 6px; border: none; background: #1D4ED8; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Pause and re-warm</button>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #E4E7EC; border-radius: 8px">
+<span style="padding: 2px 8px; border-radius: 999px; background: #FEE4E2; color: #B42318; font-weight: 600; font-size: 11px">Burned</span>
+<span style="flex: 1 1 auto; min-width: 0">acmeoutreach.co is on a major blacklist, 3 mailboxes affected</span>
+<button type="button" style="padding: 6px 10px; border-radius: 6px; border: none; background: #1D4ED8; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Replace 3 mailboxes</button>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; color: #475467; font-size: 11px">
+<a href="#" style="font-size: 12px">See all 3 alerts</a>
+<sc-if value="{{showPowered}}" hint-placeholder-val="{{ true }}"><span>Powered by Deliverability Monitor</span></sc-if>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dashboard — Deliverability Monitor preview</title>
+<meta name="description" content="The main Deliverability Monitor view: inbox health, placement, domain and blacklist status at a glance." />
+<!-- These are design mock-ups of a product in closed beta, not content for
+     search. They stay out of the sitemap and out of the index. -->
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="https://www.deliverabilitymonitor.com/preview/dashboard" />
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" sizes="any" />
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180" />
+<meta name="theme-color" content="#F6F7F9" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: #F6F7F9; }
+  img, svg { max-width: 100%; }
+  /* These are fixed-width comps drawn on a 1440px canvas, not responsive
+     layouts. Rewriting their inline styles would be redesigning them, so the
+     comp scrolls inside its own box instead of overflowing the document. */
+  .dc-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1825568108268829');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+<!-- Tracking: WarmInboxes network (GTM, GA4, Meta, X, OpenAI), the same IDs as warminboxes.com
+     so a visitor is one audience across every site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E7DJJB6E4D');
+  !function(e,t,n,s){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+  },s.version='1.1',s.queue=[])}(window,document,'script');
+  twq('config','r5gy0');
+  !function(w){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q}(window);
+  oaiq("init",{pixelId:"KWLAA4TJp59qW7nXZQF1kw"});
+  (function () {
+    var srcs = [
+      'https://www.googletagmanager.com/gtm.js?id=GTM-N4S35S8Z',
+      'https://www.googletagmanager.com/gtag/js?id=G-E7DJJB6E4D',
+      'https://static.ads-twitter.com/uwt.js',
+      'https://bzrcdn.openai.com/sdk/oaiq.min.js'
+    ];
+    for (var i = 0; i < srcs.length; i++) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = srcs[i];
+      document.head.appendChild(s);
+    }
+  })();
+</script>
+<!-- End tracking -->
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N4S35S8Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
+/></noscript>
+<div style="background:#101828;color:#F6F7F9;font-family:Inter,system-ui,sans-serif;font-size:13px;line-height:1.5;padding:10px 20px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:center;text-align:center">
+  <strong style="font-weight:600">Design preview</strong>
+  <span style="color:#98A2B3">Deliverability Monitor is in closed beta — this screen is a mock-up with illustrative data, not a working product.</span>
+  <a href="/" style="color:#4ADE80;text-decoration:none;font-weight:600;white-space:nowrap">Back to the site &rsaquo;</a>
+</div>
+<div class="dc-canvas">
+<div style="min-height: 100vh; background: #F6F7F9; font-family: Inter, system-ui, sans-serif; color: #101828; font-size: 14px">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E7EC">
+<div style="max-width: 1360px; margin: 0 auto; padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<div style="display: flex; align-items: center; gap: 10px">
+<div style="width: 28px; height: 28px; border-radius: 8px; background: #101828; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M3 7l9 6 9-6"></path><rect x="3" y="5" width="18" height="14" rx="2"></rect></svg></div>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">Deliverability</span>
+<span style="color: #475467">Monitor</span>
+</div>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 auto">
+<a href="/preview/dashboard" style="padding: 10px 12px; border-radius: 8px; background: #EEF2FF; color: #1D4ED8; text-decoration: none; font-weight: 600">Dashboard</a>
+<a href="/preview/autopilot" style="padding: 10px 12px; border-radius: 8px; color: #344054; text-decoration: none">Autopilot</a>
+<a href="#tests" style="padding: 10px 12px; border-radius: 8px; color: #344054; text-decoration: none">Placement tests</a>
+<a href="/preview/onboarding" style="padding: 10px 12px; border-radius: 8px; color: #344054; text-decoration: none">Connections</a>
+</nav>
+<span style="padding: 6px 10px; border-radius: 999px; background: #F2F4F7; color: #344054; font-size: 13px">Free plan</span>
+<a href="/preview/ask-ai" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; background: #1D4ED8; color: #FFFFFF; text-decoration: none; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"></path></svg>Ask AI</a>
+</div>
+</header>
+
+<main style="max-width: 1360px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600">Your fleet</h1>
+<p style="margin: 6px 0 0; color: #475467">Checked daily. Last check today at 06:00.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<span style="color: #475467">3 of 5 free placement tests left this month</span>
+<button type="button" style="padding: 10px 16px; border-radius: 8px; border: 1px solid #D0D5DD; background: #FFFFFF; color: #101828; font: inherit; font-weight: 600; cursor: pointer">Run placement test</button>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px">
+<div style="color: #475467">Domains monitored</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 600; margin-top: 8px">48</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px">
+<div style="color: #475467">Mailboxes monitored</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 600; margin-top: 8px">144</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px">
+<div style="color: #475467">Average Deliverability Score</div>
+<div style="display: flex; align-items: baseline; gap: 8px; margin-top: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 600">82</span><span style="color: #475467">of 100</span></div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px">
+<div style="color: #475467">Open alerts</div>
+<div style="display: flex; align-items: baseline; gap: 8px; margin-top: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 600; color: #B42318">3</span><span style="color: #475467">2 at risk, 1 burned</span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end">
+<label style="display: flex; flex-direction: column; gap: 6px; color: #344054; font-weight: 500">ESP
+<select style="min-width: 180px; padding: 10px 12px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; color: #101828"><option>All ESPs</option><option>Google Workspace</option><option>Microsoft 365</option><option>Azure</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; color: #344054; font-weight: 500">Campaign
+<select style="min-width: 220px; padding: 10px 12px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; color: #101828"><option>All campaigns</option><option>SaaS founders Q1</option><option>Agency owners US</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; color: #344054; font-weight: 500">Client inboxes
+<select style="min-width: 200px; padding: 10px 12px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; color: #101828"><option>All clients</option><option>Acme Corp</option><option>Northwind</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; color: #344054; font-weight: 500">Period
+<select style="min-width: 160px; padding: 10px 12px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; color: #101828"><option>Last 30 days</option><option>Last 7 days</option><option>Last 90 days</option></select></label>
+</div>
+
+<section aria-labelledby="alerts-h" style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 12px; overflow: hidden">
+<div style="padding: 16px 20px; border-bottom: 1px solid #E4E7EC; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<h2 id="alerts-h" style="margin: 0; font-size: 16px; font-weight: 600">Since your last login</h2>
+<span style="color: #475467">Every alert comes with its fix</span>
+</div>
+<div style="padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; border-bottom: 1px solid #E4E7EC">
+<span style="padding: 4px 10px; border-radius: 999px; background: #FFF4E5; color: #93370D; font-weight: 600; font-size: 13px">At risk</span>
+<div style="flex: 1 1 380px; min-width: 0">
+<div style="font-weight: 600">jake@getacme-mail.com: reply rate fell from its 1.2% baseline to 0.6%</div>
+<div style="color: #475467; margin-top: 2px">Over the last 7 days on 210 sends. Bounces normal, no blacklist hits.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="/preview/autopilot" style="padding: 10px 14px; border-radius: 8px; background: #101828; color: #FFFFFF; text-decoration: none; font-weight: 600">Pause and re-warm</a>
+<button type="button" style="padding: 10px 14px; border-radius: 8px; border: 1px solid #D0D5DD; background: #FFFFFF; font: inherit; font-weight: 500; cursor: pointer">Run placement test</button>
+<a href="/preview/ask-ai" style="padding: 10px 14px; border-radius: 8px; border: 1px solid #D0D5DD; color: #101828; text-decoration: none; font-weight: 500">Ask AI</a>
+</div>
+</div>
+<div style="padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; border-bottom: 1px solid #E4E7EC">
+<span style="padding: 4px 10px; border-radius: 999px; background: #FEE4E2; color: #B42318; font-weight: 600; font-size: 13px">Burned</span>
+<div style="flex: 1 1 380px; min-width: 0">
+<div style="font-weight: 600">acmeoutreach.co is listed on a major blacklist</div>
+<div style="color: #475467; margin-top: 2px">3 mailboxes on this domain, used in 2 campaigns. Bounces up since Tuesday.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="padding: 10px 14px; border-radius: 8px; border: none; background: #1D4ED8; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Replace 3 mailboxes</button>
+<a href="/preview/ask-ai" style="padding: 10px 14px; border-radius: 8px; border: 1px solid #D0D5DD; color: #101828; text-decoration: none; font-weight: 500">Ask AI</a>
+</div>
+</div>
+<div style="padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<span style="padding: 4px 10px; border-radius: 999px; background: #FFF4E5; color: #93370D; font-weight: 600; font-size: 13px">At risk</span>
+<div style="flex: 1 1 380px; min-width: 0">
+<div style="font-weight: 600">sara@tryacme.io disconnected from Instantly</div>
+<div style="color: #475467; margin-top: 2px">2 hours ago. Not sending in 1 campaign.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="padding: 10px 14px; border-radius: 8px; border: none; background: #101828; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Reconnect</button>
+</div>
+</div>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px">
+<section style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Deliverability Score</h2><span style="color: #475467">82, down 4</span></div>
+<svg viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="Deliverability score over 30 days, easing from 86 to 82" style="width: 100%; height: 150px; margin-top: 12px"><line x1="0" y1="140" x2="600" y2="140" stroke="#E4E7EC"></line><polyline points="0,40 60,38 120,42 180,36 240,40 300,44 360,46 420,50 480,52 540,58 600,60" fill="none" stroke="#1D4ED8" stroke-width="2.5" vector-effect="non-scaling-stroke"></polyline></svg>
+<div style="display: flex; justify-content: space-between; color: #475467; font-size: 12px"><span>30 days ago</span><span>Today</span></div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Reply rate trend</h2><span style="color: #475467">1.0%, baseline 1.2%</span></div>
+<svg viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="Reply rate over 30 days, dipping below its baseline in the last week" style="width: 100%; height: 150px; margin-top: 12px"><line x1="0" y1="140" x2="600" y2="140" stroke="#E4E7EC"></line><line x1="0" y1="50" x2="600" y2="50" stroke="#98A2B3" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"></line><polyline points="0,52 60,46 120,50 180,44 240,48 300,52 360,50 420,58 480,70 540,78 600,74" fill="none" stroke="#1D4ED8" stroke-width="2.5" vector-effect="non-scaling-stroke"></polyline></svg>
+<div style="display: flex; justify-content: space-between; color: #475467; font-size: 12px"><span>30 days ago</span><span>Dashed line: 30-day baseline</span><span>Today</span></div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Human reply rate trend</h2><span style="color: #475467">0.7%</span></div>
+<p style="margin: 4px 0 0; color: #475467; font-size: 13px">Auto-replies and out-of-office removed</p>
+<svg viewBox="0 0 600 130" preserveAspectRatio="none" role="img" aria-label="Human reply rate over 30 days, slowly falling" style="width: 100%; height: 130px; margin-top: 8px"><line x1="0" y1="120" x2="600" y2="120" stroke="#E4E7EC"></line><polyline points="0,58 60,54 120,60 180,52 240,56 300,62 360,60 420,66 480,74 540,80 600,78" fill="none" stroke="#1D4ED8" stroke-width="2.5" vector-effect="non-scaling-stroke"></polyline></svg>
+<div style="display: flex; justify-content: space-between; color: #475467; font-size: 12px"><span>30 days ago</span><span>Today</span></div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 12px; padding: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Blacklist listings</h2><span style="color: #475467">1 domain listed now</span></div>
+<svg viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="Blacklist listings per day over 30 days: none until a listing in the last 3 days" style="width: 100%; height: 150px; margin-top: 12px"><line x1="0" y1="140" x2="600" y2="140" stroke="#E4E7EC"></line><rect x="520" y="90" width="16" height="50" fill="#B42318"></rect><rect x="550" y="90" width="16" height="50" fill="#B42318"></rect><rect x="580" y="90" width="16" height="50" fill="#B42318"></rect></svg>
+<div style="display: flex; justify-content: space-between; color: #475467; font-size: 12px"><span>30 days ago</span><span>Today</span></div>
+</section>
+</div>
+
+<section aria-labelledby="mb-h" style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 12px">
+<div style="padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+<h2 id="mb-h" style="margin: 0; font-size: 16px; font-weight: 600">Mailboxes</h2>
+<span style="color: #475467">Showing 6 of 144, worst first</span>
+</div>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 980px; border-top: 1px solid #E4E7EC">
+<thead><tr>
+<th scope="col" style="width: 22%; color: #475467; font-weight: 500; background: #F9FAFB">Mailbox</th>
+<th scope="col" style="width: 7%; color: #475467; font-weight: 500; background: #F9FAFB">Score</th>
+<th scope="col" style="width: 10%; color: #475467; font-weight: 500; background: #F9FAFB">Grade</th>
+<th scope="col" style="width: 11%; color: #475467; font-weight: 500; background: #F9FAFB">ESP</th>
+<th scope="col" style="width: 15%; color: #475467; font-weight: 500; background: #F9FAFB">Campaign</th>
+<th scope="col" style="width: 10%; color: #475467; font-weight: 500; background: #F9FAFB">Client</th>
+<th scope="col" style="width: 10%; color: #475467; font-weight: 500; background: #F9FAFB">Reply rate, 7 days</th>
+<th scope="col" style="width: 15%; color: #475467; font-weight: 500; background: #F9FAFB">Fix</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="font-weight: 500">jake@acmeoutreach.co</th><td>21</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #FEE4E2; color: #B42318; font-weight: 600; font-size: 12px">Burned</span></td><td>Google</td><td>SaaS founders Q1</td><td>Acme Corp</td><td>0.1%</td><td><a href="#">Replace</a></td></tr>
+<tr><th scope="row" style="font-weight: 500">jake@getacme-mail.com</th><td>58</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #FFF4E5; color: #93370D; font-weight: 600; font-size: 12px">At risk</span></td><td>Google</td><td>SaaS founders Q1</td><td>Acme Corp</td><td>0.6%</td><td><a href="/preview/autopilot">Pause and re-warm</a></td></tr>
+<tr><th scope="row" style="font-weight: 500">sara@tryacme.io</th><td>64</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #FFF4E5; color: #93370D; font-weight: 600; font-size: 12px">At risk</span></td><td>Microsoft 365</td><td>Agency owners US</td><td>Northwind</td><td>0.9%</td><td><a href="#">Reconnect</a></td></tr>
+<tr><th scope="row" style="font-weight: 500">mia@acmehq-mail.com</th><td>74</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #F2F4F7; color: #344054; font-weight: 600; font-size: 12px">Watch</span></td><td>Azure</td><td>Agency owners US</td><td>Northwind</td><td>1.0%</td><td><a href="#">Run placement test</a></td></tr>
+<tr><th scope="row" style="font-weight: 500">leo@getnorthwind.io</th><td>91</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #E7F6EC; color: #067647; font-weight: 600; font-size: 12px">Healthy</span></td><td>Google</td><td>Agency owners US</td><td>Northwind</td><td>1.4%</td><td style="color: #475467">None needed</td></tr>
+<tr><th scope="row" style="font-weight: 500">ana@trynorthwind.co</th><td>94</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #E7F6EC; color: #067647; font-weight: 600; font-size: 12px">Healthy</span></td><td>Azure</td><td>SaaS founders Q1</td><td>Acme Corp</td><td>1.6%</td><td style="color: #475467">None needed</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<p style="margin: 0; color: #475467; font-size: 12px">Deliverability Score is our own measure from the signals we check. It is not a mailbox provider's reputation score.</p>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Autopilot — Deliverability Monitor preview</title>
+<meta name="description" content="Rules and automatic actions that pause, throttle or rotate sending when a signal degrades." />
+<!-- These are design mock-ups of a product in closed beta, not content for
+     search. They stay out of the sitemap and out of the index. -->
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="https://www.deliverabilitymonitor.com/preview/autopilot" />
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" sizes="any" />
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180" />
+<meta name="theme-color" content="#F6F7F9" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { background: #F6F7F9; }
+  img, svg { max-width: 100%; }
+  /* These are fixed-width comps drawn on a 1440px canvas, not responsive
+     layouts. Rewriting their inline styles would be redesigning them, so the
+     comp scrolls inside its own box instead of overflowing the document. */
+  .dc-canvas { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1825568108268829');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+<!-- Tracking: WarmInboxes network (GTM, GA4, Meta, X, OpenAI), the same IDs as warminboxes.com
+     so a visitor is one audience across every site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E7DJJB6E4D');
+  !function(e,t,n,s){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+  },s.version='1.1',s.queue=[])}(window,document,'script');
+  twq('config','r5gy0');
+  !function(w){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q}(window);
+  oaiq("init",{pixelId:"KWLAA4TJp59qW7nXZQF1kw"});
+  (function () {
+    var srcs = [
+      'https://www.googletagmanager.com/gtm.js?id=GTM-N4S35S8Z',
+      'https://www.googletagmanager.com/gtag/js?id=G-E7DJJB6E4D',
+      'https://static.ads-twitter.com/uwt.js',
+      'https://bzrcdn.openai.com/sdk/oaiq.min.js'
+    ];
+    for (var i = 0; i < srcs.length; i++) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = srcs[i];
+      document.head.appendChild(s);
+    }
+  })();
+</script>
+<!-- End tracking -->
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N4S35S8Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
+/></noscript>
+<div style="background:#101828;color:#F6F7F9;font-family:Inter,system-ui,sans-serif;font-size:13px;line-height:1.5;padding:10px 20px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:center;text-align:center">
+  <strong style="font-weight:600">Design preview</strong>
+  <span style="color:#98A2B3">Deliverability Monitor is in closed beta — this screen is a mock-up with illustrative data, not a working product.</span>
+  <a href="/" style="color:#4ADE80;text-decoration:none;font-weight:600;white-space:nowrap">Back to the site &rsaquo;</a>
+</div>
+<div class="dc-canvas">
+<div style="min-height: 100vh; background: #F6F7F9; font-family: Inter, system-ui, sans-serif; color: #101828; font-size: 14px">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E7EC">
+<div style="max-width: 1360px; margin: 0 auto; padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">Deliverability <span style="color: #475467; font-family: Inter, sans-serif; font-weight: 400; font-size: 14px">Monitor</span></span>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 auto">
+<a href="/preview/dashboard" style="padding: 10px 12px; border-radius: 8px; color: #344054; text-decoration: none">Dashboard</a>
+<a href="/preview/autopilot" style="padding: 10px 12px; border-radius: 8px; background: #EEF2FF; color: #1D4ED8; text-decoration: none; font-weight: 600">Autopilot</a>
+<a href="#" style="padding: 10px 12px; border-radius: 8px; color: #344054; text-decoration: none">Placement tests</a>
+<a href="/preview/onboarding" style="padding: 10px 12px; border-radius: 8px; color: #344054; text-decoration: none">Connections</a>
+</nav>
+<a href="/preview/ask-ai" style="padding: 10px 16px; border-radius: 8px; background: #1D4ED8; color: #FFFFFF; text-decoration: none; font-weight: 600">Ask AI</a>
+</div>
+</header>
+<main style="max-width: 1360px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600">Autopilot</h1>
+<span style="padding: 4px 10px; border-radius: 999px; background: #EEF2FF; color: #1D4ED8; font-weight: 600; font-size: 13px">Prevention</span>
+</div>
+<p style="margin: 6px 0 0; color: #475467">When something goes wrong, Autopilot fixes it in your sequencer. Every action is logged and can be undone.</p>
+</div>
+<span style="color: #475467">Included on mailboxes bought through us</span>
+</div>
+
+<section aria-labelledby="ap-h" style="background: #FFFFFF; border: 2px solid #1D4ED8; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<h2 id="ap-h" style="margin: 0; font-size: 18px; font-weight: 600">Waiting for your approval</h2>
+<span style="color: #475467">Rule: reply rate drop · Ask first</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<div>
+<div style="color: #475467; font-weight: 500">What happened</div>
+<p style="margin: 6px 0 0; font-size: 15px">Reply rate on <strong>jake@getacme-mail.com</strong> fell from its 1.2% baseline to 0.6% over 7 days, on 210 sends. Bounces are normal and the domain is not blacklisted.</p>
+</div>
+<div>
+<div style="color: #475467; font-weight: 500">What Autopilot will do</div>
+<ol style="margin: 6px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; font-size: 15px">
+<li>Pause the mailbox in its 2 campaigns</li>
+<li>Keep warmup on for 7 days</li>
+<li>Run a placement test on day 7</li>
+<li>Resume sending if the test passes</li>
+</ol>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="padding: 10px 16px; border-radius: 8px; border: none; background: #1D4ED8; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Approve</button>
+<button type="button" style="padding: 10px 16px; border-radius: 8px; border: 1px solid #D0D5DD; background: #FFFFFF; font: inherit; font-weight: 500; cursor: pointer">Skip this time</button>
+<a href="/preview/ask-ai" style="padding: 10px 16px; border-radius: 8px; border: 1px solid #D0D5DD; color: #101828; text-decoration: none; font-weight: 500">Ask AI why</a>
+</div>
+</section>
+
+<section aria-labelledby="rules-h" style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 12px">
+<div style="padding: 16px 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px">
+<h2 id="rules-h" style="margin: 0; font-size: 16px; font-weight: 600">Rules</h2>
+<span style="color: #475467">Rules only fire above a minimum send count</span>
+</div>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 900px; border-top: 1px solid #E4E7EC">
+<thead><tr>
+<th scope="col" style="width: 34%; color: #475467; font-weight: 500; background: #F9FAFB">When</th>
+<th scope="col" style="width: 34%; color: #475467; font-weight: 500; background: #F9FAFB">Autopilot does</th>
+<th scope="col" style="width: 16%; color: #475467; font-weight: 500; background: #F9FAFB">Mode</th>
+<th scope="col" style="width: 16%; color: #475467; font-weight: 500; background: #F9FAFB">Status</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="font-weight: 500">Reply rate halves against its 30-day baseline</th><td>Pause, re-warm 7 days, test, resume</td><td>Ask first</td><td><span style="color: #067647; font-weight: 600">On</span></td></tr>
+<tr><th scope="row" style="font-weight: 500">Bounce rate spikes in 24 hours</th><td>Pause the mailbox, flag the lead list</td><td>Auto</td><td><span style="color: #067647; font-weight: 600">On</span></td></tr>
+<tr><th scope="row" style="font-weight: 500">Sequencer connection drops</th><td>Reconnect</td><td>Auto</td><td><span style="color: #067647; font-weight: 600">On</span></td></tr>
+<tr><th scope="row" style="font-weight: 500">Domain listed on a major blacklist</th><td>Pause every mailbox on the domain, offer replacement</td><td>Ask first</td><td><span style="color: #067647; font-weight: 600">On</span></td></tr>
+<tr><th scope="row" style="font-weight: 500">Placement test shows mostly spam</th><td>Pause, re-warm 14 days, test again</td><td>Ask first</td><td><span style="color: #475467; font-weight: 600">Off</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="log-h" style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 12px">
+<div style="padding: 16px 20px"><h2 id="log-h" style="margin: 0; font-size: 16px; font-weight: 600">Action log</h2></div>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 900px; border-top: 1px solid #E4E7EC">
+<thead><tr>
+<th scope="col" style="width: 16%; color: #475467; font-weight: 500; background: #F9FAFB">When</th>
+<th scope="col" style="width: 24%; color: #475467; font-weight: 500; background: #F9FAFB">Mailbox</th>
+<th scope="col" style="width: 22%; color: #475467; font-weight: 500; background: #F9FAFB">Action</th>
+<th scope="col" style="width: 28%; color: #475467; font-weight: 500; background: #F9FAFB">Why</th>
+<th scope="col" style="width: 10%; color: #475467; font-weight: 500; background: #F9FAFB"><br></th>
+</tr></thead>
+<tbody>
+<tr><td>Today, 09:12</td><th scope="row" style="font-weight: 500">sara@tryacme.io</th><td>Reconnected to Instantly</td><td>Connection dropped at 07:40</td><td><a href="#">Undo</a></td></tr>
+<tr><td>Yesterday, 18:03</td><th scope="row" style="font-weight: 500">leo@getnorthwind.io</th><td>Paused, lead list flagged</td><td>Bounce rate spiked in 24 hours</td><td><a href="#">Undo</a></td></tr>
+<tr><td>Mon, 10:30</td><th scope="row" style="font-weight: 500">mia@acmehq-mail.com</th><td>Resumed sending</td><td>Placement test passed after re-warm</td><td><a href="#">Undo</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section style="background: #101828; color: #FFFFFF; border-radius: 12px; padding: 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 420px">
+<div style="font-weight: 600; font-size: 16px">Autopilot on mailboxes from other providers</div>
+<p style="margin: 6px 0 0; color: #D0D5DD">[YOUR PRICE] per mailbox a month, or move them to our inboxes and get it included, with unlimited replacements.</p>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<a href="#" style="padding: 10px 16px; border-radius: 8px; background: #FFFFFF; color: #101828; text-decoration: none; font-weight: 600">Move to our inboxes</a>
+<a href="#" style="padding: 10px 16px; border-radius: 8px; border: 1px solid #667085; color: #FFFFFF; text-decoration: none; font-weight: 500">Upgrade</a>
+</div>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>
