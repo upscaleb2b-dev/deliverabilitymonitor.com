@@ -103,6 +103,13 @@ currently claims none of these rather than inventing them.
 | Structured data | Organization + WebSite + SoftwareApplication on `/`, FAQPage on `/faq` |
 | `404.html` | Custom, `noindex, follow`, no canonical. Vercel serves it automatically |
 
+**Search engines.** `/b104d2c323a82f7c31fb2c6eb65d163f.txt` is the IndexNow key: Bing, Yandex, Seznam and
+Naver re-crawl a URL as soon as it is submitted to `https://api.indexnow.org/indexnow`
+with this key (submit the sitemap's URLs after a content change). Google does not
+take IndexNow: add the site in Google Search Console (a DNS TXT record on
+deliverabilitymonitor.com) and submit `/sitemap.xml` there once. Bump each
+`<lastmod>` in `sitemap.xml` when its page changes.
+
 **`assets/og.png` is generated, not hand-drawn.** The source template is a
 throwaway HTML file rendered headless at 1200×630. If the headline or branding
 changes, the card has to be re-rendered — it will not update itself.
