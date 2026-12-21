@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DMARC record monitoring — Deliverability Monitor</title>
+<meta name="description" content="Watching the DMARC record itself: policy downgrades, records dropped in a DNS migration, and the duplicate record that silently switches DMARC off entirely." />
+<link rel="canonical" href="https://www.deliverabilitymonitor.com/dmarc-monitoring" />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.deliverabilitymonitor.com/dmarc-monitoring" />
+<meta property="og:title" content="DMARC record monitoring — Deliverability Monitor" />
+<meta property="og:description" content="Watching the DMARC record itself: policy downgrades, records dropped in a DNS migration, and the duplicate record that silently switches DMARC off entirely." />
+<meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Deliverability Monitor — the deliverability layer for AI-native outbound" />
+<meta property="og:site_name" content="Deliverability Monitor" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" sizes="any" />
+<link rel="icon" href="/assets/icons/favicon-16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180" />
+<meta name="theme-color" content="#F6F7F9" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1825568108268829');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+<!-- Tracking: WarmInboxes network (GTM, GA4, Meta, X, OpenAI), the same IDs as warminboxes.com
+     so a visitor is one audience across every site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E7DJJB6E4D');
+  !function(e,t,n,s){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+  },s.version='1.1',s.queue=[])}(window,document,'script');
+  twq('config','r5gy0');
+  !function(w){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q}(window);
+  oaiq("init",{pixelId:"KWLAA4TJp59qW7nXZQF1kw"});
+  (function () {
+    var srcs = [
+      'https://www.googletagmanager.com/gtm.js?id=GTM-N4S35S8Z',
+      'https://www.googletagmanager.com/gtag/js?id=G-E7DJJB6E4D',
+      'https://static.ads-twitter.com/uwt.js',
+      'https://bzrcdn.openai.com/sdk/oaiq.min.js'
+    ];
+    for (var i = 0; i < srcs.length; i++) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = srcs[i];
+      document.head.appendChild(s);
+    }
+  })();
+</script>
+<!-- End tracking -->
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N4S35S8Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
+/></noscript>
+
+<header class="site-head">
+  <div class="site-head-inner">
+    <a class="site-word" href="/">Deliverability Monitor</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/what-we-monitor">What we monitor</a>
+      <a href="/how-it-works">How it works</a>
+      <a href="/ai-native">AI native</a>
+      <a href="/api-docs">API</a>
+      <a href="/faq">FAQ</a>
+    </nav>
+    <a class="site-signin" href="https://app.deliverabilitymonitor.com/">Sign in</a>
+    <a class="site-cta" href="https://app.deliverabilitymonitor.com/">Start free</a>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <header class="section-head">
+      <h1>DMARC record monitoring</h1>
+      <p class="section-sub">This watches your DMARC record — not your DMARC reports. They are different jobs, and the record is the one that fails silently.</p>
+    </header>
+
+    <div class="legal">
+
+<h2>Record monitoring is not report analysis</h2>
+<p>
+  Most things sold as "DMARC monitoring" are report aggregators: they collect the XML that receivers
+  send to your <code>rua=</code> address and tell you who is sending as you. That is useful and it is a
+  different job from this one. Report analysis assumes your record is correct and asks what your senders
+  are doing. Record monitoring asks whether the policy you think you published is still the policy
+  receivers actually read.
+</p>
+
+<h2>Three ways a DMARC record stops working</h2>
+<ol class="list-plain">
+  <li>
+    <strong>It gets dropped.</strong> DNS migrations, nameserver changes and zone rebuilds lose
+    <code>_dmarc</code> records regularly, because it is a subdomain record and whoever moves the zone
+    is usually thinking about MX and A records.
+  </li>
+  <li>
+    <strong>The policy gets downgraded.</strong> Someone sets <code>p=none</code> to debug a delivery
+    problem and never sets it back. The record is present and valid, and enforcing nothing.
+  </li>
+  <li>
+    <strong>A second record appears — and cancels out the first.</strong> This is the one worth
+    understanding, because it is invisible from reading either record. If a receiver finds more than one
+    valid DMARC record at <code>_dmarc</code>, the specification requires it to stop and apply no DMARC
+    policy at all. Both records can be individually perfect. The domain is published as protected and is
+    not protected. It happens most often when someone enables a DNS provider's managed DMARC feature
+    alongside a hand-written record — and because every single-record checker parses the first one it
+    finds and reports it as fine, the usual tools will tell you everything is healthy.
+  </li>
+</ol>
+<p>
+  That third case is the argument for monitoring the record rather than checking it. Nobody re-checks a
+  record they already know is correct, and that is precisely the state in which it breaks.
+</p>
+
+<div class="legal-meta">
+  <strong>What this cannot see.</strong> This reads the published record. It does not collect or parse
+  your aggregate reports, so it cannot tell you which of your senders are failing alignment — for that
+  you need the <code>rua=</code> XML. It also cannot tell you whether an individual message aligned,
+  which only that message's headers show.
+</div>
+
+<h2>What is watched</h2>
+<ul class="list-plain">
+  <li>Whether a record exists at <code>_dmarc</code>, and whether more than one does.</li>
+  <li>The policy, and whether it is enforced or monitoring only.</li>
+  <li><code>pct=</code>, so a policy applying to a fraction of mail is not mistaken for full enforcement.</li>
+  <li>Whether a reporting address is set at all — enforcing with no <code>rua=</code> means quarantining
+    mail with no way to find out what you quarantined.</li>
+</ul>
+
+      <h2>Need a one-off answer right now?</h2>
+      <p>Grade one domain free on <a href="/#domain-check">the homepage checker</a>. To read the aggregate XML your domain already receives, use the <a href="https://warminboxes.com/dmarc-report-analyzer" target="_blank" rel="noopener">WarmInboxes DMARC report analyzer</a>.</p>
+
+      <h2>Related</h2>
+      <ul class="list-plain">
+        <li><a href="/blacklist-monitoring">Blacklist monitoring</a></li>
+        <li><a href="/spf-monitoring">SPF monitoring</a></li>
+        <li><a href="/inbox-health-monitoring">Inbox health monitoring</a></li>
+        <li><a href="/what-we-monitor">Everything we monitor</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ closing cta ══════════════════════════════════════════════ -->
+  <section class="cta">
+    <div class="cta-inner">
+      <h2>See your fleet's health today</h2>
+      <p class="section-sub">
+        Monitoring is free for good, and works with any inbox provider. About five minutes to set up.
+      </p>
+      <a class="cta-btn" href="https://app.deliverabilitymonitor.com/">start free <span aria-hidden="true">&gt;</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Deliverability Monitor · Every mailbox checked and graded daily</span>
+    <nav class="site-foot-links" aria-label="Footer">
+      <a href="/what-we-monitor">What we monitor</a>
+      <a href="/how-it-works">How it works</a>
+      <a href="/ai-native">AI native</a>
+      <a href="/api-docs">API</a>
+      <a href="/faq">FAQ</a>
+      <a href="/preview">Preview</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="https://burnedinbox.com" target="_blank" rel="noopener">Free tools</a>
+      <a href="mailto:hello@deliverabilitymonitor.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>

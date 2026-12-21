@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Inbox health monitoring for cold email fleets — Deliverability Monitor</title>
+<meta name="description" content="Every mailbox checked and graded daily against its own reply-rate baseline, so a single dying inbox is visible before the fleet average moves." />
+<link rel="canonical" href="https://www.deliverabilitymonitor.com/inbox-health-monitoring" />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.deliverabilitymonitor.com/inbox-health-monitoring" />
+<meta property="og:title" content="Inbox health monitoring for cold email fleets — Deliverability Monitor" />
+<meta property="og:description" content="Every mailbox checked and graded daily against its own reply-rate baseline, so a single dying inbox is visible before the fleet average moves." />
+<meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Deliverability Monitor — the deliverability layer for AI-native outbound" />
+<meta property="og:site_name" content="Deliverability Monitor" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" sizes="any" />
+<link rel="icon" href="/assets/icons/favicon-16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180" />
+<meta name="theme-color" content="#F6F7F9" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1825568108268829');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+<!-- Tracking: WarmInboxes network (GTM, GA4, Meta, X, OpenAI), the same IDs as warminboxes.com
+     so a visitor is one audience across every site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E7DJJB6E4D');
+  !function(e,t,n,s){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+  },s.version='1.1',s.queue=[])}(window,document,'script');
+  twq('config','r5gy0');
+  !function(w){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q}(window);
+  oaiq("init",{pixelId:"KWLAA4TJp59qW7nXZQF1kw"});
+  (function () {
+    var srcs = [
+      'https://www.googletagmanager.com/gtm.js?id=GTM-N4S35S8Z',
+      'https://www.googletagmanager.com/gtag/js?id=G-E7DJJB6E4D',
+      'https://static.ads-twitter.com/uwt.js',
+      'https://bzrcdn.openai.com/sdk/oaiq.min.js'
+    ];
+    for (var i = 0; i < srcs.length; i++) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = srcs[i];
+      document.head.appendChild(s);
+    }
+  })();
+</script>
+<!-- End tracking -->
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N4S35S8Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
+/></noscript>
+
+<header class="site-head">
+  <div class="site-head-inner">
+    <a class="site-word" href="/">Deliverability Monitor</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/what-we-monitor">What we monitor</a>
+      <a href="/how-it-works">How it works</a>
+      <a href="/ai-native">AI native</a>
+      <a href="/api-docs">API</a>
+      <a href="/faq">FAQ</a>
+    </nav>
+    <a class="site-signin" href="https://app.deliverabilitymonitor.com/">Sign in</a>
+    <a class="site-cta" href="https://app.deliverabilitymonitor.com/">Start free</a>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <header class="section-head">
+      <h1>Inbox health monitoring</h1>
+      <p class="section-sub">A fleet average is the last place a dying mailbox shows up. By the time it moves, several mailboxes have been quietly failing for weeks.</p>
+    </header>
+
+    <div class="legal">
+
+<h2>Why averages hide the problem</h2>
+<p>
+  Run 100 mailboxes and one of them going to zero moves your overall reply rate by a rounding error. Ten
+  of them going to zero is visible — and is also three weeks and a large part of your list too late. The
+  signal you need is per-mailbox, and it has to be compared against that mailbox's own history rather
+  than against the fleet, because mailboxes legitimately differ. A mailbox sending to a harder segment
+  has always replied at a lower rate. That is not degradation; a drop from its own normal is.
+</p>
+
+<h2>What a baseline actually means here</h2>
+<p>
+  Each mailbox accumulates its own reply-rate baseline over a rolling window, and is graded against
+  that. Two details decide whether such a number is worth anything:
+</p>
+<ul class="list-plain">
+  <li><strong>Auto-replies are stripped.</strong> Out-of-office and bounce-back messages are replies as
+    far as most tooling is concerned, which is how a mailbox that stopped getting human answers keeps
+    reporting a healthy reply rate.</li>
+  <li><strong>Volume gates the verdict.</strong> A mailbox that sent 11 messages this week has no
+    meaningful reply rate, and treating it as a signal produces alerts nobody trusts. Rules only fire
+    above a minimum send count.</li>
+</ul>
+
+<h2>Bounces are a lagging indicator</h2>
+<p>
+  The common instinct is to watch the bounce rate, and it is the wrong first signal for spam placement.
+  When mail starts being filed in the spam folder it is still being <em>accepted</em> — the receiving
+  server takes it, returns a success, and quietly puts it where nobody looks. Bounces stay normal. The
+  only thing that moves is that humans stop answering. A mailbox landing in spam and a mailbox with
+  nothing interesting to say look identical on a bounce chart and completely different against a
+  reply-rate baseline.
+</p>
+
+<div class="legal-meta">
+  <strong>What this cannot see.</strong> No mailbox provider publishes a sender reputation score.
+  Google and Microsoft hold that privately, and anyone selling you "your sender reputation" as a number
+  has inferred it. The health grade here is our own measure, derived from the signals described on this
+  site, and it does not guarantee inbox placement. It is a way of noticing change early, not an oracle.
+</div>
+
+<h2>What you do with it</h2>
+<p>
+  The point of catching it on day one rather than week three is that the cheap fixes still work. A
+  mailbox pulled from sending, re-warmed for a week and placement-tested before it goes back usually
+  recovers. The same mailbox after three more weeks of sending into spam often does not, and the leads
+  it contacted in the meantime cannot be contacted again.
+</p>
+
+      <h2>Want to see it on your own fleet?</h2>
+      <p>Monitoring is free for good, on mailboxes from any provider. <a href="https://app.deliverabilitymonitor.com/">Start free</a> — no card.</p>
+
+      <h2>Related</h2>
+      <ul class="list-plain">
+        <li><a href="/blacklist-monitoring">Blacklist monitoring</a></li>
+        <li><a href="/spf-monitoring">SPF monitoring</a></li>
+        <li><a href="/dmarc-monitoring">DMARC monitoring</a></li>
+        <li><a href="/what-we-monitor">Everything we monitor</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ closing cta ══════════════════════════════════════════════ -->
+  <section class="cta">
+    <div class="cta-inner">
+      <h2>See your fleet's health today</h2>
+      <p class="section-sub">
+        Monitoring is free for good, and works with any inbox provider. About five minutes to set up.
+      </p>
+      <a class="cta-btn" href="https://app.deliverabilitymonitor.com/">start free <span aria-hidden="true">&gt;</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Deliverability Monitor · Every mailbox checked and graded daily</span>
+    <nav class="site-foot-links" aria-label="Footer">
+      <a href="/what-we-monitor">What we monitor</a>
+      <a href="/how-it-works">How it works</a>
+      <a href="/ai-native">AI native</a>
+      <a href="/api-docs">API</a>
+      <a href="/faq">FAQ</a>
+      <a href="/preview">Preview</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="https://burnedinbox.com" target="_blank" rel="noopener">Free tools</a>
+      <a href="mailto:hello@deliverabilitymonitor.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>
