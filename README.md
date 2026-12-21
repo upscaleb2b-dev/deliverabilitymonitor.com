@@ -128,6 +128,14 @@ Search Console (verified by a DNS TXT record on deliverabilitymonitor.com).
 
 `scripts/` is in `.vercelignore`: everything else in the repo is served.
 
+**The logo.** `assets/icons/` holds the mark (`mark.svg`, `mark-small.svg` for
+under 24px) and the favicons and app icons built from it, plus the full lockup
+as `logo-lockup-on-light.png` and `logo-lockup-on-dark.png`. The lockup is a
+render, not a source file: the real lockup is the inline SVG plus live Inter
+text in each page header, so re-run `node scripts/render-lockup.mjs` if the
+mark, the typeface or the brand colours change. That script needs Playwright on
+the machine; it is not a dependency of this repo.
+
 **`assets/og.png` is generated, not hand-drawn.** The source template is a
 throwaway HTML file rendered headless at 1200×630. If the headline or branding
 changes, the card has to be re-rendered — it will not update itself.
