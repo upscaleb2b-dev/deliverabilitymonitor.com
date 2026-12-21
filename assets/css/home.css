@@ -68,7 +68,9 @@ input, button { font: inherit; max-width: 100%; }
 }
 
 .hd-in { display: flex; align-items: center; gap: 8px 26px; padding: 13px 28px; max-width: var(--wrap); margin: 0 auto; }
-.hd-word { font-family: var(--display); font-weight: 800; font-size: 18.5px; letter-spacing: -0.025em; text-decoration: none; white-space: nowrap; }
+.hd-word { display: inline-flex; align-items: center; gap: 9px; font-family: var(--display); font-weight: 800; font-size: 18.5px; letter-spacing: -0.025em; text-decoration: none; white-space: nowrap; }
+/* currentColor on the D, --accent on the flap and arcs, so one markup works on any background. */
+.wordmark { width: 25px; height: 25px; flex: none; }
 .hd-nav { display: flex; gap: 2px; flex: 1 1 auto; font-size: 15px; }
 .hd-nav a { padding: 9px 11px; border-radius: 8px; color: var(--muted); text-decoration: none; white-space: nowrap; }
 .hd-nav a:hover { background: var(--bg); color: var(--text); }
