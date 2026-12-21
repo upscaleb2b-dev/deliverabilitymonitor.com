@@ -6,6 +6,10 @@ MCP server itself — see "Blocking" at the bottom.
 
 Last updated 17 December 2026.
 
+> This file covers the free, no-login domain checker at `www.deliverabilitymonitor.com/mcp`.
+> For the signed-in fleet connector at `app.deliverabilitymonitor.com/mcp`, use
+> `docs/claude-submission.md` (Claude connector and plugin) and `docs/chatgpt-submission.md`.
+
 ---
 
 ## Name
