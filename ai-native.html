@@ -105,36 +105,80 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
       </p>
     </header>
 
+    <h2 class="group-head">Available now</h2>
+    <p class="group-sub">
+      Working today, on any MCP client, with no account and nothing to install.
+    </p>
+
     <div class="ai-grid">
-      <article class="panel panel-tall">
+      <article class="panel">
+        <span class="chip chip-beta panel-chip">live</span>
+        <h3>MCP server</h3>
+        <p>
+          A remote Model Context Protocol server over streamable HTTP. Add the endpoint to
+          any MCP client — nothing to install, no key to get, and every tool is read-only.
+          It reports; it never sends mail or changes anything.
+        </p>
+        <pre class="code code-url"><code>https:<span class="c-dim">//</span>www.deliverabilitymonitor.com<span class="c-dim">/</span>mcp
+<span class="c-green">✓</span> 6 tools registered
+<span class="c-dim">  auth · spf · dkim · dmarc · mx · blocklists</span></code></pre>
+      </article>
+    </div>
+
+    <h2 class="group-head">Coming soon</h2>
+    <p class="group-sub">
+      Four more ways in, none of them available yet. Until each one lands, the MCP server
+      above already covers the same checks from any client that speaks MCP.
+    </p>
+
+    <div class="ai-grid ai-grid-2">
+      <article class="panel">
         <span class="chip chip-soon panel-chip">soon</span>
-        <h3>Skills for Claude</h3>
-        <p>Drop-in skills so Claude can audit domains, read placement data and plan a fix without leaving your terminal.</p>
-        <pre class="code"><code><span class="c-dim">/</span>deliverability-audit <span class="c-dim">&lt;domain&gt;</span>
-<span class="c-dim">/</span>inbox-placement <span class="c-dim">&lt;mailbox&gt;</span>
-<span class="c-dim">/</span>warmup-plan <span class="c-dim">&lt;pool&gt;</span>
-<span class="c-dim">/</span>blacklist-check <span class="c-dim">&lt;domain&gt;</span></code></pre>
+        <h3>ChatGPT app</h3>
+        <p>
+          Listed in OpenAI's directory, so the advisor can be added from inside ChatGPT
+          rather than configured by hand. Sign in with ChatGPT and Ask AI keeps working in
+          the app too.
+        </p>
       </article>
 
-      <article class="panel panel-tall">
+      <article class="panel">
         <span class="chip chip-soon panel-chip">soon</span>
-        <h3>Prompts for GPT, Grok &amp; Perplexity</h3>
-        <p>Copy-paste prompt packs that turn any frontier model into a deliverability analyst over your own data.</p>
+        <h3>Claude connector</h3>
+        <p>
+          The same server, listed in Claude's directory so it can be added in one click
+          instead of pasting an endpoint into settings.
+        </p>
+      </article>
+
+      <article class="panel">
+        <span class="chip chip-soon panel-chip">soon</span>
+        <h3>Skills for Claude</h3>
+        <p>
+          Drop-in skills that go past single lookups: audit a whole sending domain, read
+          placement history, and come back with an ordered fix rather than a table of
+          records.
+        </p>
         <ul class="list list-plain">
-          <li><span class="prompt">&gt;</span> daily inbox health digest</li>
-          <li><span class="prompt">&gt;</span> root-cause a reply rate drop</li>
-          <li><span class="prompt">&gt;</span> domain rotation planner</li>
-          <li><span class="prompt">&gt;</span> spam complaint triage</li>
+          <li>Audit every domain in a fleet in one pass</li>
+          <li>Read placement and reply-rate history, not just today</li>
+          <li>Plan a warm-up or a rotation and explain the order</li>
         </ul>
       </article>
 
-      <article class="panel panel-tall">
-        <span class="chip chip-beta panel-chip">live</span>
-        <h3>MCP server</h3>
-        <p>A remote Model Context Protocol server. Add the endpoint to any MCP client — nothing to install, no key, and every tool is read-only.</p>
-        <pre class="code"><code>https:<span class="c-dim">//</span>www.deliverabilitymonitor.com<span class="c-dim">/</span>mcp
-<span class="c-green">✓</span> 6 tools registered
-<span class="c-dim">  spf · dkim · dmarc · mx · blocklists</span></code></pre>
+      <article class="panel">
+        <span class="chip chip-soon panel-chip">soon</span>
+        <h3>Prompts for GPT, Grok &amp; Perplexity</h3>
+        <p>
+          Copy-paste prompt packs that turn any frontier model into a deliverability
+          analyst over your own data.
+        </p>
+        <ul class="list list-plain">
+          <li>Daily inbox health digest</li>
+          <li>Root-cause a reply rate drop</li>
+          <li>Domain rotation planner</li>
+          <li>Spam complaint triage</li>
+        </ul>
       </article>
     </div>
   </section>

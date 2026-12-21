@@ -155,6 +155,8 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
 }
 
 .panel h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 700; }
+/* The chip is absolutely positioned, so a long heading runs underneath it. */
+.panel:has(> .panel-chip) h3 { padding-right: 62px; }
 .panel h3 a { color: inherit; text-decoration: none; }
 .panel h3 a:hover { color: var(--accent); }
 .panel p { margin: 0; color: var(--muted); font-size: 14px; }
@@ -168,9 +170,32 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
   gap: 16px;
 }
 
+/* Four cards in the auto-fit grid above land 3 + 1, which reads as a mistake.
+   A wider minimum gives 2 x 2 at desktop and still collapses to one column. */
+.ai-grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); }
+
 .rail-head { margin: 0 0 4px; font-weight: 700; }
 .rail-head-sm { margin: 0 0 4px; font-weight: 700; font-size: 14px; }
 .rail-sub { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* ── plugin showcase ──────────────────────────────────────────────── */
+
+.group-head {
+  margin: 44px 0 6px;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.group-head:first-child { margin-top: 0; }
+.group-sub { margin: 0 0 18px; color: var(--muted); font-size: 15px; max-width: 62ch; }
+
+/* A URL is a single unbreakable token, so a plain .code block scrolls it
+   sideways inside the card. Let this one wrap instead. The element selector
+   is load-bearing: .code is declared later in this file and would otherwise
+   win on source order and restore white-space: pre. */
+pre.code-url { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* ── chips ────────────────────────────────────────────────────────── */
 
