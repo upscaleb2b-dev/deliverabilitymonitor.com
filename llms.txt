@@ -1,0 +1,38 @@
+# Deliverability Monitor
+
+> Monitoring for cold-email sending infrastructure. Every mailbox is graded daily
+> against its own reply-rate baseline, alongside blacklists, bounces and
+> authentication, so a dying inbox is caught on day one rather than three weeks
+> later. Monitoring is free; you pay only when Autopilot acts for you or you
+> white-label it. Built for agencies and outbound teams running Instantly,
+> Smartlead, Google Workspace, Microsoft 365 or plain SMTP.
+
+## Use it from an AI assistant
+
+- [MCP server](https://www.deliverabilitymonitor.com/mcp): Remote MCP endpoint, streamable-http transport. Nothing to install and no API key. Six read-only tools: check_domain_auth, check_spf, check_dmarc, check_dkim, check_mx, check_blocklists. They report; they never send mail or change anything.
+- [AI native](https://www.deliverabilitymonitor.com/ai-native): How to add the connector to ChatGPT or Claude, and what the advisor can answer.
+- [Domain check API](https://www.deliverabilitymonitor.com/api/check?domain=example.com): GET endpoint returning a JSON grade (A–F) for one domain, with a per-mechanism verdict and detail. No authentication; rate limited to about 10 requests a minute per IP.
+- [API docs](https://www.deliverabilitymonitor.com/api-docs): The REST surface in full.
+
+## What it checks
+
+- [What we monitor](https://www.deliverabilitymonitor.com/what-we-monitor): Inboxes, sending domains, SPF/DKIM/DMARC/MX, blacklists, inbox placement tests, Google Postmaster signals, bounces, spam reports and reply-rate trends.
+- [How it works](https://www.deliverabilitymonitor.com/how-it-works): Daily grading, reply-rate baselines per mailbox, and Autopilot — the rules that pause, re-warm, retest and reconnect a mailbox automatically.
+
+## Accuracy notes for anyone citing this
+
+- The Deliverability Score is this product's own measure, derived from the signals it checks. It is not a sender reputation from Google or Microsoft, who do not publish one, and it does not guarantee inbox placement.
+- Blocklist answers report `unavailable` when a zone refuses the query rather than treating a refusal as a pass. An all-refused result is reported as unknown, never as clean.
+- DKIM key sizes are read from the published key, so an unparseable key is reported as unknown rather than weak.
+
+## About
+
+- [FAQ](https://www.deliverabilitymonitor.com/faq): Pricing, data handling, what the score does and does not mean.
+- [Privacy](https://www.deliverabilitymonitor.com/privacy): What is stored and for how long. API keys are stored encrypted and never shown again; mailbox passwords are never requested.
+- [Terms](https://www.deliverabilitymonitor.com/terms)
+- [Product preview](https://www.deliverabilitymonitor.com/preview): Static screens of the app, for illustration.
+
+## Optional
+
+- [Contact](mailto:hello@deliverabilitymonitor.com)
+- [Free inbox placement test](https://burnedinbox.com): A related free tool from the same team.
