@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>SPF monitoring: catching record drift — Deliverability Monitor</title>
+<title>SPF monitoring: catching record drift · Deliverability Monitor</title>
 <meta name="description" content="SPF records are not static. Monitoring catches the lookup count creeping to the RFC 7208 limit, and the edits that silently break authentication." />
 <link rel="canonical" href="https://www.deliverabilitymonitor.com/spf-monitoring" />
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://www.deliverabilitymonitor.com/spf-monitoring" />
-<meta property="og:title" content="SPF monitoring: catching record drift — Deliverability Monitor" />
+<meta property="og:title" content="SPF monitoring: catching record drift · Deliverability Monitor" />
 <meta property="og:description" content="SPF records are not static. Monitoring catches the lookup count creeping to the RFC 7208 limit, and the edits that silently break authentication." />
 <meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Deliverability Monitor — the deliverability layer for AI-native outbound" />
+<meta property="og:image:alt" content="Deliverability Monitor: the deliverability layer for AI-native outbound" />
 <meta property="og:site_name" content="Deliverability Monitor" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -112,7 +112,7 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
   three includes, but if one of those expands to five more, you are at eight before you notice.
 </p>
 <p>
-  Cross the limit and SPF does not degrade gracefully — it returns <em>permerror</em>, and a receiver
+  Cross the limit and SPF does not degrade gracefully. It returns <em>permerror</em>, and a receiver
   treats that as SPF failing outright. Nothing in your sequencer changes. No bounce says "SPF". The
   record still looks reasonable if you read it. The only visible symptom is that mail starts landing in
   spam, which you will probably attribute to your copy.
@@ -127,7 +127,7 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 <ul class="list-plain">
   <li><strong>The lookup count</strong>, resolved recursively through the whole include tree, so you see
     the real number rather than the number of lines in your record.</li>
-  <li><strong>Headroom</strong> — being at nine of ten is not a failure today and is a failure the next
+  <li><strong>Headroom.</strong> Being at nine of ten is not a failure today and is a failure the next
     time a vendor expands their own record, which they can do without telling you.</li>
   <li><strong>The all qualifier</strong>, so a record that was switched from <code>-all</code> to
     <code>?all</code> during some debugging session and never switched back does not stay that way.</li>
@@ -137,7 +137,7 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 <div class="legal-meta">
   <strong>What this cannot see.</strong> This evaluates the record you publish. It cannot tell you
   whether a particular message passed SPF, because that depends on the envelope sender and the IP that
-  actually sent it — which only the headers of a received message show. For that question you need a
+  actually sent it, which only the headers of a received message show. For that question you need a
   real message, not a DNS lookup.
 </div>
 

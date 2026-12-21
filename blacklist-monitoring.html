@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Blacklist monitoring for cold email domains — Deliverability Monitor</title>
+<title>Blacklist monitoring for cold email domains · Deliverability Monitor</title>
 <meta name="description" content="A blacklist check is only true for the second you ran it. Daily sweeps across six zones, with refused lookups reported as unknown rather than clean." />
 <link rel="canonical" href="https://www.deliverabilitymonitor.com/blacklist-monitoring" />
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://www.deliverabilitymonitor.com/blacklist-monitoring" />
-<meta property="og:title" content="Blacklist monitoring for cold email domains — Deliverability Monitor" />
+<meta property="og:title" content="Blacklist monitoring for cold email domains · Deliverability Monitor" />
 <meta property="og:description" content="A blacklist check is only true for the second you ran it. Daily sweeps across six zones, with refused lookups reported as unknown rather than clean." />
 <meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Deliverability Monitor — the deliverability layer for AI-native outbound" />
+<meta property="og:image:alt" content="Deliverability Monitor: the deliverability layer for AI-native outbound" />
 <meta property="og:site_name" content="Deliverability Monitor" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -110,7 +110,7 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
   Listings are events, not states. A domain gets added at some point in a day, and from that moment a
   share of your mail starts being rejected or filed in bulk. The reply rate falls first, the bounce
   rate follows, and by the time either is obvious enough to investigate you are typically three to ten
-  days past the listing — with every send in between spent on leads you cannot email again.
+  days past the listing, with every send in between spent on leads you cannot email again.
 </p>
 <p>
   Running the same check by hand each morning is the usual answer, and it fails for the usual reason:
@@ -125,9 +125,9 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
   questions:
 </p>
 <ul class="list-plain">
-  <li><strong>Domain zones</strong> — Spamhaus DBL and SURBL, queried with the sending domain itself.
+  <li><strong>Domain zones.</strong> Spamhaus DBL and SURBL, queried with the sending domain itself.
     These are what a domain reputation problem shows up on.</li>
-  <li><strong>IP zones</strong> — Spamhaus ZEN, SpamCop, Barracuda and SORBS, queried with the sending
+  <li><strong>IP zones.</strong> Spamhaus ZEN, SpamCop, Barracuda and SORBS, queried with the sending
     IP. On shared sending infrastructure these can be listed because of someone else entirely, which is
     worth knowing before you start rewriting your copy.</li>
 </ul>
@@ -137,8 +137,8 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 </p>
 
 <div class="legal-meta">
-  <strong>What this cannot see.</strong> Three of those zones — Spamhaus ZEN, Spamhaus DBL and
-  Barracuda — refuse queries that arrive through a public resolver. When a zone refuses, it is reported
+  <strong>What this cannot see.</strong> Three of those zones (Spamhaus ZEN, Spamhaus DBL and
+  Barracuda) refuse queries that arrive through a public resolver. When a zone refuses, it is reported
   as <em>unavailable</em>, never as clean, and a domain whose every zone refused is reported as unknown
   rather than passing. A great many free blacklist checkers quietly treat a refusal as a clean result,
   which is how a listed domain gets a green tick. Definitive Spamhaus answers need a paid query key.

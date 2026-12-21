@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>DMARC record monitoring — Deliverability Monitor</title>
+<title>DMARC record monitoring · Deliverability Monitor</title>
 <meta name="description" content="Watching the DMARC record itself: policy downgrades, records dropped in a DNS migration, and the duplicate record that silently switches DMARC off entirely." />
 <link rel="canonical" href="https://www.deliverabilitymonitor.com/dmarc-monitoring" />
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://www.deliverabilitymonitor.com/dmarc-monitoring" />
-<meta property="og:title" content="DMARC record monitoring — Deliverability Monitor" />
+<meta property="og:title" content="DMARC record monitoring · Deliverability Monitor" />
 <meta property="og:description" content="Watching the DMARC record itself: policy downgrades, records dropped in a DNS migration, and the duplicate record that silently switches DMARC off entirely." />
 <meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Deliverability Monitor — the deliverability layer for AI-native outbound" />
+<meta property="og:image:alt" content="Deliverability Monitor: the deliverability layer for AI-native outbound" />
 <meta property="og:site_name" content="Deliverability Monitor" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -100,7 +100,7 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
   <section class="section">
     <header class="section-head">
       <h1>DMARC record monitoring</h1>
-      <p class="section-sub">This watches your DMARC record — not your DMARC reports. They are different jobs, and the record is the one that fails silently.</p>
+      <p class="section-sub">This watches your DMARC record, not your DMARC reports. They are different jobs, and the record is the one that fails silently.</p>
     </header>
 
     <div class="legal">
@@ -126,12 +126,12 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
     problem and never sets it back. The record is present and valid, and enforcing nothing.
   </li>
   <li>
-    <strong>A second record appears — and cancels out the first.</strong> This is the one worth
+    <strong>A second record appears, and cancels out the first.</strong> This is the one worth
     understanding, because it is invisible from reading either record. If a receiver finds more than one
     valid DMARC record at <code>_dmarc</code>, the specification requires it to stop and apply no DMARC
     policy at all. Both records can be individually perfect. The domain is published as protected and is
     not protected. It happens most often when someone enables a DNS provider's managed DMARC feature
-    alongside a hand-written record — and because every single-record checker parses the first one it
+    alongside a hand-written record, and because every single-record checker parses the first one it
     finds and reports it as fine, the usual tools will tell you everything is healthy.
   </li>
 </ol>
@@ -142,7 +142,7 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 
 <div class="legal-meta">
   <strong>What this cannot see.</strong> This reads the published record. It does not collect or parse
-  your aggregate reports, so it cannot tell you which of your senders are failing alignment — for that
+  your aggregate reports, so it cannot tell you which of your senders are failing alignment. For that
   you need the <code>rua=</code> XML. It also cannot tell you whether an individual message aligned,
   which only that message's headers show.
 </div>
@@ -152,7 +152,7 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
   <li>Whether a record exists at <code>_dmarc</code>, and whether more than one does.</li>
   <li>The policy, and whether it is enforced or monitoring only.</li>
   <li><code>pct=</code>, so a policy applying to a fraction of mail is not mistaken for full enforcement.</li>
-  <li>Whether a reporting address is set at all — enforcing with no <code>rua=</code> means quarantining
+  <li>Whether a reporting address is set at all, since enforcing with no <code>rua=</code> means quarantining
     mail with no way to find out what you quarantined.</li>
 </ul>
 
