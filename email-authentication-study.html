@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>We checked 80 companies that sell email software — Deliverability Monitor</title>
+<meta name="description" content="The companies selling deliverability enforce DMARC less often than the ESPs they audit. A census of 80 email vendors, run on live DNS." />
+<meta name="robots" content="noindex" />  <!-- REMOVE AT PUBLICATION: names three companies; must not be discoverable until they are notified and warminboxes.com is fixed. -->
+<link rel="canonical" href="https://www.deliverabilitymonitor.com/email-authentication-study" />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.deliverabilitymonitor.com/email-authentication-study" />
+<meta property="og:title" content="We checked 80 companies that sell email software — Deliverability Monitor" />
+<meta property="og:description" content="The companies selling deliverability enforce DMARC less often than the ESPs they audit. A census of 80 email vendors, run on live DNS." />
+<meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Deliverability Monitor — the deliverability layer for AI-native outbound" />
+<meta property="og:site_name" content="Deliverability Monitor" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" sizes="any" />
+<link rel="icon" href="/assets/icons/favicon-16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180" />
+<meta name="theme-color" content="#F6F7F9" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1825568108268829');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+<!-- Tracking: WarmInboxes network (GTM, GA4, Meta, X, OpenAI), the same IDs as warminboxes.com
+     so a visitor is one audience across every site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E7DJJB6E4D');
+  !function(e,t,n,s){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+  },s.version='1.1',s.queue=[])}(window,document,'script');
+  twq('config','r5gy0');
+  !function(w){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q}(window);
+  oaiq("init",{pixelId:"KWLAA4TJp59qW7nXZQF1kw"});
+  (function () {
+    var srcs = [
+      'https://www.googletagmanager.com/gtm.js?id=GTM-N4S35S8Z',
+      'https://www.googletagmanager.com/gtag/js?id=G-E7DJJB6E4D',
+      'https://static.ads-twitter.com/uwt.js',
+      'https://bzrcdn.openai.com/sdk/oaiq.min.js'
+    ];
+    for (var i = 0; i < srcs.length; i++) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = srcs[i];
+      document.head.appendChild(s);
+    }
+  })();
+</script>
+<!-- End tracking -->
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N4S35S8Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
+/></noscript>
+
+<header class="site-head">
+  <div class="site-head-inner">
+    <a class="site-word" href="/">Deliverability Monitor</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/what-we-monitor">What we monitor</a>
+      <a href="/how-it-works">How it works</a>
+      <a href="/ai-native">AI native</a>
+      <a href="/api-docs">API</a>
+      <a href="/faq">FAQ</a>
+    </nav>
+    <a class="site-signin" href="https://app.deliverabilitymonitor.com/">Sign in</a>
+    <a class="site-cta" href="https://app.deliverabilitymonitor.com/">Start free</a>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <header class="section-head">
+      <h1>We checked 80 companies that sell email software</h1>
+      <p class="section-sub">
+        The ones selling deliverability enforce DMARC less often than the ESPs they audit.
+        Live DNS, 21 December 2026.
+      </p>
+    </header>
+
+    <div class="legal">
+
+      <!-- ══ REMOVE THIS BLOCK AT PUBLICATION ═══════════════════════════
+           Checklist before this page goes live:
+             1. Fix the two DMARC records on warminboxes.com.
+             2. Send the three notification emails.
+             3. Wait 14 days, re-run scan.mjs, replace every PENDING_RESCAN.
+             4. Delete this banner and the noindex meta in <head>.
+             5. Add the page to sitemap.xml and link it from the homepage.
+           ══════════════════════════════════════════════════════════════ -->
+      <div class="legal-meta" style="border-left-color:#B42318">
+        <strong>Draft, not published.</strong> The companies named below have not been
+        contacted yet and the status column is unresolved. This page is noindex and is in
+        no sitemap. Do not share this URL.
+      </div>
+
+      <div class="legal-meta">
+        <strong>Method, in one paragraph.</strong> On 21 December 2026 we looked up the live
+        DNS of 80 companies that sell email software, in three groups: deliverability and
+        DMARC vendors, cold email and sales tools, and ESPs. Every check ran through the
+        same engine behind our own free domain checker, so nothing here can disagree with
+        what the site tells you about your own domain. No mail was sent to anyone. Nothing
+        was scanned that is not public DNS.
+      </div>
+
+      <h2>The companies selling deliverability are the worst at it</h2>
+
+      <div class="legal-table-wrap">
+        <table class="legal-table">
+          <thead>
+            <tr><th>Group</th><th>Domains</th><th>Enforce DMARC</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Deliverability, warmup, verification and DMARC vendors</td><td>31</td><td><strong>23 (74%)</strong></td></tr>
+            <tr><td>Cold email and sales engagement tools</td><td>29</td><td>24 (83%)</td></tr>
+            <tr><td>ESPs and sending infrastructure</td><td>20</td><td><strong>19 (95%)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        "Enforce" means a DMARC policy of <code>quarantine</code> or <code>reject</code> — a
+        policy that actually does something. <code>p=none</code> is monitoring only: it meets
+        the bulk-sender requirement and protects nothing.
+      </p>
+      <p>
+        The firms selling DMARC monitoring enforce DMARC on their own domains less often than
+        the ESPs they audit. Across the whole sample, <strong>one in six companies that sells
+        email software does not enforce DMARC</strong>.
+      </p>
+
+      <h2>Everything we found</h2>
+
+      <div class="legal-table-wrap">
+        <table class="legal-table">
+          <thead><tr><th>Finding</th><th>Domains</th></tr></thead>
+          <tbody>
+            <tr><td>Not enforcing DMARC (<code>p=none</code>, or no record)</td><td>14 of 80 (18%)</td></tr>
+            <tr><td>DMARC published with no <code>rua=</code>, so no reports are collected</td><td>10 of 80 (12%)</td></tr>
+            <tr><td>SPF at 8 or more of the 10-lookup limit</td><td>9 of 80 (11%)</td></tr>
+            <tr><td>SPF <em>over</em> the limit — permerror, so SPF fails outright</td><td>2 of 80 (2%)</td></tr>
+            <tr><td>Two DMARC records, so no DMARC policy applies at all</td><td>2 of 80 (2%)</td></tr>
+            <tr><td>No DKIM key on 21 common selectors</td><td>4 of 80 (5%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Grades across the sample: 46 A, 27 B, 4 C, 3 D, no F.</p>
+
+      <h2>The duplicate DMARC record, which nothing reports</h2>
+      <p>
+        Two valid records at <code>_dmarc</code> are each individually correct, so reading
+        either one tells you nothing is wrong. RFC 7489 requires a receiver that finds more
+        than one to stop policy discovery and apply <strong>no DMARC at all</strong>. The
+        domain is published as protected and is not protected.
+      </p>
+      <p>
+        It usually happens when a DNS provider's managed DMARC feature is switched on beside
+        a hand-written record. Single-record checkers parse the first one they find and report
+        it as healthy, which is why it survives: we ran one against an affected domain and it
+        returned a score of 80 and the word "strong".
+      </p>
+
+      <h2>The named faults</h2>
+      <p>
+        Four domains in the sample carry a fault serious enough to name. Each is emailed
+        before this is published, and this table says where each one stands at publication.
+      </p>
+
+      <div class="legal-table-wrap">
+        <table class="legal-table">
+          <thead><tr><th>Domain</th><th>Fault</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>mailwarm.io</td><td>No DMARC record at all. Mailwarm Inc. is the company behind MailAdept, which sells DMARC monitoring.</td><td>PENDING_RESCAN</td></tr>
+            <tr><td>millionverifier.com</td><td>SPF permerror at 14 lookups, <em>and</em> two DMARC records.</td><td>PENDING_RESCAN</td></tr>
+            <tr><td>mixmax.com</td><td>SPF permerror at 13 lookups.</td><td>PENDING_RESCAN</td></tr>
+            <tr><td>warminboxes.com</td><td>Two DMARC records. Ours.</td><td>PENDING_RESCAN</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        One of those is our own domain. It is in the sample, it is in the findings, and it is
+        in this table, because a survey that quietly excluded the author would not be worth
+        reading.
+      </p>
+
+      <h2>What this sample is, and is not</h2>
+      <ul class="list-plain">
+        <li>
+          <strong>It is a curated census of 80 named companies</strong>, not a random sample of
+          sending domains. The honest claim is "80 companies that sell email software". These
+          are email businesses, so they are better configured than the internet at large —
+          which is rather the point.
+        </li>
+        <li>
+          <strong>"No DKIM on 21 common selectors" is not "no DKIM".</strong> Selectors are
+          arbitrary strings, so a custom one reads as missing. That is why the DKIM number is
+          reported and not headlined.
+        </li>
+        <li>
+          <strong>We left out a tempting statistic.</strong> 69% of the sample has at least one
+          1024-bit DKIM key. Google Workspace issues 1024-bit keys by default, so that number
+          mostly measures Workspace adoption rather than a weakness, and it is not a finding.
+        </li>
+        <li>
+          <strong>Blocklists were not queried.</strong> Several major zones refuse lookups from
+          a public resolver, and a survey that counted a refusal as a clean result would be
+          exactly the dishonesty this product exists to avoid.
+        </li>
+        <li>
+          <strong>Three domains were corrected before publication.</strong> Our first list
+          guessed wrong on three company domains, each of which had no MX records — the tell.
+          Corrected and rescanned, all three pass. They are not named here because they never
+          had a fault.
+        </li>
+      </ul>
+
+      <h2>Check your own domain</h2>
+      <p>
+        Every check in this survey runs on
+        <a href="/#domain-check">the free domain checker</a>, for any domain, with no sign-up.
+        The same checks run daily on
+        <a href="/dmarc-monitoring">DMARC records</a>,
+        <a href="/spf-monitoring">SPF records</a> and
+        <a href="/blacklist-monitoring">blocklists</a> once a domain is connected, because
+        every fault in this survey is one that appears between checks and is invisible until
+        something is watching for it.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══ closing cta ══════════════════════════════════════════════ -->
+  <section class="cta">
+    <div class="cta-inner">
+      <h2>See your fleet's health today</h2>
+      <p class="section-sub">
+        Monitoring is free for good, and works with any inbox provider. About five minutes to set up.
+      </p>
+      <a class="cta-btn" href="https://app.deliverabilitymonitor.com/">start free <span aria-hidden="true">&gt;</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Deliverability Monitor · Every mailbox checked and graded daily</span>
+    <nav class="site-foot-links" aria-label="Footer">
+      <a href="/what-we-monitor">What we monitor</a>
+      <a href="/how-it-works">How it works</a>
+      <a href="/ai-native">AI native</a>
+      <a href="/api-docs">API</a>
+      <a href="/faq">FAQ</a>
+      <a href="/preview">Preview</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="https://burnedinbox.com" target="_blank" rel="noopener">Free tools</a>
+      <a href="mailto:hello@deliverabilitymonitor.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>
