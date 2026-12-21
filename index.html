@@ -246,6 +246,44 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
         </figure>
       </div>
 
+      <div class="row">
+        <div class="row-copy">
+          <p class="eyebrow">DNS change alerts</p>
+          <h2>Told the day a record changes, not the month after</h2>
+          <p class="sec-sub">
+            SPF, DKIM, DMARC and MX are checked every day and compared with
+            yesterday. When one is edited, weakened or disappears, you hear about
+            it — with the old value beside the new one, so you can see what
+            actually moved.
+          </p>
+          <ul>
+            <li>A vendor expands an include and pushes SPF past the lookup limit</li>
+            <li>DMARC is set to <code>p=none</code> to debug something and never set back</li>
+            <li>A DNS migration drops <code>_dmarc</code> or the MX records entirely</li>
+            <li>A domain lapses and quietly takes Reply rescue forwarding with it</li>
+          </ul>
+        </div>
+        <figure class="row-shot diff">
+          <div class="diff-head">
+            <b>getacme-mail.com</b>
+            <span>Changed since yesterday 06:00</span>
+          </div>
+
+          <div class="diff-row">
+            <div class="diff-name">SPF</div>
+            <div class="diff-line diff-was"><i>was</i><span>v=spf1 include:_spf.google.com ~all</span></div>
+            <div class="diff-line diff-now"><i>now</i><span>v=spf1 include:_spf.google.com include:sendgrid.net ~all</span></div>
+            <p class="diff-note">9 of 10 lookups. One more include and SPF stops resolving.</p>
+          </div>
+
+          <div class="diff-row">
+            <div class="diff-name">DMARC</div>
+            <div class="diff-line diff-gone"><i>gone</i><span>no record at _dmarc.getacme-mail.com</span></div>
+            <p class="diff-note">Present yesterday with p=reject. Nothing is enforcing now.</p>
+          </div>
+        </figure>
+      </div>
+
     </div>
   </section>
 
