@@ -1,7 +1,7 @@
 # Deliverability Monitor
 
-> Monitoring for cold-email sending infrastructure. Every mailbox is graded daily
-> against its own reply-rate baseline, alongside blacklists, bounces and
+> Monitoring for cold-email sending infrastructure. Every mailbox is checked and
+> graded daily against its own reply-rate baseline, alongside blacklists, bounces and
 > authentication, so a dying inbox is caught on day one rather than three weeks
 > later. Monitoring is free; you pay only when Autopilot acts for you or you
 > white-label it. Built for agencies and outbound teams running Instantly,
