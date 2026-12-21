@@ -1,0 +1,14 @@
+{
+  "name": "deliverability-monitor",
+  "version": "1.0.0",
+  "description": "Ask Claude about your cold email fleet: which mailboxes and domains are healthy, burning or losing replies, why, and what to fix first. Read-only.",
+  "author": {
+    "name": "Deliverability Monitor",
+    "email": "hello@deliverabilitymonitor.com",
+    "url": "https://www.deliverabilitymonitor.com"
+  },
+  "homepage": "https://www.deliverabilitymonitor.com",
+  "repository": "https://github.com/upscaleb2b-dev/deliverabilitymonitor.com",
+  "license": "MIT",
+  "keywords": ["email deliverability", "cold email", "mcp", "instantly", "smartlead", "dmarc", "blacklist"]
+}
