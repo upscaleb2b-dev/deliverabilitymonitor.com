@@ -208,7 +208,9 @@ h2 {
 }
 
 .sec-sub { margin: 16px 0 0; max-width: 52ch; color: var(--muted); font-size: 16.5px; }
+.sec-note { margin: 14px 0 0; max-width: 52ch; color: var(--subtle); font-size: 14px; }
 .sec-center { text-align: center; }
+.sec-center .sec-note { margin-left: auto; margin-right: auto; }
 .sec-center h2, .sec-center .sec-sub { margin-left: auto; margin-right: auto; }
 
 /* ── alternating feature rows ─────────────────────────────────────── */
@@ -328,9 +330,12 @@ h2 {
   line-height: 1;
 }
 
+/* A literal space sits before this pill in the markup, so that the word
+   still reads as its own word if the stylesheet is missing. The margin is
+   reduced by roughly that space so the rendered gap is unchanged. */
 .soon-pill {
   display: inline-block;
-  margin-left: 9px;
+  margin-left: 4px;
   padding: 2px 9px;
   border-radius: 999px;
   border: 1px solid var(--line-strong);
