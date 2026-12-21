@@ -107,12 +107,26 @@ currently claims none of these rather than inventing them.
 | Structured data | Organization + WebSite + SoftwareApplication on `/`, FAQPage on `/faq` |
 | `404.html` | Custom, `noindex, follow`, no canonical. Vercel serves it automatically |
 
-**Search engines.** `/b104d2c323a82f7c31fb2c6eb65d163f.txt` is the IndexNow key: Bing, Yandex, Seznam and
-Naver re-crawl a URL as soon as it is submitted to `https://api.indexnow.org/indexnow`
-with this key (submit the sitemap's URLs after a content change). Google does not
-take IndexNow: add the site in Google Search Console (a DNS TXT record on
-deliverabilitymonitor.com) and submit `/sitemap.xml` there once. Bump each
-`<lastmod>` in `sitemap.xml` when its page changes.
+**Search engines.** After a content change, bump the page's `<lastmod>` in
+`sitemap.xml` and run:
+
+```sh
+node scripts/indexnow.mjs              # every URL in sitemap.xml
+node scripts/indexnow.mjs --dry-run    # show what would be sent
+node scripts/indexnow.mjs <url>...     # just these
+```
+
+That submits to `https://api.indexnow.org/indexnow`, and Bing, Yandex, Seznam and
+Naver re-crawl shortly after. The script reads the URLs from `sitemap.xml` so the
+two cannot drift, reads the key from `/b104d2c323a82f7c31fb2c6eb65d163f.txt` rather
+than hard-coding it, and refuses to send if that file is not serving its own name
+back (which is the usual cause of a 403). In the cloud sandbox it needs
+`NODE_USE_ENV_PROXY=1` so Node's `fetch` uses the proxy.
+
+Google does not take IndexNow: it reads `/sitemap.xml`, submitted once in Google
+Search Console (verified by a DNS TXT record on deliverabilitymonitor.com).
+
+`scripts/` is in `.vercelignore`: everything else in the repo is served.
 
 **`assets/og.png` is generated, not hand-drawn.** The source template is a
 throwaway HTML file rendered headless at 1200×630. If the headline or branding
