@@ -500,10 +500,34 @@ pre.code-url { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* ── narrow screens ───────────────────────────────────────────────── */
 
+/* Six nav items plus the lockup need about 1150px at full size, so the
+   header wrapped on ordinary laptop widths. Tighten first, and only then
+   give the nav a full row of its own. The homepage header (home.css) hides
+   its nav instead, which is fine there because those links are on-page
+   anchors; these are the only route to the other pages, so they stay. */
+@media (max-width: 1180px) {
+  .site-head-inner { gap: 8px 14px; padding: 13px 22px; }
+  .site-word { font-size: 18px; }
+  .site-nav { font-size: 14.5px; }
+  .site-nav a { padding: 9px 8px; }
+  .site-signin { padding: 9px 8px; }
+}
+
+/* Below this the nav takes its own row rather than wrapping mid-list and
+   pushing the CTA off the end. */
+@media (max-width: 1020px) {
+  .site-nav { order: 3; width: 100%; }
+}
+
+/* At phone width the lockup, Sign in and the CTA cannot share a row.
+   Sign in goes: the CTA leads to the same place. */
+@media (max-width: 520px) {
+  .site-signin { display: none; }
+}
+
 @media (max-width: 760px) {
   main { padding: 0 20px; }
   .site-head-inner, .site-foot-inner { padding: 12px 20px; }
-  .site-nav { order: 3; width: 100%; }
   .section { padding: 44px 0 0; }
   .join-inner, .cta-inner { padding: 28px 20px; }
 }

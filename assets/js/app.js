@@ -1,5 +1,6 @@
 /**
- * Waitlist form on /join.
+ * Pulse report signup on /join. The element and endpoint are still named
+ * waitlist, which is what the CRM and /api/waitlist expect.
  *
  * The brand typing animation and the resources dropdown used to live here
  * too; both belonged to the terminal chrome and their elements no longer
@@ -59,7 +60,7 @@
 
     form.classList.add('is-loading');
     button.disabled = true;
-    setNote('Requesting access…', 'idle');
+    setNote('Signing you up…', 'idle');
 
     fetch('/api/waitlist', {
       method: 'POST',
@@ -80,10 +81,10 @@
       .then(function () {
         form.dataset.done = 'true';
         form.classList.remove('is-loading');
-        button.querySelector('.submit-label').textContent = 'Access requested';
+        button.querySelector('.submit-label').textContent = 'Signed up';
         email.disabled = true;
         name.disabled = true;
-        setNote('Confirmed. Your invite goes to ' + address + ' when the next wave opens.', 'success');
+        setNote('Confirmed. The Pulse reports go to ' + address + '.', 'success');
       })
       .catch(function (error) {
         form.classList.remove('is-loading');
