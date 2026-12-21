@@ -29,7 +29,7 @@
   --warn: #B54708;
   --fail: #B42318;
   --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --display: "Space Grotesk", Inter, system-ui, sans-serif;
+  --display: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --wrap: 1180px;
 }
@@ -68,7 +68,7 @@ input, button { font: inherit; max-width: 100%; }
 }
 
 .hd-in { display: flex; align-items: center; gap: 8px 26px; padding: 13px 28px; max-width: var(--wrap); margin: 0 auto; }
-.hd-word { font-family: var(--display); font-weight: 700; font-size: 18.5px; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
+.hd-word { font-family: var(--display); font-weight: 800; font-size: 18.5px; letter-spacing: -0.025em; text-decoration: none; white-space: nowrap; }
 .hd-nav { display: flex; gap: 2px; flex: 1 1 auto; font-size: 15px; }
 .hd-nav a { padding: 9px 11px; border-radius: 8px; color: var(--muted); text-decoration: none; white-space: nowrap; }
 .hd-nav a:hover { background: var(--bg); color: var(--text); }
@@ -122,9 +122,9 @@ h1 {
   max-width: 17ch;
   font-family: var(--display);
   font-size: clamp(2.5rem, 6vw, 4.1rem);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.04;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.042em;
 }
 
 .hero-sub { margin: 20px auto 0; max-width: 56ch; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.15rem); }
@@ -199,9 +199,9 @@ h2 {
   margin: 0;
   font-family: var(--display);
   font-size: clamp(1.85rem, 3.6vw, 2.7rem);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.1;
-  letter-spacing: -0.028em;
+  letter-spacing: -0.034em;
   max-width: 20ch;
 }
 
@@ -302,7 +302,7 @@ h2 {
 .price { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 30px 26px; }
 .price-hi { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .price h3 { margin: 0; font-size: 1.05rem; font-weight: 700; }
-.price .amt { display: block; margin: 14px 0 4px; font-family: var(--display); font-size: 2.1rem; font-weight: 700; letter-spacing: -0.03em; }
+.price .amt { display: block; margin: 14px 0 4px; font-family: var(--display); font-size: 2.1rem; font-weight: 800; letter-spacing: -0.035em; }
 .price .per { color: var(--subtle); font-size: 14px; }
 .price ul { margin: 20px 0 24px; padding: 0; list-style: none; }
 .price li { position: relative; padding-left: 24px; margin-bottom: 9px; color: var(--muted); font-size: 14.5px; }
