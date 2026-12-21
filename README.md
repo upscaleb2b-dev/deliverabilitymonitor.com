@@ -55,6 +55,10 @@ home page stays short.
 | `/faq` | `faq.html` | Four Q&As |
 | `/join` | `join.html` | Opt-in page — the old closing CTA band, now with its own waitlist form and a "what happens next" list |
 
+`/pulse` is a redirect in `vercel.json` to the public Cold Email Pulse page on the app
+(`app.deliverabilitymonitor.com/pulse`). It is linked from the header and footer of every page
+and from the Pulse section on the home page.
+
 Every "join the closed beta" CTA — nav, section-page bands — points at `/join`.
 The home page keeps its own form in the hero console, so two pages carry a
 waitlist form; both use the same `#waitlist` markup and the same handler.

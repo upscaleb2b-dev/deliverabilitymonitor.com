@@ -35,5 +35,12 @@
       "source": "/mcp",
       "destination": "/api/mcp"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/pulse",
+      "destination": "https://app.deliverabilitymonitor.com/pulse?utm_source=site",
+      "permanent": false
+    }
   ]
 }
