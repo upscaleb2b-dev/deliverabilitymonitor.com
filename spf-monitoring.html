@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SPF monitoring: catching record drift — Deliverability Monitor</title>
+<meta name="description" content="SPF records are not static. Monitoring catches the lookup count creeping to the RFC 7208 limit, and the edits that silently break authentication." />
+<link rel="canonical" href="https://www.deliverabilitymonitor.com/spf-monitoring" />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.deliverabilitymonitor.com/spf-monitoring" />
+<meta property="og:title" content="SPF monitoring: catching record drift — Deliverability Monitor" />
+<meta property="og:description" content="SPF records are not static. Monitoring catches the lookup count creeping to the RFC 7208 limit, and the edits that silently break authentication." />
+<meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Deliverability Monitor — the deliverability layer for AI-native outbound" />
+<meta property="og:site_name" content="Deliverability Monitor" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" sizes="any" />
+<link rel="icon" href="/assets/icons/favicon-16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180" />
+<meta name="theme-color" content="#F6F7F9" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1825568108268829');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+<!-- Tracking: WarmInboxes network (GTM, GA4, Meta, X, OpenAI), the same IDs as warminboxes.com
+     so a visitor is one audience across every site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E7DJJB6E4D');
+  !function(e,t,n,s){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+  },s.version='1.1',s.queue=[])}(window,document,'script');
+  twq('config','r5gy0');
+  !function(w){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q}(window);
+  oaiq("init",{pixelId:"KWLAA4TJp59qW7nXZQF1kw"});
+  (function () {
+    var srcs = [
+      'https://www.googletagmanager.com/gtm.js?id=GTM-N4S35S8Z',
+      'https://www.googletagmanager.com/gtag/js?id=G-E7DJJB6E4D',
+      'https://static.ads-twitter.com/uwt.js',
+      'https://bzrcdn.openai.com/sdk/oaiq.min.js'
+    ];
+    for (var i = 0; i < srcs.length; i++) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = srcs[i];
+      document.head.appendChild(s);
+    }
+  })();
+</script>
+<!-- End tracking -->
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N4S35S8Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
+/></noscript>
+
+<header class="site-head">
+  <div class="site-head-inner">
+    <a class="site-word" href="/">Deliverability Monitor</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/what-we-monitor">What we monitor</a>
+      <a href="/how-it-works">How it works</a>
+      <a href="/ai-native">AI native</a>
+      <a href="/api-docs">API</a>
+      <a href="/faq">FAQ</a>
+    </nav>
+    <a class="site-signin" href="https://app.deliverabilitymonitor.com/">Sign in</a>
+    <a class="site-cta" href="https://app.deliverabilitymonitor.com/">Start free</a>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <header class="section-head">
+      <h1>SPF monitoring</h1>
+      <p class="section-sub">Almost nobody breaks SPF on purpose. It breaks because the record kept being added to, until one day it crossed a limit nobody was counting.</p>
+    </header>
+
+    <div class="legal">
+
+<h2>The failure mode nobody watches for</h2>
+<p>
+  SPF has a hard ceiling: a receiver is required to stop after ten DNS lookups while evaluating your
+  record, and the lookups inside every <code>include:</code> count toward it. Your own record might list
+  three includes, but if one of those expands to five more, you are at eight before you notice.
+</p>
+<p>
+  Cross the limit and SPF does not degrade gracefully — it returns <em>permerror</em>, and a receiver
+  treats that as SPF failing outright. Nothing in your sequencer changes. No bounce says "SPF". The
+  record still looks reasonable if you read it. The only visible symptom is that mail starts landing in
+  spam, which you will probably attribute to your copy.
+</p>
+<p>
+  The thing that pushes you over is almost always routine: adding a CRM, a transactional provider, a
+  calendar tool, a new sequencer. Each one hands you an include to paste in, and none of them tell you
+  what it costs.
+</p>
+
+<h2>What is watched</h2>
+<ul class="list-plain">
+  <li><strong>The lookup count</strong>, resolved recursively through the whole include tree, so you see
+    the real number rather than the number of lines in your record.</li>
+  <li><strong>Headroom</strong> — being at nine of ten is not a failure today and is a failure the next
+    time a vendor expands their own record, which they can do without telling you.</li>
+  <li><strong>The all qualifier</strong>, so a record that was switched from <code>-all</code> to
+    <code>?all</code> during some debugging session and never switched back does not stay that way.</li>
+  <li><strong>The record existing at all</strong>, which sounds trivial until a DNS migration drops it.</li>
+</ul>
+
+<div class="legal-meta">
+  <strong>What this cannot see.</strong> This evaluates the record you publish. It cannot tell you
+  whether a particular message passed SPF, because that depends on the envelope sender and the IP that
+  actually sent it — which only the headers of a received message show. For that question you need a
+  real message, not a DNS lookup.
+</div>
+
+<h2>Why a single check is not enough</h2>
+<p>
+  An SPF record is a shared surface. You edit it, your ESP edits what it points at, and a vendor you
+  integrated a year ago can expand their own include and consume your headroom without any change on
+  your side. A check in January tells you nothing about March. The point of monitoring it is not to
+  read the record more often; it is to be told the day the number moves.
+</p>
+
+      <h2>Need a one-off answer right now?</h2>
+      <p>Grade one domain free on <a href="/#domain-check">the homepage checker</a>, or use the <a href="https://warminboxes.com/spf-lookup-counter" target="_blank" rel="noopener">WarmInboxes SPF lookup counter</a> to see the full include tree for a single record.</p>
+
+      <h2>Related</h2>
+      <ul class="list-plain">
+        <li><a href="/blacklist-monitoring">Blacklist monitoring</a></li>
+        <li><a href="/dmarc-monitoring">DMARC monitoring</a></li>
+        <li><a href="/inbox-health-monitoring">Inbox health monitoring</a></li>
+        <li><a href="/what-we-monitor">Everything we monitor</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ closing cta ══════════════════════════════════════════════ -->
+  <section class="cta">
+    <div class="cta-inner">
+      <h2>See your fleet's health today</h2>
+      <p class="section-sub">
+        Monitoring is free for good, and works with any inbox provider. About five minutes to set up.
+      </p>
+      <a class="cta-btn" href="https://app.deliverabilitymonitor.com/">start free <span aria-hidden="true">&gt;</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Deliverability Monitor · Daily health grades for every mailbox you send from</span>
+    <nav class="site-foot-links" aria-label="Footer">
+      <a href="/what-we-monitor">What we monitor</a>
+      <a href="/how-it-works">How it works</a>
+      <a href="/ai-native">AI native</a>
+      <a href="/api-docs">API</a>
+      <a href="/faq">FAQ</a>
+      <a href="/preview">Preview</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="https://burnedinbox.com" target="_blank" rel="noopener">Free tools</a>
+      <a href="mailto:hello@deliverabilitymonitor.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>

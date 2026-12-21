@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Blacklist monitoring for cold email domains — Deliverability Monitor</title>
+<meta name="description" content="A blacklist check is only true for the second you ran it. Daily sweeps across six zones, with refused lookups reported as unknown rather than clean." />
+<link rel="canonical" href="https://www.deliverabilitymonitor.com/blacklist-monitoring" />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.deliverabilitymonitor.com/blacklist-monitoring" />
+<meta property="og:title" content="Blacklist monitoring for cold email domains — Deliverability Monitor" />
+<meta property="og:description" content="A blacklist check is only true for the second you ran it. Daily sweeps across six zones, with refused lookups reported as unknown rather than clean." />
+<meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Deliverability Monitor — the deliverability layer for AI-native outbound" />
+<meta property="og:site_name" content="Deliverability Monitor" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" sizes="any" />
+<link rel="icon" href="/assets/icons/favicon-16.png" type="image/png" sizes="16x16" />
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180" />
+<meta name="theme-color" content="#F6F7F9" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1825568108268829');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+<!-- Tracking: WarmInboxes network (GTM, GA4, Meta, X, OpenAI), the same IDs as warminboxes.com
+     so a visitor is one audience across every site. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E7DJJB6E4D');
+  !function(e,t,n,s){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+  },s.version='1.1',s.queue=[])}(window,document,'script');
+  twq('config','r5gy0');
+  !function(w){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q}(window);
+  oaiq("init",{pixelId:"KWLAA4TJp59qW7nXZQF1kw"});
+  (function () {
+    var srcs = [
+      'https://www.googletagmanager.com/gtm.js?id=GTM-N4S35S8Z',
+      'https://www.googletagmanager.com/gtag/js?id=G-E7DJJB6E4D',
+      'https://static.ads-twitter.com/uwt.js',
+      'https://bzrcdn.openai.com/sdk/oaiq.min.js'
+    ];
+    for (var i = 0; i < srcs.length; i++) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = srcs[i];
+      document.head.appendChild(s);
+    }
+  })();
+</script>
+<!-- End tracking -->
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N4S35S8Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
+/></noscript>
+
+<header class="site-head">
+  <div class="site-head-inner">
+    <a class="site-word" href="/">Deliverability Monitor</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/what-we-monitor">What we monitor</a>
+      <a href="/how-it-works">How it works</a>
+      <a href="/ai-native">AI native</a>
+      <a href="/api-docs">API</a>
+      <a href="/faq">FAQ</a>
+    </nav>
+    <a class="site-signin" href="https://app.deliverabilitymonitor.com/">Sign in</a>
+    <a class="site-cta" href="https://app.deliverabilitymonitor.com/">Start free</a>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <header class="section-head">
+      <h1>Blacklist monitoring</h1>
+      <p class="section-sub">A blacklist check tells you one thing: whether a domain was listed at the moment you pressed the button. Listings do not wait for you to check again.</p>
+    </header>
+
+    <div class="legal">
+
+<h2>What a one-off check cannot tell you</h2>
+<p>
+  Listings are events, not states. A domain gets added at some point in a day, and from that moment a
+  share of your mail starts being rejected or filed in bulk. The reply rate falls first, the bounce
+  rate follows, and by the time either is obvious enough to investigate you are typically three to ten
+  days past the listing — with every send in between spent on leads you cannot email again.
+</p>
+<p>
+  Running the same check by hand each morning is the usual answer, and it fails for the usual reason:
+  it is a manual task with no deadline, so it gets skipped on the days something else is on fire, which
+  are exactly the days it would have caught something.
+</p>
+
+<h2>What is actually checked, and how often</h2>
+<p>
+  Every domain you connect is swept once a day, and the result is kept so you can see when a state
+  changed rather than only what it is now. Two kinds of zone are queried, because they answer different
+  questions:
+</p>
+<ul class="list-plain">
+  <li><strong>Domain zones</strong> — Spamhaus DBL and SURBL, queried with the sending domain itself.
+    These are what a domain reputation problem shows up on.</li>
+  <li><strong>IP zones</strong> — Spamhaus ZEN, SpamCop, Barracuda and SORBS, queried with the sending
+    IP. On shared sending infrastructure these can be listed because of someone else entirely, which is
+    worth knowing before you start rewriting your copy.</li>
+</ul>
+<p>
+  The distinction matters when you come to fix it. A domain listing is yours to resolve. An IP listing
+  on shared infrastructure usually is not, and the fix is to move rather than to appeal.
+</p>
+
+<div class="legal-meta">
+  <strong>What this cannot see.</strong> Three of those zones — Spamhaus ZEN, Spamhaus DBL and
+  Barracuda — refuse queries that arrive through a public resolver. When a zone refuses, it is reported
+  as <em>unavailable</em>, never as clean, and a domain whose every zone refused is reported as unknown
+  rather than passing. A great many free blacklist checkers quietly treat a refusal as a clean result,
+  which is how a listed domain gets a green tick. Definitive Spamhaus answers need a paid query key.
+</div>
+
+<h2>What to do when something is listed</h2>
+<p>
+  Stop sending from the affected mailboxes first, before you read the listing reason. Continuing to send
+  while listed deepens the problem and burns more of the list. Then establish whether the listing is on
+  the domain or the IP, because that decides whether you are appealing, waiting out a time-based
+  delisting, or replacing infrastructure. Most listings expire on their own if the behaviour that caused
+  them stops; appealing without stopping tends to achieve nothing.
+</p>
+
+      <h2>Need a one-off answer right now?</h2>
+      <p>Grade one domain free on <a href="/#domain-check">the homepage checker</a>, or use the <a href="https://warminboxes.com/blacklist-checker" target="_blank" rel="noopener">WarmInboxes blacklist checker</a> for a deeper single lookup across more zones.</p>
+
+      <h2>Related</h2>
+      <ul class="list-plain">
+        <li><a href="/spf-monitoring">SPF monitoring</a></li>
+        <li><a href="/dmarc-monitoring">DMARC monitoring</a></li>
+        <li><a href="/inbox-health-monitoring">Inbox health monitoring</a></li>
+        <li><a href="/what-we-monitor">Everything we monitor</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ closing cta ══════════════════════════════════════════════ -->
+  <section class="cta">
+    <div class="cta-inner">
+      <h2>See your fleet's health today</h2>
+      <p class="section-sub">
+        Monitoring is free for good, and works with any inbox provider. About five minutes to set up.
+      </p>
+      <a class="cta-btn" href="https://app.deliverabilitymonitor.com/">start free <span aria-hidden="true">&gt;</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Deliverability Monitor · Daily health grades for every mailbox you send from</span>
+    <nav class="site-foot-links" aria-label="Footer">
+      <a href="/what-we-monitor">What we monitor</a>
+      <a href="/how-it-works">How it works</a>
+      <a href="/ai-native">AI native</a>
+      <a href="/api-docs">API</a>
+      <a href="/faq">FAQ</a>
+      <a href="/preview">Preview</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="https://burnedinbox.com" target="_blank" rel="noopener">Free tools</a>
+      <a href="mailto:hello@deliverabilitymonitor.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>
