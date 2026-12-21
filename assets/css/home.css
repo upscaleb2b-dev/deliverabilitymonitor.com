@@ -233,6 +233,53 @@ h2 {
   box-shadow: 0 24px 48px -28px rgba(16, 24, 40, 0.3);
 }
 
+/* ── dns change diff ──────────────────────────────────────────────── */
+
+/* Drawn, not screenshotted, for the same reason as the flow panel below:
+   a diff of two DNS records is clearer built than photographed. */
+.diff {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 24px 48px -28px rgba(16, 24, 40, 0.3);
+}
+
+.diff-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  color: var(--subtle);
+}
+.diff-head b { color: var(--text); font-size: 14.5px; font-weight: 700; }
+
+.diff-row { border-top: 1px solid var(--line); padding: 13px 0; }
+.diff-row:last-child { padding-bottom: 2px; }
+.diff-name { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 7px; }
+
+.diff-line {
+  display: flex;
+  gap: 9px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.diff-line i { flex: none; font-style: normal; font-weight: 700; }
+/* Colour carries the verdict, not the direction: the previous value is
+   neutral, and the new one is amber because this change made things worse.
+   Red/green for was/now would read as "the edit improved it". */
+.diff-was { background: var(--bg); color: var(--muted); }
+.diff-now { background: #FFFAEB; color: #B54708; margin-top: 4px; }
+.diff-gone { background: #FFFBFA; color: #912018; }
+
+.diff-note { margin-top: 7px; font-size: 12.5px; color: var(--muted); }
+
 /* ── reply rescue diagram ─────────────────────────────────────────── */
 
 /* Drawn rather than screenshotted: the feature is not built, so there is no
