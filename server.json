@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.deliverabilitymonitor/deliverability-monitor",
+  "title": "Deliverability Monitor",
+  "description": "Grade a sending domain: SPF, DKIM, DMARC, MX and blocklists. Read-only, no account needed.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.deliverabilitymonitor.com",
+  "repository": {
+    "url": "https://github.com/upscaleb2b-dev/deliverabilitymonitor.com",
+    "source": "github",
+    "subfolder": "api"
+  },
+  "icons": [
+    {
+      "src": "https://www.deliverabilitymonitor.com/assets/icons/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.deliverabilitymonitor.com/mcp"
+    }
+  ]
+}
