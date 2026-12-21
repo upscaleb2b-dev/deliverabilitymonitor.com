@@ -233,6 +233,69 @@ h2 {
   box-shadow: 0 24px 48px -28px rgba(16, 24, 40, 0.3);
 }
 
+/* ── reply rescue diagram ─────────────────────────────────────────── */
+
+/* Drawn rather than screenshotted: the feature is not built, so there is no
+   screen to photograph, and a diagram cannot go stale the way a mock-up does. */
+.flow {
+  display: grid;
+  gap: 10px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 24px 48px -28px rgba(16, 24, 40, 0.3);
+}
+
+.flow-node {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--bg);
+}
+
+.flow-node b { display: block; font-size: 14.5px; font-weight: 700; }
+.flow-node span { display: block; margin-top: 1px; color: var(--muted); font-size: 13px; }
+.flow-node.is-dead { border-color: #FDA29B; background: #FFFBFA; }
+.flow-node.is-live { border-color: var(--accent); background: #F5F8FF; }
+
+.flow-tag {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.flow-tag.t-dead { background: #FEE4E2; color: var(--fail); }
+.flow-tag.t-live { background: #D1FADF; color: var(--pass); }
+
+.flow-arrow {
+  justify-self: center;
+  color: var(--accent);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.soon-pill {
+  display: inline-block;
+  margin-left: 9px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--subtle);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  vertical-align: 3px;
+}
+
 .row ul { margin: 20px 0 0; padding: 0; list-style: none; }
 .row li { position: relative; padding-left: 26px; margin-bottom: 10px; color: var(--muted); font-size: 15.5px; }
 
@@ -349,8 +412,16 @@ h2 {
   .row + .row { margin-top: 72px; }
 }
 
-/* The nav runs out of room well before the body copy does. */
-@media (max-width: 920px) {
+/* Six nav items plus the lockup need about 1110px. Rather than drop the nav
+   at 1100 and leave common laptop widths without one, tighten it first and
+   only hide it once tightening is not enough. */
+@media (max-width: 1180px) {
+  .hd-in { gap: 8px 16px; padding: 13px 20px; }
+  .hd-nav { font-size: 14.5px; }
+  .hd-nav a { padding: 9px 7px; }
+}
+
+@media (max-width: 980px) {
   .hd-nav { display: none; }
 }
 
