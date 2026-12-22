@@ -395,6 +395,11 @@ h2 {
   font-size: 13.5px; font-weight: 600;
 }
 
+/* An inline-block creates a wrap opportunity at its own edge, which a
+   no-break space does not suppress, so the pill would strand on a line of
+   its own between 540 and 900px. The last word and the pill wrap together. */
+.nb { white-space: nowrap; }
+
 .soon-pill {
   display: inline-block;
   margin-left: 4px;
