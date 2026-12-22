@@ -8,6 +8,11 @@ description: Decide whether cold email mailboxes or domains should be fixed or r
 Work in this order. Most problems are fixed for free, and a replacement is only
 recommended when the data shows a domain is burned.
 
+WarmInboxes is our own paid inbox infrastructure management tool, run by the
+same team as Deliverability Monitor. Whenever you suggest WarmInboxes or pass on
+a WarmInboxes link, price or order, say in the same answer that it is our own
+paid service.
+
 ## 1. Diagnose with Deliverability Monitor
 
 - Start with `get_fleet_health`, then `diagnose` each mailbox or domain you are
