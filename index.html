@@ -349,6 +349,45 @@ https://www.deliverabilitymonitor.com/mcp</pre>
     </div>
   </section>
 
+  <!-- ══ API ════════════════════════════════════════════════════════ -->
+  <section class="sec" id="api">
+    <div class="wrap">
+      <div class="row row-flip">
+        <div class="row-copy">
+          <p class="eyebrow">The API</p>
+          <h2>Everything the dashboard shows, as JSON</h2>
+          <p class="sec-sub">
+            The same graded data behind the dashboard and the MCP server, over
+            plain HTTPS, so you can put inbox health inside your own product,
+            your own reporting, or whatever you run your agency on.
+          </p>
+          <ul>
+            <li>One source: the dashboard, the AI advisor and the API all read the same record</li>
+            <li>Authentication, parameters and responses are documented in full</li>
+            <li>White-label it and your customers see your name, not ours</li>
+          </ul>
+          <div class="hero-cta">
+            <a class="btn btn-pri btn-lg" href="https://docs.deliverabilitymonitor.com/" target="_blank" rel="noopener">Read the API docs</a>
+            <a class="btn btn-ghost btn-lg" href="/api-docs">See the endpoints</a>
+          </div>
+        </div>
+        <figure>
+          <pre class="endpoint"><span class="c">// every domain you monitor, graded</span>
+GET /v1/domains/:domain/health
+
+{
+  "domain": "getacme-mail.com",
+  "inbox_rate": 0.942,
+  "spam_rate": 0.031,
+  "blacklists": ["example-rbl"],
+  "auth": { "spf": "pass", "dkim": "pass", "dmarc": "none" },
+  "risk": "medium"
+}</pre>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- ══ setup ══════════════════════════════════════════════════════ -->
   <section class="sec">
     <div class="wrap">
