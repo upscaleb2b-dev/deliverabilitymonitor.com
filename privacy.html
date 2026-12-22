@@ -4,13 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Privacy Policy · Deliverability Monitor</title>
-<meta name="description" content="What deliverabilitymonitor.com collects, the analytics and advertising tags it loads, who the data goes to, how long it is kept, and how to have it deleted." />
+<meta name="description" content="What the Deliverability Monitor website and product collect, who the data goes to, how long it is kept, and how to have it deleted." />
 <link rel="canonical" href="https://www.deliverabilitymonitor.com/privacy" />
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://www.deliverabilitymonitor.com/privacy" />
 <meta property="og:title" content="Privacy Policy · Deliverability Monitor" />
-<meta property="og:description" content="What deliverabilitymonitor.com collects, the analytics and advertising tags it loads, who the data goes to, how long it is kept, and how to have it deleted." />
+<meta property="og:description" content="What the Deliverability Monitor website and product collect, who the data goes to, how long it is kept, and how to have it deleted." />
 <meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -100,15 +100,14 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
   <section class="section">
     <header class="section-head">
       <h1>Privacy Policy</h1>
-      <p class="section-sub">what this site collects, who it goes to, and how to have it deleted</p>
+      <p class="section-sub">what the site and the product collect, who it goes to, and how to have it deleted</p>
     </header>
 
     <div class="legal">
       <p class="legal-meta">
-        <strong>Effective 17 December 2026.</strong> Deliverability Monitor is in closed beta.
-        This policy covers the public website and the beta waitlist. The product does not yet
-        process customer mailbox or sending data; we will publish the product privacy terms
-        before it does, and before you connect anything.
+        <strong>Effective 21 December 2026.</strong> This policy covers the website at
+        deliverabilitymonitor.com and the Deliverability Monitor product at
+        app.deliverabilitymonitor.com.
       </p>
 
       <h2>Who we are</h2>
@@ -121,7 +120,30 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 
       <h2>What we collect</h2>
 
-      <h3>When you join the waitlist</h3>
+      <h3>When you create an account</h3>
+      <ul>
+        <li><strong>Your email address and a password.</strong> Required to sign in.</li>
+        <li><strong>Billing details, if you buy something.</strong> Card details go to Stripe and are never stored on our servers. We keep the record of what was bought and when.</li>
+      </ul>
+
+      <h3>When you connect a sequencer, mailbox or domain</h3>
+      <p>
+        Connecting a tool gives us access to the data that connection exposes. What we read and
+        store from it is:
+      </p>
+      <ul>
+        <li><strong>The credential you give us.</strong> A sequencer API key, or the authorisation from a mailbox provider. API keys are stored encrypted and are never shown back to you. We never ask for a mailbox password.</li>
+        <li><strong>Your mailboxes, domains and campaigns.</strong> Their names and addresses, and which of them belong together.</li>
+        <li><strong>Sending statistics.</strong> Per mailbox and per campaign: sends, replies, bounces, spam reports and the reply-rate baseline we calculate from them.</li>
+        <li><strong>Public DNS and reputation data.</strong> Your SPF, DKIM, DMARC, MX and nameserver records, and whether your domains or sending IPs appear on public blocklists. This is read from public sources, not from you.</li>
+      </ul>
+      <p>
+        We do not read your mailbox to build a marketing list, and we do not sell anything we
+        find in it. If you need to know precisely which permissions a given connection requests,
+        ask us before you connect it and we will tell you exactly.
+      </p>
+
+      <h3>When you sign up for the Cold Email Pulse reports</h3>
       <ul>
         <li><strong>Your email address.</strong> Required. It is the only field we actually need.</li>
         <li><strong>Your name.</strong> Optional. If you give it we split it into a first and last name for the CRM record.</li>
@@ -138,14 +160,16 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
       <ul>
         <li><strong>IP address.</strong> Our signup endpoint reads the request IP to rate-limit submissions to five per minute. It is held in memory for that minute and is not written to a database.</li>
         <li><strong>Server logs.</strong> Our host records standard request logs: IP, user agent, path and timestamp.</li>
-        <li><strong>Analytics and advertising identifiers.</strong> See the next section.</li>
+        <li><strong>Error reports.</strong> When something breaks in the product, our error-tracking provider receives the error and the request that caused it, which can include your account identifier.</li>
+        <li><strong>Analytics and advertising identifiers.</strong> On the website only. See the next section.</li>
       </ul>
-      <p>We do not ask for or store payment details anywhere on this site.</p>
+      <p>We do not store card details anywhere ourselves.</p>
 
       <h2>Analytics and advertising</h2>
       <p>
-        Every page loads the following when the page loads, before you interact with it. Each one
-        can set cookies or similar identifiers and receives your IP address and the page URL.
+        Every page of the website loads the following when the page loads, before you interact
+        with it. Each one can set cookies or similar identifiers and receives your IP address and
+        the page URL.
       </p>
       <div class="legal-table-wrap">
         <table class="legal-table">
@@ -167,20 +191,43 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
         once across them rather than several times over.
       </p>
       <p>
-        <strong>We do not currently show a consent banner.</strong> If you are somewhere that
-        requires consent before analytics and advertising tags load, you can block them with your
-        browser&rsquo;s tracking protection or an extension. Every page on this site works fully
-        without them. We will add a consent gate before the product launches.
+        <strong>We do not show a consent banner.</strong> The tags above load when the page loads.
+        If you are somewhere that requires consent before analytics and advertising tags run, you
+        can block them with your browser&rsquo;s tracking protection or an extension. Every page
+        on this site works fully without them.
+      </p>
+
+      <h2>Ask AI, ChatGPT and Claude</h2>
+      <p>
+        Deliverability Monitor can answer questions about your fleet through a language model.
+        Where your data goes depends on which route you use, and you choose the route:
+      </p>
+      <ul>
+        <li><strong>Your own AI.</strong> If you add our MCP server to ChatGPT or Claude, or sign in with ChatGPT, your fleet data is sent to that provider under your own agreement with them. We are not a party to it.</li>
+        <li><strong>Ask AI inside the app.</strong> Here the request goes to the model provider you select, which is OpenAI or Anthropic, on our account. They process it to answer your question.</li>
+      </ul>
+      <p>
+        Either way the model is asked a question and returns an answer. Our tools are read-only:
+        they report, and they never send mail or change your settings.
       </p>
 
       <h2>Why we use it</h2>
       <ul>
-        <li><strong>To send your beta invite</strong> and occasional updates about the beta, because you asked us to by signing up.</li>
+        <li><strong>To run the service you asked for.</strong> Monitoring your mailboxes and domains, grading them, and alerting you, is the contract between us.</li>
+        <li><strong>To send the Cold Email Pulse reports</strong> and occasional product updates, because you asked us to by signing up.</li>
         <li><strong>To see which channels work.</strong> Our legitimate interest in understanding our own traffic.</li>
         <li><strong>To stop automated signup abuse.</strong> Our legitimate interest in keeping the form usable.</li>
       </ul>
       <p>
         You can unsubscribe from any email we send, or just reply and ask, and we will stop.
+      </p>
+
+      <h2>Acting on your instructions</h2>
+      <p>
+        For the data your own sending generates, which is everything that arrives through a
+        connected mailbox, domain or sequencer, we act on your instructions rather than for our
+        own purposes. In GDPR terms you are the controller and we are the processor. We will sign
+        a data processing agreement on request: email us and we will send one.
       </p>
 
       <h2>Who we share it with</h2>
@@ -190,9 +237,14 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
             <tr><th>Recipient</th><th>What they receive</th><th>Why</th></tr>
           </thead>
           <tbody>
-            <tr><td>GoHighLevel</td><td>Email, name if given, attribution</td><td>The CRM the waitlist lives in</td></tr>
-            <tr><td>Vercel</td><td>Request logs</td><td>Hosts and serves the site</td></tr>
-            <tr><td>Google, Meta, X, OpenAI</td><td>Analytics and pixel data</td><td>As described above</td></tr>
+            <tr><td>Railway</td><td>Everything in your account</td><td>Runs the product and its database</td></tr>
+            <tr><td>Vercel</td><td>Request logs</td><td>Hosts and serves the website</td></tr>
+            <tr><td>Resend</td><td>Your email address and the message</td><td>Sends your digests and alerts</td></tr>
+            <tr><td>Stripe</td><td>Card and billing details</td><td>Takes payment, if you buy something</td></tr>
+            <tr><td>Our error-tracking provider</td><td>Error reports and the request behind them</td><td>Tells us when the product breaks</td></tr>
+            <tr><td>OpenAI or Anthropic</td><td>The fleet data your question needs</td><td>Answers an Ask AI question, when you ask one</td></tr>
+            <tr><td>GoHighLevel</td><td>Email, name if given, attribution</td><td>The CRM the Pulse report list lives in</td></tr>
+            <tr><td>Google, Meta, X, OpenAI</td><td>Website analytics and pixel data</td><td>As described above</td></tr>
           </tbody>
         </table>
       </div>
@@ -203,16 +255,21 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 
       <h2>Where it goes</h2>
       <p>
-        The site is served from the United States and our CRM and analytics providers are
+        The site and the product are served from the United States, and the providers above are
         US-based, so if you are outside the US your data is transferred there.
       </p>
 
       <h2>How long we keep it</h2>
       <ul>
-        <li><strong>Waitlist records</strong> stay in our CRM until you ask us to delete them, or until we close the beta programme and no longer need them.</li>
+        <li><strong>Account and monitoring data</strong> stays while your account is open, and after that until you ask us to delete it. Ask and we will. Backups age out on their own cycle after that.</li>
+        <li><strong>Pulse report records</strong> stay in our CRM until you ask us to delete them.</li>
         <li><strong>Rate-limit IPs</strong> last one minute.</li>
-        <li><strong>Analytics data</strong> follows each provider&rsquo;s own retention settings.</li>
+        <li><strong>Analytics and error data</strong> follow each provider&rsquo;s own retention settings.</li>
       </ul>
+      <p>
+        We may keep aggregated, de-identified statistics after that, and publish them as industry
+        benchmarks. Nothing in those identifies you, your company or the people you email.
+      </p>
 
       <h2>Your rights</h2>
       <p>
@@ -231,9 +288,10 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 
       <h2>Security</h2>
       <p>
-        The site is served over HTTPS only, with HSTS. The credentials for our CRM are held as
-        server-side environment variables and are never exposed to the browser. No system is
-        perfectly secure, and we cannot promise absolute security.
+        The site and the product are served over HTTPS only, with HSTS. Sequencer API keys are
+        stored encrypted and are never shown back to you. The credentials for our own providers
+        are held as server-side environment variables and are never exposed to the browser. No
+        system is perfectly secure, and we cannot promise absolute security.
       </p>
 
       <h2>Children</h2>
@@ -244,8 +302,9 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 
       <h2>Changes</h2>
       <p>
-        We will update this policy as the product develops, and materially before the beta begins
-        processing mailbox data. The effective date at the top always reflects the current version.
+        We will update this policy as the product develops, and we will tell account holders
+        before a material change takes effect. The effective date at the top always reflects the
+        current version.
       </p>
 
       <h2>Contact</h2>
