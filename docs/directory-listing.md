@@ -1,10 +1,13 @@
 # Directory listing — Deliverability Monitor
 
-Copy for the OpenAI (ChatGPT apps) and Anthropic (Claude connectors) directory
-submissions. Everything here is ready to paste. What is **not** ready is the
-MCP server itself — see "Blocking" at the bottom.
+Copy for the directory submissions. Everything here is ready to paste.
 
-Last updated 17 December 2026.
+Last updated 22 December 2026.
+
+**State of play.** The MCP server is live at `/mcp` and answering. The Claude
+plugin is **published** in Claude's directory. The official MCP registry is the
+remaining one, and it is the one that matters most, because the other
+directories feed from it.
 
 > This file covers the free, no-login domain checker at `www.deliverabilitymonitor.com/mcp`.
 > For the signed-in fleet connector at `app.deliverabilitymonitor.com/mcp`, use
@@ -100,31 +103,69 @@ Check SPF, DKIM and DMARC across all my sending domains and list what needs fixi
 
 ---
 
-## Status — what is left before submitting
+## Status
 
-Both directories submit a **publicly reachable MCP server**; the listing copy,
-icon and policy pages are the wrapper around it. That server now exists in this
-repo (`api/mcp.js`, documented in `docs/mcp-server.md`) with six read-only
-tools over public DNS.
-
-1. ~~**Ship the MCP server** at a public HTTPS endpoint.~~ Written and tested;
-   deploys with the site to `/mcp`. **Still needs one live check after deploy** —
-   see "Verification status" in `docs/mcp-server.md`. The container it was built
-   in had no DNS egress, so the lookups are proven against fixtures, not against
-   the real internet.
+1. ~~**Ship the MCP server** at a public HTTPS endpoint.~~ Live at
+   `https://www.deliverabilitymonitor.com/mcp` and verified against the real
+   internet, not fixtures: `tools/list` answers over streamable HTTP.
 2. ~~**Give every tool a human-readable title and safety annotations.**~~ Done
    and enforced by a test: all six carry `readOnlyHint: true`,
    `destructiveHint: false`, a title and a real description.
-3. **Reviewer test account — largely moot now.** The server has no auth and no
-   accounts, so a reviewer can exercise every tool against any domain they like.
-   An account only becomes necessary when account-backed tools (inbox placement,
-   connected mailboxes, bounce rates) ship.
+3. **Reviewer test account — moot.** The server has no auth and no accounts, so
+   a reviewer can exercise every tool against any domain they like. An account
+   only becomes necessary when account-backed tools (inbox placement, connected
+   mailboxes, bounce rates) ship.
 4. **Decide the blocklist resolver question.** The major DNSBL zones refuse
-   public resolvers, so blocklist answers are currently partial-but-honest. A
-   Spamhaus DQS key fixes it. Not a blocker for submission, but a reviewer may
-   notice.
-5. **Update the site ticker**, which still says `mcp server · shipping soon`.
-6. **Submit.**
+   public resolvers, so blocklist answers are partial-but-honest. A Spamhaus DQS
+   key fixes it. Not a blocker, but a reviewer may notice.
+5. ~~**Update the site ticker.**~~ Gone in the redesign.
+6. ~~**Claude plugin.**~~ Published and live in the directory.
+
+## Official MCP registry — the one that matters
+
+`registry.modelcontextprotocol.io` is the upstream feed. Glama, PulseMCP and
+mcp.directory import from it, so publishing once there reaches them without a
+separate submission to each. `server.json` in the repo root validates against
+the live registry (`mcp-publisher validate`).
+
+Publishing needs proof that we own the namespace `com.deliverabilitymonitor`.
+
+**Why not the file-on-the-site method.** The registry fetches
+`https://<domain>/.well-known/mcp-registry-auth` and **does not follow
+redirects**. Our apex 308-redirects to `www`, so that route fails before it
+starts. Hosting the file on `www` instead would work, but only by renaming the
+server `com.deliverabilitymonitor.www/...`, with a stray `www` in the name
+forever.
+
+**So: DNS.** DNS auth ignores HTTP entirely, so the redirect does not matter.
+Add this TXT record on the **apex** of `deliverabilitymonitor.com`:
+
+```
+Type:  TXT
+Name:  @          (the apex; NOT _mcp-auth or any other selector)
+Value: v=MCPv1; k=ed25519; p=OC/aJNI2wVeb87dpO+4DGeg5kjwk3wVmPNgFtZxt60w=
+```
+
+The registry follows SPF-style placement, at the apex, not DKIM-style under a
+selector. A record under a selector is not found and fails with a generic
+signature error. If the key is ever rotated, delete the old record: a stale one
+is tried first and breaks verification.
+
+Then, with the matching private key:
+
+```sh
+MCP_PRIVATE_KEY=... mcp-publisher login dns --domain deliverabilitymonitor.com
+mcp-publisher publish
+```
+
+The private key is **not in this repo** and must never be. If it is lost,
+generate a new pair and replace the TXT record; nothing else breaks.
+
+## Cline marketplace
+
+See `docs/cline-marketplace.md`. Submission is a GitHub issue on
+`cline/mcp-marketplace`, not a pull request, and it needs a 400×400 PNG, which
+is committed at `assets/icons/icon-400.png`.
 
 ## Where the submissions go
 
