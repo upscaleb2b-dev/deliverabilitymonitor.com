@@ -112,7 +112,7 @@
         var title = document.createElement('h2');
         title.textContent = 'Your application is in';
         var next = document.createElement('p');
-        next.textContent = 'When there is a place for you, we will email your invite to ' + address + '.';
+        next.textContent = 'We will email your invite to ' + address + '.';
         done.append(title, next);
         form.append(done);
         form.classList.add('is-done');
