@@ -613,3 +613,10 @@ pre.code-url { white-space: pre-wrap; overflow-wrap: anywhere; }
   * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   html { scroll-behavior: auto; }
 }
+
+/* Placement test start form (/placement-test) */
+.placement-form{margin:0 0 36px}
+.placement-form label{display:block;font-weight:600;margin-bottom:8px}
+.placement-row{display:flex;flex-wrap:wrap;gap:10px}
+.placement-row input{flex:1 1 260px;min-width:0;height:48px;padding:0 14px;font:inherit;color:inherit;background:#fff;border:1px solid #64748b;border-radius:10px}
+.placement-row .cta-btn{margin:0;border:0;cursor:pointer;font-family:inherit}
