@@ -60,7 +60,7 @@
 
     form.classList.add('is-loading');
     button.disabled = true;
-    setNote('Signing you up…', 'idle');
+    setNote('Sending your application…', 'idle');
 
     fetch('/api/waitlist', {
       method: 'POST',
@@ -81,10 +81,10 @@
       .then(function () {
         form.dataset.done = 'true';
         form.classList.remove('is-loading');
-        button.querySelector('.submit-label').textContent = 'Signed up';
+        button.querySelector('.submit-label').textContent = 'Applied';
         email.disabled = true;
         name.disabled = true;
-        setNote('Confirmed. The Pulse reports go to ' + address + '.', 'success');
+        setNote('Application received. We will email ' + address + ' when the next wave opens.', 'success');
       })
       .catch(function (error) {
         form.classList.remove('is-loading');
