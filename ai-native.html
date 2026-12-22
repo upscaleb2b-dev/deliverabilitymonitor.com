@@ -108,18 +108,19 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 
     <h2 class="group-head">Available now</h2>
     <p class="group-sub">
-      Working today, with no account and nothing to install.
+      Two servers. One grades any domain with no account at all. The other watches
+      your own fleet every day and answers from it.
     </p>
 
-    <div class="ai-grid">
+    <div class="ai-grid ai-grid-2">
       <article class="panel">
         <span class="chip chip-beta panel-chip">live</span>
-        <h3>MCP server</h3>
+        <h3>Free domain checker</h3>
         <p>
-          A remote Model Context Protocol server over streamable HTTP. Add the endpoint to
-          any MCP client. Nothing to install, no key to get, and every tool is read-only.
-          It reports; it never sends mail or changes anything.
+          A remote Model Context Protocol server over streamable HTTP. Add the endpoint
+          to any MCP client. Nothing to install, no key to get, no account.
         </p>
+        <p class="srv-stat"><b>6</b> <span>read-only tools, any domain, no sign-in</span></p>
         <pre class="code code-url"><code>https:<span class="c-dim">//</span>www.deliverabilitymonitor.com<span class="c-dim">/</span>mcp
 <span class="c-green">✓</span> 6 tools registered
 <span class="c-dim">  auth · spf · dkim · dmarc · mx · blocklists</span></code></pre>
@@ -127,16 +128,112 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 
       <article class="panel">
         <span class="chip chip-beta panel-chip">live</span>
-        <h3>Claude plugin</h3>
+        <h3>Your fleet, connected</h3>
         <p>
-          The same server, published in Claude's directory, so it can be added in one
-          click instead of pasting an endpoint into settings. It brings the fleet tools
-          and a fix-or-replace skill with it.
+          Sign in and the same assistant reads your own mailboxes and domains: graded
+          daily, compared with their own history, and answered in plain language. This
+          is where the monitoring lives.
         </p>
+        <p class="srv-stat"><b>14</b> <span>read-only tools, your fleet, OAuth sign-in</span></p>
         <p>
           <a class="cta-btn" href="https://claude.ai/plugins/id/plugin_017J7wBA5erjrGjEGdcfpSd8?via=directory" target="_blank" rel="noopener">add it in Claude <span aria-hidden="true">&gt;</span></a>
         </p>
       </article>
+    </div>
+
+    <h2 class="group-head">It does not wait to be asked</h2>
+    <p class="group-sub">
+      Every mailbox and sending domain is checked and graded every day, as Healthy,
+      Watch, At risk or Burned. When you ask a question, the answer comes from that
+      running record rather than from a lookup started the moment you asked.
+    </p>
+
+    <ul class="watch">
+      <li><b>Reply rate against its own baseline.</b> Each mailbox compared with its normal, not a global average</li>
+      <li><b>Human replies only.</b> Auto-replies and bounces separated out before anything is counted</li>
+      <li><b>Bounces by reason.</b> So a full mailbox is not read as a reputation problem</li>
+      <li><b>SPF, DKIM and DMARC.</b> Including the SPF lookup count that breaks records past ten</li>
+      <li><b>Blacklist listings.</b> Across the major zones, with refusals reported as unknown rather than clean</li>
+      <li><b>Domain expiry.</b> Before a lapse takes the sending domain with it</li>
+      <li><b>Measured inbox placement.</b> By sending provider and recipient provider, not guessed</li>
+      <li><b>Burn risk.</b> Each mailbox's chance of burning inside 14 days, and a safe daily volume</li>
+    </ul>
+
+    <h2 class="group-head">All fourteen tools</h2>
+    <p class="group-sub">
+      Every one read-only, and annotated as such. None of them sends email, pauses a
+      mailbox or changes anything in your sequencer. It reports; it never acts.
+    </p>
+
+    <div class="tools">
+      <div class="tool-group">
+        <h3>The fleet</h3>
+        <p>Where things stand</p>
+        <dl>
+          <dt>get_fleet_health</dt><dd>The whole fleet in one read: counts by grade, reply-rate trend, open alerts</dd>
+          <dt>list_mailboxes</dt><dd>Grade, score, reply rates, bounces and failing signals</dd>
+          <dt>list_domains</dt><dd>SPF, DKIM, DMARC, blacklist listings and expiry</dd>
+          <dt>get_analytics</dt><dd>Sends, replies, bounces by reason and positives, per domain and campaign</dd>
+          <dt>get_recent_activity</dt><dd>Alerts raised and resolved, and actions taken</dd>
+        </dl>
+      </div>
+
+      <div class="tool-group">
+        <h3>Why</h3>
+        <p>Cause, not symptom</p>
+        <dl>
+          <dt>diagnose</dt><dd>Everything known about one mailbox or domain</dd>
+          <dt>diagnose_campaign</dt><dd>Whether the problem is the mailboxes, the list or the copy</dd>
+          <dt>get_deliverability_playbook</dt><dd>The rules for reading these numbers</dd>
+        </dl>
+      </div>
+
+      <div class="tool-group">
+        <h3>Before you send</h3>
+        <p>Decide, then send</p>
+        <dl>
+          <dt>get_burn_risk</dt><dd>Chance of burning in 14 days, and the safe daily volume</dd>
+          <dt>safe_to_send</dt><dd>Whether this mailbox should send cold email right now</dd>
+          <dt>prelaunch_check</dt><dd>Burn risk for a campaign before it starts</dd>
+        </dl>
+      </div>
+
+      <div class="tool-group">
+        <h3>The network</h3>
+        <p>You against everyone</p>
+        <dl>
+          <dt>get_cold_email_pulse</dt><dd>Whether a reply drop is yours or happening to everyone</dd>
+          <dt>get_routing</dt><dd>Measured placement by sender and recipient provider</dd>
+          <dt>get_experiments</dt><dd>Which fix actually recovered mailboxes, by random assignment</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="edge">
+      <h3>The part a general model cannot work out</h3>
+      <p>
+        Any good model can read a DNS record. None of them can tell you whether the
+        thing that just happened to your replies is happening to everyone else, because
+        that answer only exists in data somebody collected. These four come from ours.
+      </p>
+      <div class="edge-grid">
+        <article>
+          <h4>Cold Email Pulse</h4>
+          <p>Live human reply rates across the cold email workspaces we monitor, split by sending mailbox and recipient provider. It answers the first question worth asking when replies fall: is this me? <code>get_cold_email_pulse</code></p>
+        </article>
+        <article>
+          <h4>Measured placement</h4>
+          <p>Where mail actually landed, by sending provider and recipient provider pair, from real inboxes. Not a reputation score inferred from public records. <code>get_routing</code></p>
+        </article>
+        <article>
+          <h4>Randomised experiments</h4>
+          <p>Which remedy recovered mailboxes, by random assignment rather than by whoever shouted loudest on a podcast. Pause, re-warm, rotate, replace: the data says which, and when. <code>get_experiments</code></p>
+        </article>
+        <article>
+          <h4>Operator playbooks</h4>
+          <p>The reading rules from people who run cold email every day, so the model interprets a 0.4% reply rate the way an operator would rather than as a number. <code>get_deliverability_playbook</code></p>
+        </article>
+      </div>
     </div>
 
     <h2 class="group-head">Coming soon</h2>

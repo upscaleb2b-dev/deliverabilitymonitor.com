@@ -14,6 +14,7 @@
   --surface: #FFFFFF;
   --line: #E4E7EC;
   --line-strong: #D0D5DD;
+  --ink: #0B111E;
   --text: #101828;
   --muted: #475467;
   --subtle: #667085;
@@ -276,6 +277,39 @@ pre.code-url { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .code code { font-family: inherit; }
 
+/* ── AI native: the MCP surface ───────────────────────────────────── */
+
+/* Each server's headline number, so the two are comparable at a glance. */
+.srv-stat { display: flex; align-items: baseline; gap: 8px; margin: 14px 0 0; }
+.srv-stat b { font-family: var(--display); font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.srv-stat span { color: var(--subtle); font-size: 13px; }
+
+/* What it watches daily: short facts, not prose. */
+.watch { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 0 28px; margin: 0; padding: 0; list-style: none; }
+.watch li { position: relative; padding: 11px 0 11px 26px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14.5px; }
+.watch li::before { content: ""; position: absolute; left: 0; top: 18px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.watch li b { color: var(--text); font-weight: 600; }
+
+/* The tool surface, grouped so 14 names read as four ideas. */
+.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.tool-group { border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; background: var(--surface); }
+.tool-group h3 { margin: 0 0 4px; font-size: 0.95rem; font-weight: 700; }
+.tool-group > p { margin: 0 0 14px; color: var(--subtle); font-size: 13px; }
+.tool-group dl { margin: 0; }
+.tool-group dt { margin-top: 12px; font-family: var(--mono); font-size: 12.5px; color: var(--accent); }
+.tool-group dt:first-child { margin-top: 0; }
+.tool-group dd { margin: 3px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+
+/* The proprietary data, on ink: it is the part nothing else has. */
+.edge { margin: 22px 0 0; padding: 40px 36px; border-radius: 16px; background: var(--ink); color: #E6EAF2; }
+.edge > h3 { margin: 0; font-family: var(--display); font-size: clamp(1.3rem, 2.4vw, 1.75rem); font-weight: 800; letter-spacing: -0.025em; color: #FFFFFF; max-width: 24ch; }
+.edge > p { margin: 12px 0 0; color: #A9B4C8; font-size: 15px; max-width: 62ch; }
+.edge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 22px; margin-top: 30px; }
+.edge-grid article { border-top: 1px solid #22304A; padding-top: 16px; }
+.edge-grid h4 { margin: 0 0 7px; font-size: 0.95rem; font-weight: 700; color: #FFFFFF; }
+.edge-grid p { margin: 0; color: #A9B4C8; font-size: 13.5px; line-height: 1.55; }
+.edge-grid code { font-family: var(--mono); font-size: 12px; color: #7BA2FF; }
+
 .c-dim { color: var(--subtle); }
 .c-comment { color: #98A2B3; }
 .c-green { color: var(--pass); }
@@ -523,6 +557,11 @@ pre.code-url { white-space: pre-wrap; overflow-wrap: anywhere; }
    Sign in goes: the CTA leads to the same place. */
 @media (max-width: 520px) {
   .site-signin { display: none; }
+}
+
+@media (max-width: 860px) {
+  .tools { grid-template-columns: 1fr; }
+  .edge { padding: 30px 22px; }
 }
 
 @media (max-width: 760px) {
