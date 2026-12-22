@@ -48,6 +48,8 @@ home page stays short.
 | Path | File | Contents |
 | --- | --- | --- |
 | `/` | `index.html` | Hero console with the waitlist form, monitor rail, closing CTA |
+| `/placement-test` | `placement-test.html` | The free inbox placement test. Its form opens the test in the app (`/placement`) |
+| `/white-label` | `white-label.html` | For partners: the test and the monitor in their brand |
 | `/what-we-monitor` | `what-we-monitor.html` | Six panels — inboxes, infrastructure, placement signals, campaign health, benchmarks, integrations |
 | `/how-it-works` | `how-it-works.html` | Connect → Monitor → Diagnose → Act |
 | `/ai-native` | `ai-native.html` | Claude skills, GPT/Grok prompt packs, MCP server |

@@ -35,4 +35,6 @@
 ## Optional
 
 - [Contact](mailto:hello@deliverabilitymonitor.com)
-- [Free inbox placement test](https://burnedinbox.com): A related free tool from the same team.
+- [Free inbox placement test](https://www.deliverabilitymonitor.com/placement-test): Send one real email to Google and Microsoft seed inboxes and see inbox, tab or spam for each. No sign-up.
+- [White-label](https://www.deliverabilitymonitor.com/white-label): Monitoring and the placement test in a partner's own brand.
+- [BurnedInbox](https://burnedinbox.com): Related free tools from the same team.
