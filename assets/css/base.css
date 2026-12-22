@@ -160,7 +160,7 @@ main + .foot .foot-in::before { display: none; }
   .hd-sign { display: none; }
   .hd-in { gap: 8px 14px; min-height: 64px; }
   .hd-word { font-size: 15.5px; gap: 7px; letter-spacing: -0.03em; }
-  .hd .btn { padding: 9px 13px; font-size: 14px; }
+  .hd .btn { padding: 9px 11px; font-size: 14px; }
 }
 
 /* The narrowest phones: the name goes on two lines rather than pushing
