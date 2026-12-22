@@ -95,7 +95,7 @@ https://www.deliverabilitymonitor.com/api-docs
 
 **Privacy policy URL**
 ```
-https://www.deliverabilitymonitor.com/privacy
+https://app.deliverabilitymonitor.com/privacy
 ```
 
 **Support contact**
@@ -174,7 +174,8 @@ The plugin is in this repo at `claude-plugin/deliverability-monitor/`:
 | File | Purpose |
 |---|---|
 | `.claude-plugin/plugin.json` | Name, version, description, author, licence |
-| `.mcp.json` | Points at `https://app.deliverabilitymonitor.com/mcp` |
+| `.mcp.json` | Three servers: `https://app.deliverabilitymonitor.com/mcp`, WarmInboxes Free MCP `https://warminboxes.com/mcp`, and WarmInboxes Infrastructure MCP `https://api.warminboxes.com/mcp` (bearer `${WIB_API_KEY}`) |
+| `skills/fix-or-replace/SKILL.md` | Diagnose first, free fixes first, size and order a replacement only for a burned domain, and only after the user confirms the order |
 | `README.md` | What it does, the tools, data and privacy (over the 40-word minimum) |
 | `LICENSE` | MIT |
 
@@ -185,7 +186,7 @@ There is no local code, so the security scan has nothing to run.
 - Repository: `upscaleb2b-dev/deliverabilitymonitor.com`. It is public, which a live listing requires.
 - Plugin path: `claude-plugin/deliverability-monitor`
 - Branch: leave blank for the default branch, once this is merged
-- Data handling: it reads personal data (mailbox addresses in your own workspace), sends nothing to any service besides the declared connector, stores nothing itself, and is not intended for under-18s.
+- Data handling: it reads personal data (mailbox addresses in your own workspace). It sends tool calls only to the three declared servers: Deliverability Monitor, WarmInboxes Free MCP and WarmInboxes Infrastructure MCP. It stores nothing itself and is not intended for under-18s. The infrastructure server can place orders that charge the user's card, only with the user's own WarmInboxes key, and the skill requires an explicit yes after a preview.
 - Contact email: hello@deliverabilitymonitor.com, plus all four acknowledgements.
 - Updates: GitHub push webhook. Raise `version` in `plugin.json` with every release.
 
@@ -195,6 +196,6 @@ The GitHub account connected on claude.ai must be able to push to the repo.
 
 ## Before you press submit
 
-1. **Privacy policy.** `/privacy` doesn't yet describe the signed-in app: reading sequencer data with an API key, OAuth-connected AI apps, what is stored and for how long. A reviewer will compare it with the connector. Update it first.
+1. **Privacy policy.** Use the app's policy, https://app.deliverabilitymonitor.com/privacy, which covers the signed-in app.
 2. **Reviewer account.** Have an account with a connected workspace and real-looking data ready to hand over when the reviewer emails. An empty account makes every tool return nothing.
 3. **Legal entity and contact** in step 5.
