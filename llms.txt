@@ -3,20 +3,20 @@
 > Monitoring for cold-email sending infrastructure. Every mailbox is checked and
 > graded daily against its own reply-rate baseline, alongside blacklists, bounces and
 > authentication, so a dying inbox is caught on day one rather than three weeks
-> later. Monitoring is free; you pay only when Autopilot acts for you or you
-> white-label it. Built for agencies and outbound teams running Instantly,
-> Smartlead, Google Workspace, Microsoft 365 or plain SMTP.
+> later. In closed beta: access is by application at
+> https://www.deliverabilitymonitor.com/join. Monitoring is free once you are in; you
+> pay only when Autopilot acts for you or you white-label it. Built for agencies and
+> outbound teams running Instantly, Smartlead, PlusVibe or EmailBison.
 
 ## Use it from an AI assistant
 
 - [MCP server](https://www.deliverabilitymonitor.com/mcp): Remote MCP endpoint, streamable-http transport. Nothing to install and no API key. Six read-only tools: check_domain_auth, check_spf, check_dmarc, check_dkim, check_mx, check_blocklists. They report; they never send mail or change anything.
 - [AI native](https://www.deliverabilitymonitor.com/ai-native): How to add the connector to ChatGPT or Claude, and what the advisor can answer.
-- [Domain check API](https://www.deliverabilitymonitor.com/api/check?domain=example.com): GET endpoint returning a JSON grade (A–F) for one domain, with a per-mechanism verdict and detail. No authentication; rate limited to about 10 requests a minute per IP.
 - [API docs](https://www.deliverabilitymonitor.com/api-docs): The REST surface in full.
 
 ## What it checks
 
-- [What we monitor](https://www.deliverabilitymonitor.com/what-we-monitor): Inboxes, sending domains, SPF/DKIM/DMARC/MX, blacklists, inbox placement tests, Google Postmaster signals, bounces, spam reports and reply-rate trends.
+- [What we monitor](https://www.deliverabilitymonitor.com/what-we-monitor): Human reply rate per mailbox, bounces, SPF/DKIM/DMARC/MX changes, blocklists, domain expiry, lead-list bounces and inbox placement tests.
 - [How it works](https://www.deliverabilitymonitor.com/how-it-works): Daily grading, reply-rate baselines per mailbox, and Autopilot — the rules that pause, re-warm, retest and reconnect a mailbox automatically.
 
 ## Accuracy notes for anyone citing this
@@ -35,4 +35,3 @@
 ## Optional
 
 - [Contact](mailto:hello@deliverabilitymonitor.com)
-- [Free inbox placement test](https://burnedinbox.com): A related free tool from the same team.

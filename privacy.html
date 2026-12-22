@@ -11,24 +11,25 @@
 <meta property="og:url" content="https://www.deliverabilitymonitor.com/privacy" />
 <meta property="og:title" content="Privacy Policy · Deliverability Monitor" />
 <meta property="og:description" content="What the Deliverability Monitor website and product collect, who the data goes to, how long it is kept, and how to have it deleted." />
-<meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+<meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png?v=20261223" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Deliverability Monitor: the deliverability layer for AI-native outbound" />
+<meta property="og:image:alt" content="Never burn an inbox. Deliverability Monitor, in closed beta by application." />
 <meta property="og:site_name" content="Deliverability Monitor" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+<meta name="twitter:image" content="https://www.deliverabilitymonitor.com/assets/og.png?v=20261223" />
 
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" sizes="any" />
 <link rel="icon" href="/assets/icons/favicon-16.png" type="image/png" sizes="16x16" />
 <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180" />
-<meta name="theme-color" content="#F6F7F9" />
+<meta name="theme-color" content="#FFFFFF" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/css/style.css?v=20261222" />
+<link rel="stylesheet" href="/assets/css/base.css?v=20261223" />
+<link rel="stylesheet" href="/assets/css/style.css?v=20261223" />
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -80,19 +81,32 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 /></noscript>
 
-<header class="site-head">
-  <div class="site-head-inner">
-    <a class="site-word" style="display:inline-flex;align-items:center;gap:9px" href="/"><svg class="wordmark" width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.2 3.6 H10.2 A8.4 8.4 0 0 1 10.2 20.4 H3.2 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="5.1" y="8.7" width="7.8" height="6.3" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 9.4 L9 12.1 L12.5 9.4" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3 9.0 A4.6 4.6 0 0 1 18.3 15.0" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><path d="M21.0 6.4 A8.2 8.2 0 0 1 21.0 17.6" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>Deliverability Monitor</a>
-    <nav class="site-nav" aria-label="Main">
+<header class="hd">
+  <div class="hd-in">
+    <a class="hd-word" style="display:inline-flex;align-items:center;gap:9px" href="/"><svg class="wordmark" width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.2 3.6 H10.2 A8.4 8.4 0 0 1 10.2 20.4 H3.2 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="5.1" y="8.7" width="7.8" height="6.3" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 9.4 L9 12.1 L12.5 9.4" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3 9.0 A4.6 4.6 0 0 1 18.3 15.0" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><path d="M21.0 6.4 A8.2 8.2 0 0 1 21.0 17.6" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>Deliverability Monitor</a>
+    <nav class="hd-nav" aria-label="Main">
       <a href="/what-we-monitor">What we monitor</a>
       <a href="/how-it-works">How it works</a>
       <a href="/ai-native">AI native</a>
       <a href="/api-docs">API</a>
-      <a href="/faq">FAQ</a>
       <a href="/pulse">Cold Email Pulse</a>
+      <a href="/#pricing">Pricing</a>
     </nav>
-    <a class="site-signin" href="https://app.deliverabilitymonitor.com/">Sign in</a>
-    <a class="site-cta" href="/join">Apply</a>
+    <details class="hd-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Menu" onclick="this.parentNode.open = false">
+        <a href="/what-we-monitor">What we monitor</a>
+        <a href="/how-it-works">How it works</a>
+        <a href="/ai-native">AI native</a>
+        <a href="/api-docs">API</a>
+        <a href="/pulse">Cold Email Pulse</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/faq">Questions</a>
+        <a href="https://app.deliverabilitymonitor.com/">Sign in</a>
+      </nav>
+    </details>
+    <a class="hd-sign" href="https://app.deliverabilitymonitor.com/">Sign in</a>
+    <a class="btn btn-pri" href="/join">Apply</a>
   </div>
 </header>
 
@@ -143,9 +157,11 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
         ask us before you connect it and we will tell you exactly.
       </p>
 
-      <h3>When you sign up for the Cold Email Pulse reports</h3>
+      <h3>When you apply for access</h3>
       <ul>
-        <li><strong>Your email address.</strong> Required. It is the only field we actually need.</li>
+        <li><strong>Your email address.</strong> Required. We use it to reply to your application and to send you the Cold Email Pulse reports while you wait.</li>
+        <li><strong>How you send.</strong> Who you send for, roughly how many mailboxes you run and which sequencer you use. Required, and used to review your application.</li>
+        <li><strong>Your LinkedIn or X profile, and what made you apply.</strong> Both optional.</li>
         <li><strong>Your name.</strong> Optional. If you give it we split it into a first and last name for the CRM record.</li>
         <li><strong>Attribution.</strong> The <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_term</code> and <code>utm_content</code> values present in the page URL, plus the referring URL if your browser sends one. This tells us which channel brought you.</li>
       </ul>
@@ -214,7 +230,8 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
       <h2>Why we use it</h2>
       <ul>
         <li><strong>To run the service you asked for.</strong> Monitoring your mailboxes and domains, grading them, and alerting you, is the contract between us.</li>
-        <li><strong>To send the Cold Email Pulse reports</strong> and occasional product updates, because you asked us to by signing up.</li>
+        <li><strong>To review your application</strong> and reply to it, because you asked us to by applying.</li>
+        <li><strong>To send the Cold Email Pulse reports</strong> and occasional product updates, because you asked us to by signing up or applying.</li>
         <li><strong>To see which channels work.</strong> Our legitimate interest in understanding our own traffic.</li>
         <li><strong>To stop automated signup abuse.</strong> Our legitimate interest in keeping the form usable.</li>
       </ul>
@@ -242,7 +259,7 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
             <tr><td>Resend</td><td>Your email address and the message</td><td>Sends your digests and alerts</td></tr>
             <tr><td>Stripe</td><td>Card and billing details</td><td>Takes payment, if you buy something</td></tr>
             <tr><td>OpenAI or Anthropic</td><td>The fleet data your question needs</td><td>Answers an Ask AI question, when you ask one</td></tr>
-            <tr><td>GoHighLevel</td><td>Email, name if given, attribution</td><td>The CRM the Pulse report list lives in</td></tr>
+            <tr><td>GoHighLevel</td><td>Email, name if given, your application answers, attribution</td><td>The CRM our applications and the Pulse report list live in</td></tr>
             <tr><td>Google, Meta, X, OpenAI</td><td>Website analytics and pixel data</td><td>As described above</td></tr>
           </tbody>
         </table>
@@ -261,7 +278,7 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
       <h2>How long we keep it</h2>
       <ul>
         <li><strong>Account and monitoring data</strong> stays while your account is open, and after that until you ask us to delete it. Ask and we will. Backups age out on their own cycle after that.</li>
-        <li><strong>Pulse report records</strong> stay in our CRM until you ask us to delete them.</li>
+        <li><strong>Applications and Pulse report records</strong> stay in our CRM until you ask us to delete them.</li>
         <li><strong>Rate-limit IPs</strong> last one minute.</li>
         <li><strong>Analytics and error data</strong> follow each provider&rsquo;s own retention settings.</li>
       </ul>
@@ -314,25 +331,38 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
   </section>
 </main>
 
-<footer class="site-foot">
-  <div class="site-foot-inner">
-    <span>Deliverability Monitor · Every mailbox checked and graded daily</span>
-    <nav class="site-foot-links" aria-label="Footer">
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <b>Deliverability Monitor</b>
+      <p>Every mailbox checked and graded daily. In closed beta, by application.</p>
+    </div>
+    <nav aria-label="Product">
+      <b>Product</b>
       <a href="/what-we-monitor">What we monitor</a>
       <a href="/how-it-works">How it works</a>
       <a href="/ai-native">AI native</a>
       <a href="/api-docs">API</a>
-      <a href="/faq">FAQ</a>
-      <a href="/pulse">Cold Email Pulse</a>
       <a href="/preview">Preview</a>
+    </nav>
+    <nav aria-label="Reading">
+      <b>Reading</b>
+      <a href="/pulse">Cold Email Pulse</a>
+      <a href="/inbox-health-monitoring">Inbox health</a>
+      <a href="/blacklist-monitoring">Blacklists</a>
+      <a href="/spf-monitoring">SPF</a>
+      <a href="/dmarc-monitoring">DMARC</a>
+    </nav>
+    <nav aria-label="Company">
+      <b>Company</b>
+      <a href="/faq">Questions</a>
+      <a href="mailto:hello@deliverabilitymonitor.com">Contact</a>
       <a href="/terms">Terms</a>
       <a href="/privacy">Privacy</a>
-      <a href="https://burnedinbox.com" target="_blank" rel="noopener">Free tools</a>
-      <a href="mailto:hello@deliverabilitymonitor.com">Contact</a>
     </nav>
   </div>
 </footer>
 
-<script src="/assets/js/app.js?v=20261222" defer></script>
+<script src="/assets/js/app.js?v=20261223" defer></script>
 </body>
 </html>

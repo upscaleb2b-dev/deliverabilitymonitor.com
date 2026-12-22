@@ -11,24 +11,25 @@
 <meta property="og:url" content="https://www.deliverabilitymonitor.com/faq" />
 <meta property="og:title" content="FAQ · Deliverability Monitor" />
 <meta property="og:description" content="Common questions about Deliverability Monitor: getting started, scope, how it sits alongside your sequencer, and pricing." />
-<meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+<meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png?v=20261223" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Deliverability Monitor: the deliverability layer for AI-native outbound" />
+<meta property="og:image:alt" content="Never burn an inbox. Deliverability Monitor, in closed beta by application." />
 <meta property="og:site_name" content="Deliverability Monitor" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+<meta name="twitter:image" content="https://www.deliverabilitymonitor.com/assets/og.png?v=20261223" />
 
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" sizes="any" />
 <link rel="icon" href="/assets/icons/favicon-16.png" type="image/png" sizes="16x16" />
 <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180" />
-<meta name="theme-color" content="#F6F7F9" />
+<meta name="theme-color" content="#FFFFFF" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/css/style.css?v=20261222" />
+<link rel="stylesheet" href="/assets/css/base.css?v=20261223" />
+<link rel="stylesheet" href="/assets/css/style.css?v=20261223" />
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -47,14 +48,53 @@ fbq('track', 'PageView');
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "@id": "https://www.deliverabilitymonitor.com/faq#faqpage",
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How do I get started?",
+      "name": "How do I get in?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Deliverability Monitor is in closed beta, so access is by application. Apply, and when the next wave opens you connect a sequencer API key or your mailboxes directly and the first grades land within minutes. Monitoring is free for good once you are in, on any inbox provider, and there is no card."
+        "text": "Deliverability Monitor is in closed beta and access is by application. Apply with a few details about how you send, and when there is a place for you we email your invite."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What will it cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Monitoring is free for good, and there is no card. You pay only when Autopilot fixes something for you, charged per action, and that is included on mailboxes bought from us. Embedding the monitor in your own product is priced separately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do I need to connect?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An API key from Instantly, Smartlead, PlusVibe or EmailBison. Your mailboxes, domains and campaigns come in from there. The key is stored encrypted and never shown again, and we never ask for mailbox passwords."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this replace my sequencer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It sits alongside your sequencer and watches what it can't. When you approve a fix, or let Autopilot run, the change is made in your sequencer for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to buy inboxes from you?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It monitors mailboxes from any provider. On mailboxes you buy from us, Prevention is included."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you guarantee the inbox?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, and nobody can. Google and Microsoft don't share sender reputation. The Deliverability Score is our own measure from the signals we check. It is there to catch change early."
       }
     },
     {
@@ -63,22 +103,6 @@ fbq('track', 'PageView');
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "We ask for the least we can. If the exact permissions matter for a security review, email us and we will share precisely what we request before you connect anything."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does this replace my sequencer?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. It sits alongside Instantly, Smartlead, Clay and the rest as a monitoring layer, not a replacement for them."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What will it cost?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Monitoring is free for good. You pay only when Autopilot fixes something for you, charged per action, and that is included on mailboxes bought from us. Embedding the monitor in your own product is priced separately."
       }
     }
   ]
@@ -121,80 +145,116 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 /></noscript>
 
-<header class="site-head">
-  <div class="site-head-inner">
-    <a class="site-word" style="display:inline-flex;align-items:center;gap:9px" href="/"><svg class="wordmark" width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.2 3.6 H10.2 A8.4 8.4 0 0 1 10.2 20.4 H3.2 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="5.1" y="8.7" width="7.8" height="6.3" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 9.4 L9 12.1 L12.5 9.4" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3 9.0 A4.6 4.6 0 0 1 18.3 15.0" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><path d="M21.0 6.4 A8.2 8.2 0 0 1 21.0 17.6" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>Deliverability Monitor</a>
-    <nav class="site-nav" aria-label="Main">
+<header class="hd">
+  <div class="hd-in">
+    <a class="hd-word" style="display:inline-flex;align-items:center;gap:9px" href="/"><svg class="wordmark" width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.2 3.6 H10.2 A8.4 8.4 0 0 1 10.2 20.4 H3.2 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="5.1" y="8.7" width="7.8" height="6.3" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 9.4 L9 12.1 L12.5 9.4" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3 9.0 A4.6 4.6 0 0 1 18.3 15.0" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><path d="M21.0 6.4 A8.2 8.2 0 0 1 21.0 17.6" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>Deliverability Monitor</a>
+    <nav class="hd-nav" aria-label="Main">
       <a href="/what-we-monitor">What we monitor</a>
       <a href="/how-it-works">How it works</a>
       <a href="/ai-native">AI native</a>
       <a href="/api-docs">API</a>
-      <a href="/faq" aria-current="page">FAQ</a>
       <a href="/pulse">Cold Email Pulse</a>
+      <a href="/#pricing">Pricing</a>
     </nav>
-    <a class="site-signin" href="https://app.deliverabilitymonitor.com/">Sign in</a>
-    <a class="site-cta" href="/join">Apply</a>
+    <details class="hd-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Menu" onclick="this.parentNode.open = false">
+        <a href="/what-we-monitor">What we monitor</a>
+        <a href="/how-it-works">How it works</a>
+        <a href="/ai-native">AI native</a>
+        <a href="/api-docs">API</a>
+        <a href="/pulse">Cold Email Pulse</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/faq">Questions</a>
+        <a href="https://app.deliverabilitymonitor.com/">Sign in</a>
+      </nav>
+    </details>
+    <a class="hd-sign" href="https://app.deliverabilitymonitor.com/">Sign in</a>
+    <a class="btn btn-pri" href="/join">Apply</a>
   </div>
 </header>
 
 <main>
   <section id="faq" class="section">
     <header class="section-head">
-      <h1>FAQ</h1>
-      <p class="section-sub">more questions? hello@deliverabilitymonitor.com</p>
+      <h1>Questions</h1>
+      <p class="section-sub">Anything else, ask us: <a href="mailto:hello@deliverabilitymonitor.com">hello@deliverabilitymonitor.com</a></p>
     </header>
-
     <div class="faq">
-      <details class="panel">
-        <summary>How do I get started?</summary>
-        <p>Deliverability Monitor is in closed beta, so access is by application. Apply, and when the next wave opens you connect a sequencer API key or your mailboxes directly and the first grades land within minutes. Monitoring is free for good once you are in, on any inbox provider, and there is no card.</p>
+      <details open>
+        <summary>How do I get in?</summary>
+        <p>Deliverability Monitor is in closed beta and access is by application. Apply with a few details about how you send, and when there is a place for you we email your invite.</p>
       </details>
-      <details class="panel">
+      <details>
+        <summary>What will it cost?</summary>
+        <p>Monitoring is free for good, and there is no card. You pay only when Autopilot fixes something for you, charged per action, and that is included on mailboxes bought from us. Embedding the monitor in your own product is priced separately.</p>
+      </details>
+      <details>
+        <summary>What do I need to connect?</summary>
+        <p>An API key from Instantly, Smartlead, PlusVibe or EmailBison. Your mailboxes, domains and campaigns come in from there. The key is stored encrypted and never shown again, and we never ask for mailbox passwords.</p>
+      </details>
+      <details>
+        <summary>Does this replace my sequencer?</summary>
+        <p>No. It sits alongside your sequencer and watches what it can't. When you approve a fix, or let Autopilot run, the change is made in your sequencer for you.</p>
+      </details>
+      <details>
+        <summary>Do I need to buy inboxes from you?</summary>
+        <p>No. It monitors mailboxes from any provider. On mailboxes you buy from us, Prevention is included.</p>
+      </details>
+      <details>
+        <summary>Can you guarantee the inbox?</summary>
+        <p>No, and nobody can. Google and Microsoft don't share sender reputation. The Deliverability Score is our own measure from the signals we check. It is there to catch change early.</p>
+      </details>
+      <details>
         <summary>Do you need access to my inbox content?</summary>
         <p>We ask for the least we can. If the exact permissions matter for a security review, email us and we will share precisely what we request before you connect anything.</p>
       </details>
-      <details class="panel">
-        <summary>Does this replace my sequencer?</summary>
-        <p>No. It sits alongside Instantly, Smartlead, Clay and the rest as a monitoring layer, not a replacement for them.</p>
-      </details>
-      <details class="panel">
-        <summary>What will it cost?</summary>
-        <p>Monitoring is free for good. You pay only when Autopilot fixes something for you, charged per action, and that is included on mailboxes bought from us. Embedding the monitor in your own product is priced separately.</p>
-      </details>
-    </div>
-  </section>
-
-  <!-- ══ closing cta ══════════════════════════════════════════════ -->
-  <section class="cta">
-    <div class="cta-inner">
-      <h2>Built for the future of outbound</h2>
-      <p class="section-sub">
-        Monitoring is free for good, on any inbox provider. About five minutes to set up.
-      </p>
-      <a class="cta-btn" href="/join">apply for access <span aria-hidden="true">&gt;</span></a>
     </div>
   </section>
 </main>
 
-<footer class="site-foot">
-  <div class="site-foot-inner">
-    <span>Deliverability Monitor · Every mailbox checked and graded daily</span>
-    <nav class="site-foot-links" aria-label="Footer">
+<section class="end on-ink">
+  <div class="end-in">
+    <h2>Ask for a place</h2>
+    <div>
+      <p>A few questions about how you send. When there is a place for you, we email your invite.</p>
+      <a class="btn btn-pri btn-lg" href="/join">Apply for access</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <b>Deliverability Monitor</b>
+      <p>Every mailbox checked and graded daily. In closed beta, by application.</p>
+    </div>
+    <nav aria-label="Product">
+      <b>Product</b>
       <a href="/what-we-monitor">What we monitor</a>
       <a href="/how-it-works">How it works</a>
       <a href="/ai-native">AI native</a>
       <a href="/api-docs">API</a>
-      <a href="/faq">FAQ</a>
-      <a href="/pulse">Cold Email Pulse</a>
       <a href="/preview">Preview</a>
+    </nav>
+    <nav aria-label="Reading">
+      <b>Reading</b>
+      <a href="/pulse">Cold Email Pulse</a>
+      <a href="/inbox-health-monitoring">Inbox health</a>
+      <a href="/blacklist-monitoring">Blacklists</a>
+      <a href="/spf-monitoring">SPF</a>
+      <a href="/dmarc-monitoring">DMARC</a>
+    </nav>
+    <nav aria-label="Company">
+      <b>Company</b>
+      <a href="/faq">Questions</a>
+      <a href="mailto:hello@deliverabilitymonitor.com">Contact</a>
       <a href="/terms">Terms</a>
       <a href="/privacy">Privacy</a>
-      <a href="https://burnedinbox.com" target="_blank" rel="noopener">Free tools</a>
-      <a href="mailto:hello@deliverabilitymonitor.com">Contact</a>
     </nav>
   </div>
 </footer>
 
-<script src="/assets/js/app.js?v=20261222" defer></script>
+<script src="/assets/js/app.js?v=20261223" defer></script>
 </body>
 </html>

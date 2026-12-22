@@ -11,24 +11,25 @@
 <meta property="og:url" content="https://www.deliverabilitymonitor.com/ai-native" />
 <meta property="og:title" content="Built AI native · Deliverability Monitor" />
 <meta property="og:description" content="Skills for Claude, prompt packs for GPT and Grok, and a native MCP server. Call the deliverability layer from whatever your team already reasons in." />
-<meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+<meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png?v=20261223" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Deliverability Monitor: the deliverability layer for AI-native outbound" />
+<meta property="og:image:alt" content="Never burn an inbox. Deliverability Monitor, in closed beta by application." />
 <meta property="og:site_name" content="Deliverability Monitor" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+<meta name="twitter:image" content="https://www.deliverabilitymonitor.com/assets/og.png?v=20261223" />
 
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" sizes="any" />
 <link rel="icon" href="/assets/icons/favicon-16.png" type="image/png" sizes="16x16" />
 <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180" />
-<meta name="theme-color" content="#F6F7F9" />
+<meta name="theme-color" content="#FFFFFF" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/css/style.css?v=20261222" />
+<link rel="stylesheet" href="/assets/css/base.css?v=20261223" />
+<link rel="stylesheet" href="/assets/css/style.css?v=20261223" />
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -80,19 +81,32 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 /></noscript>
 
-<header class="site-head">
-  <div class="site-head-inner">
-    <a class="site-word" style="display:inline-flex;align-items:center;gap:9px" href="/"><svg class="wordmark" width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.2 3.6 H10.2 A8.4 8.4 0 0 1 10.2 20.4 H3.2 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="5.1" y="8.7" width="7.8" height="6.3" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 9.4 L9 12.1 L12.5 9.4" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3 9.0 A4.6 4.6 0 0 1 18.3 15.0" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><path d="M21.0 6.4 A8.2 8.2 0 0 1 21.0 17.6" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>Deliverability Monitor</a>
-    <nav class="site-nav" aria-label="Main">
+<header class="hd">
+  <div class="hd-in">
+    <a class="hd-word" style="display:inline-flex;align-items:center;gap:9px" href="/"><svg class="wordmark" width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.2 3.6 H10.2 A8.4 8.4 0 0 1 10.2 20.4 H3.2 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="5.1" y="8.7" width="7.8" height="6.3" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 9.4 L9 12.1 L12.5 9.4" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3 9.0 A4.6 4.6 0 0 1 18.3 15.0" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><path d="M21.0 6.4 A8.2 8.2 0 0 1 21.0 17.6" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>Deliverability Monitor</a>
+    <nav class="hd-nav" aria-label="Main">
       <a href="/what-we-monitor">What we monitor</a>
       <a href="/how-it-works">How it works</a>
       <a href="/ai-native" aria-current="page">AI native</a>
       <a href="/api-docs">API</a>
-      <a href="/faq">FAQ</a>
       <a href="/pulse">Cold Email Pulse</a>
+      <a href="/#pricing">Pricing</a>
     </nav>
-    <a class="site-signin" href="https://app.deliverabilitymonitor.com/">Sign in</a>
-    <a class="site-cta" href="/join">Apply</a>
+    <details class="hd-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Menu" onclick="this.parentNode.open = false">
+        <a href="/what-we-monitor">What we monitor</a>
+        <a href="/how-it-works">How it works</a>
+        <a href="/ai-native" aria-current="page">AI native</a>
+        <a href="/api-docs">API</a>
+        <a href="/pulse">Cold Email Pulse</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/faq">Questions</a>
+        <a href="https://app.deliverabilitymonitor.com/">Sign in</a>
+      </nav>
+    </details>
+    <a class="hd-sign" href="https://app.deliverabilitymonitor.com/">Sign in</a>
+    <a class="btn btn-pri" href="/join">Apply</a>
   </div>
 </header>
 
@@ -122,7 +136,7 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
         </p>
         <p class="way-num">14<small>read-only tools, your fleet</small></p>
         <p class="way-act">
-          <a class="cta-btn" href="https://claude.ai/plugins/id/plugin_017J7wBA5erjrGjEGdcfpSd8?via=directory" target="_blank" rel="noopener">add it in Claude <span aria-hidden="true">&gt;</span></a>
+          <a class="btn btn-pri" href="https://claude.ai/plugins/id/plugin_017J7wBA5erjrGjEGdcfpSd8?via=directory" target="_blank" rel="noopener">Add it in Claude</a>
         </p>
       </article>
 
@@ -130,13 +144,13 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
         <span class="way-k">MCP endpoint</span>
         <h3>Any client, no account</h3>
         <p>
-          A remote Model Context Protocol server over streamable HTTP. Grade any
-          domain on earth with nothing installed and no key to get.
+          A remote Model Context Protocol server over streamable HTTP. Reads the
+              public DNS of a domain, with nothing installed and no key to get.
         </p>
         <p class="way-num">6<small>read-only tools, any domain</small></p>
         <code>https://www.deliverabilitymonitor.com/mcp</code>
         <p class="way-act">
-          <a class="cta-btn" href="/api-docs">see what it returns <span aria-hidden="true">&gt;</span></a>
+          <a class="btn btn-pri" href="/api-docs">See what it returns</a>
         </p>
       </article>
 
@@ -149,29 +163,28 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
         </p>
         <p class="way-num">JSON<small>over plain HTTPS</small></p>
         <p class="way-act">
-          <a class="cta-btn" href="https://docs.deliverabilitymonitor.com/" target="_blank" rel="noopener">read the API docs <span aria-hidden="true">&gt;</span></a>
+          <a class="btn btn-pri" href="https://docs.deliverabilitymonitor.com/" target="_blank" rel="noopener">Read the API docs</a>
         </p>
       </article>
     </div>
 
     <h2 class="group-head">It does not wait to be asked</h2>
     <p class="group-sub">
-      This is the part a one-off lookup cannot do. Every mailbox and sending
-      domain is checked and graded every day, so an answer comes from a running
+      This is the part a one-off lookup cannot do. Every mailbox is
+        checked and graded daily, so an answer comes from a running
       record rather than from a check started the moment you asked.
     </p>
 
     <div class="daily">
       <div class="daily-head">
-        <b>jake@getacme-mail.com</b>
-        <span>graded daily, last 14 days</span>
+        <b>anna@getnorthwind.co</b>
+        <span>Graded daily, last 14 days. Illustration.</span>
       </div>
-      <div class="daily-row" role="img" aria-label="Fourteen days of daily grades for one mailbox: nine days healthy, then watch, then at risk, ending burned.">
-        <i class="d-ok">A</i><i class="d-ok">A</i><i class="d-ok">A</i><i class="d-ok">A</i><i class="d-ok">A</i>
-        <i class="d-ok">A</i><i class="d-ok">B</i><i class="d-ok">B</i><i class="d-watch">C</i><i class="d-watch">C</i>
-        <i class="d-risk">D</i><i class="d-risk">D</i><i class="d-burn">F</i><i class="d-burn">F</i>
-      </div>
-      <p class="daily-note">
+      <div class="daily-row" role="img" aria-label="Fourteen days of daily grades for one mailbox: eight days healthy, two on watch, two at risk, then burned.">
+          <i class="d-ok"></i><i class="d-ok"></i><i class="d-ok"></i><i class="d-ok"></i><i class="d-ok"></i><i class="d-ok"></i><i class="d-ok"></i><i class="d-ok"></i><i class="d-watch"></i><i class="d-watch"></i><i class="d-risk"></i><i class="d-risk"></i><i class="d-burn"></i><i class="d-burn"></i>
+        </div>
+        <p class="daily-key"><span><i class="d-ok"></i>Healthy</span> <span><i class="d-watch"></i>Watch</span> <span><i class="d-risk"></i>At risk</span> <span><i class="d-burn"></i>Burned</span></p>
+        <p class="daily-note">
         Bounces stayed normal the whole way down. Only the reply rate moved, which
         is why a bounce-rate alert would have said nothing until day fourteen.
       </p>
@@ -181,7 +194,7 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
       <li><b>Reply rate against its own baseline.</b> Each mailbox compared with its normal, not a global average</li>
       <li><b>Human replies only.</b> Auto-replies and bounces separated out before anything is counted</li>
       <li><b>Bounces by reason.</b> So a full mailbox is not read as a reputation problem</li>
-      <li><b>SPF, DKIM and DMARC.</b> Including the SPF lookup count that breaks records past ten</li>
+      <li><b>SPF, DKIM, DMARC and MX.</b> Compared with the last check, so a change shows up with its old value</li>
       <li><b>Blacklist listings.</b> Across the major zones, with refusals reported as unknown rather than clean</li>
       <li><b>Domain expiry.</b> Before a lapse takes the sending domain with it</li>
       <li><b>Measured inbox placement.</b> By sending provider and recipient provider, not guessed</li>
@@ -314,38 +327,50 @@ Three more ways in, none of them available yet. Until each one lands, the MCP
       </article>
     </div>
   </section>
-
-  <!-- ══ closing cta ══════════════════════════════════════════════ -->
-  <section class="cta">
-    <div class="cta-inner">
-      <h2>Built for the future of outbound</h2>
-      <p class="section-sub">
-        Monitoring is free for good, on any inbox provider. About five minutes to set up.
-      </p>
-      <a class="cta-btn" href="/join">apply for access <span aria-hidden="true">&gt;</span></a>
-    </div>
-  </section>
 </main>
 
-<footer class="site-foot">
-  <div class="site-foot-inner">
-    <span>Deliverability Monitor · Every mailbox checked and graded daily</span>
-    <nav class="site-foot-links" aria-label="Footer">
+<section class="end on-ink">
+  <div class="end-in">
+    <h2>Ask for a place</h2>
+    <div>
+      <p>A few questions about how you send. When there is a place for you, we email your invite.</p>
+      <a class="btn btn-pri btn-lg" href="/join">Apply for access</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <b>Deliverability Monitor</b>
+      <p>Every mailbox checked and graded daily. In closed beta, by application.</p>
+    </div>
+    <nav aria-label="Product">
+      <b>Product</b>
       <a href="/what-we-monitor">What we monitor</a>
       <a href="/how-it-works">How it works</a>
       <a href="/ai-native">AI native</a>
       <a href="/api-docs">API</a>
-      <a href="/faq">FAQ</a>
-      <a href="/pulse">Cold Email Pulse</a>
       <a href="/preview">Preview</a>
+    </nav>
+    <nav aria-label="Reading">
+      <b>Reading</b>
+      <a href="/pulse">Cold Email Pulse</a>
+      <a href="/inbox-health-monitoring">Inbox health</a>
+      <a href="/blacklist-monitoring">Blacklists</a>
+      <a href="/spf-monitoring">SPF</a>
+      <a href="/dmarc-monitoring">DMARC</a>
+    </nav>
+    <nav aria-label="Company">
+      <b>Company</b>
+      <a href="/faq">Questions</a>
+      <a href="mailto:hello@deliverabilitymonitor.com">Contact</a>
       <a href="/terms">Terms</a>
       <a href="/privacy">Privacy</a>
-      <a href="https://burnedinbox.com" target="_blank" rel="noopener">Free tools</a>
-      <a href="mailto:hello@deliverabilitymonitor.com">Contact</a>
     </nav>
   </div>
 </footer>
 
-<script src="/assets/js/app.js?v=20261222" defer></script>
+<script src="/assets/js/app.js?v=20261223" defer></script>
 </body>
 </html>

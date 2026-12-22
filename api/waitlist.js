@@ -1,4 +1,5 @@
-// POST /api/waitlist — pushes a waitlist signup into GoHighLevel.
+// POST /api/waitlist — pushes an application for the closed beta into GoHighLevel.
+// The route keeps its old name because the CRM and past links use it.
 //
 // Two delivery modes, picked by whichever env var is set:
 //   1. GHL_WEBHOOK_URL   — an inbound webhook from a GHL workflow trigger (no key needed).
@@ -31,6 +32,46 @@ function clean(value) {
   return typeof value === 'string' ? value.trim().slice(0, MAX_FIELD) : '';
 }
 
+// The answers an application may carry. Anything outside these lists is
+// dropped rather than passed on, so a tag in the CRM is always one of these.
+const CHOICES = {
+  sends_for: { own: 'Their own company', clients: 'Clients, as an agency' },
+  mailboxes: { 'under-20': 'Under 20', '20-100': '20 to 100', '100-500': '100 to 500', 'over-500': 'Over 500' },
+  sequencer: { instantly: 'Instantly', smartlead: 'Smartlead', plusvibe: 'PlusVibe', emailbison: 'EmailBison', other: 'Something else' }
+};
+const TAG_PREFIX = { sends_for: 'sends-for', mailboxes: 'mailboxes', sequencer: 'sequencer' };
+const MAX_REASON = 1000;
+
+function readApplication(body) {
+  const answers = {};
+  const tags = [];
+  for (const [field, options] of Object.entries(CHOICES)) {
+    const value = clean(body[field]);
+    if (Object.hasOwn(options, value)) {
+      answers[field] = options[value];
+      tags.push(`${TAG_PREFIX[field]}-${value}`);
+    }
+  }
+  const profile = clean(body.profile);
+  if (profile) answers.profile = profile;
+  const reason = typeof body.reason === 'string' ? body.reason.trim().slice(0, MAX_REASON) : '';
+  if (reason) answers.reason = reason;
+  return { answers, tags };
+}
+
+function applicationNote(answers) {
+  const lines = [
+    ['Sends for', answers.sends_for],
+    ['Mailboxes', answers.mailboxes],
+    ['Sequencer', answers.sequencer],
+    ['LinkedIn or X', answers.profile],
+    ['Why they applied', answers.reason]
+  ].filter(([, value]) => value);
+  return lines.length
+    ? 'Beta application, deliverabilitymonitor.com\n\n' + lines.map(([k, v]) => `${k}: ${v}`).join('\n')
+    : '';
+}
+
 function splitName(full) {
   const parts = full.split(/\s+/).filter(Boolean);
   return { firstName: parts[0] || '', lastName: parts.slice(1).join(' ') };
@@ -58,15 +99,16 @@ async function sendToWebhook(url, payload) {
 
 async function sendToContactsApi(token, payload) {
   const { firstName, lastName } = splitName(payload.name);
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    Version: GHL_API_VERSION,
+    'Content-Type': 'application/json',
+    Accept: 'application/json'
+  };
 
   const response = await fetch(CONTACTS_ENDPOINT, {
     method: 'POST',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Version: GHL_API_VERSION,
-      'Content-Type': 'application/json',
-      Accept: 'application/json'
-    },
+    headers,
     body: JSON.stringify({
       locationId: GHL_LOCATION_ID,
       email: payload.email,
@@ -87,14 +129,43 @@ async function sendToContactsApi(token, payload) {
     })
   });
 
-  if (response.ok) return;
-
   const text = await response.text();
+  let data = {};
+  try { data = JSON.parse(text); } catch { /* not JSON; handled below */ }
 
-  // An existing contact is a fine outcome for a waitlist — they are already in.
-  if (response.status === 400 && /duplicat/i.test(text)) return;
+  let contactId;
+  if (response.ok) {
+    contactId = data.contact?.id;
+  } else if (response.status === 400 && /duplicat/i.test(text)) {
+    // Already a contact, for example a Pulse reader. The contact is kept, but
+    // the application is new, so its tags still have to be added.
+    contactId = data.meta?.contactId;
+    if (contactId) {
+      await addToContact(contactId, 'tags', { tags: payload.tags }, headers);
+    }
+  } else {
+    throw new Error(`GHL contacts API responded ${response.status}: ${text}`);
+  }
 
-  throw new Error(`GHL contacts API responded ${response.status}: ${text}`);
+  if (payload.note) {
+    if (contactId) await addToContact(contactId, 'notes', { body: payload.note }, headers);
+    else console.error('GHL gave no contact id, so the application answers were not saved as a note.');
+  }
+}
+
+// The contact already exists by the time this runs, so a failure here is
+// logged and not shown to the applicant: asking them to try again would not help.
+async function addToContact(contactId, what, body, headers) {
+  try {
+    const response = await fetch(`${CONTACTS_ENDPOINT}${encodeURIComponent(contactId)}/${what}`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(body)
+    });
+    if (!response.ok) console.error(`GHL ${what} for an application responded ${response.status}`);
+  } catch (error) {
+    console.error(`GHL ${what} for an application failed:`, error.message);
+  }
 }
 
 export default async function handler(req, res) {
@@ -109,7 +180,7 @@ export default async function handler(req, res) {
     'unknown';
 
   if (rateLimited(ip)) {
-    return res.status(429).json({ error: 'Too many signups from this connection. Try again shortly.' });
+    return res.status(429).json({ error: 'Too many applications from this connection. Try again shortly.' });
   }
 
   const body = readBody(req);
@@ -131,11 +202,16 @@ export default async function handler(req, res) {
     }
   }
 
+  const { answers, tags } = readApplication(body);
+
   const payload = {
     email,
     name: clean(body.name),
     source: 'Website Waitlist — deliverabilitymonitor.com',
-    tags: ['waitlist', 'deliverability-monitor'],
+    tags: ['waitlist', 'deliverability-monitor', ...tags],
+    // Flat as well as in the note, so a GHL workflow can map either one.
+    ...answers,
+    note: applicationNote(answers),
     locationId: GHL_LOCATION_ID,
     submittedAt: new Date().toISOString(),
     attribution
@@ -146,7 +222,7 @@ export default async function handler(req, res) {
 
   if (!webhookUrl && !apiToken) {
     console.error('Waitlist signup dropped — set GHL_WEBHOOK_URL or GHL_API_TOKEN.', { email });
-    return res.status(500).json({ error: 'Waitlist is not accepting signups yet. Please email us instead.' });
+    return res.status(500).json({ error: 'Applications are not open yet. Please email us instead.' });
   }
 
   try {
@@ -157,7 +233,7 @@ export default async function handler(req, res) {
     }
   } catch (error) {
     console.error('GHL delivery failed:', error.message);
-    return res.status(502).json({ error: 'We could not save your signup just now. Please try again.' });
+    return res.status(502).json({ error: 'We could not save your application just now. Please try again.' });
   }
 
   return res.status(200).json({ ok: true });

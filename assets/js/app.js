@@ -1,11 +1,6 @@
 /**
- * Pulse report signup on /join. The element and endpoint are still named
+ * The closed-beta application on /join. The form and endpoint are still named
  * waitlist, which is what the CRM and /api/waitlist expect.
- *
- * The brand typing animation and the resources dropdown used to live here
- * too; both belonged to the terminal chrome and their elements no longer
- * exist, so the code went with them. The homepage domain checker is in
- * home.js.
  */
 (function () {
   'use strict';
@@ -19,11 +14,12 @@
   var name = document.getElementById('name');
   var honeypot = document.getElementById('company_website');
 
-  var IDLE_NOTE = status.textContent;
+  var IDLE_NOTE = status.innerHTML;
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   function setNote(message, state) {
-    status.textContent = message;
+    if (message === IDLE_NOTE) status.innerHTML = IDLE_NOTE;
+    else status.textContent = message;
     status.classList.toggle('is-error', state === 'error');
     status.classList.toggle('is-success', state === 'success');
   }
@@ -40,9 +36,32 @@
     return out;
   }
 
-  email.addEventListener('input', function () {
-    email.removeAttribute('aria-invalid');
-    if (status.classList.contains('is-error')) setNote(IDLE_NOTE, 'idle');
+  function choice(field) {
+    var picked = form.querySelector('input[name="' + field + '"]:checked');
+    return picked ? picked.value : '';
+  }
+
+  // Each question that needs an answer, in the order it appears.
+  var REQUIRED = [
+    { name: 'email', message: 'That email address does not look right.', ok: function () { return EMAIL_RE.test(email.value.trim()); } },
+    { name: 'sends_for', message: 'Tell us who you send for.', ok: function () { return choice('sends_for'); } },
+    { name: 'mailboxes', message: 'Tell us how many mailboxes you run.', ok: function () { return choice('mailboxes'); } },
+    { name: 'sequencer', message: 'Choose your sequencer.', ok: function () { return form.elements.sequencer.value; } }
+  ];
+
+  function mark(field, bad) {
+    var el = form.querySelector('[name="' + field + '"]');
+    if (el.type === 'radio') el.closest('.field').classList.toggle('is-missing', bad);
+    else if (bad) el.setAttribute('aria-invalid', 'true');
+    else el.removeAttribute('aria-invalid');
+    return el;
+  }
+
+  ['input', 'change'].forEach(function (type) {
+    form.addEventListener(type, function (event) {
+      if (REQUIRED.some(function (q) { return q.name === event.target.name; })) mark(event.target.name, false);
+      if (status.classList.contains('is-error')) setNote(IDLE_NOTE, 'idle');
+    });
   });
 
   form.addEventListener('submit', function (event) {
@@ -51,11 +70,12 @@
     if (form.classList.contains('is-loading') || form.dataset.done === 'true') return;
 
     var address = email.value.trim();
-    if (!EMAIL_RE.test(address)) {
-      email.setAttribute('aria-invalid', 'true');
-      email.focus();
-      setNote('That email address does not look right.', 'error');
-      return;
+    for (var i = 0; i < REQUIRED.length; i++) {
+      if (!REQUIRED[i].ok()) {
+        mark(REQUIRED[i].name, true).focus();
+        setNote(REQUIRED[i].message, 'error');
+        return;
+      }
     }
 
     form.classList.add('is-loading');
@@ -68,6 +88,11 @@
       body: JSON.stringify({
         email: address,
         name: name.value.trim(),
+        sends_for: choice('sends_for'),
+        mailboxes: choice('mailboxes'),
+        sequencer: form.elements.sequencer.value,
+        profile: form.elements.profile.value.trim(),
+        reason: form.elements.reason.value.trim(),
         company_website: honeypot.value, // honeypot, must stay empty
         attribution: attribution()
       })
@@ -81,10 +106,17 @@
       .then(function () {
         form.dataset.done = 'true';
         form.classList.remove('is-loading');
-        button.querySelector('.submit-label').textContent = 'Applied';
-        email.disabled = true;
-        name.disabled = true;
-        setNote('Application received. We will email ' + address + ' when the next wave opens.', 'success');
+        var done = document.createElement('div');
+        done.className = 'form-done';
+        done.tabIndex = -1;
+        var title = document.createElement('h2');
+        title.textContent = 'Your application is in';
+        var next = document.createElement('p');
+        next.textContent = 'When there is a place for you, we will email your invite to ' + address + '.';
+        done.append(title, next);
+        form.append(done);
+        form.classList.add('is-done');
+        done.focus();
       })
       .catch(function (error) {
         form.classList.remove('is-loading');
