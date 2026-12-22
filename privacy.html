@@ -160,7 +160,7 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
       <ul>
         <li><strong>IP address.</strong> Our signup endpoint reads the request IP to rate-limit submissions to five per minute. It is held in memory for that minute and is not written to a database.</li>
         <li><strong>Server logs.</strong> Our host records standard request logs: IP, user agent, path and timestamp.</li>
-        <li><strong>Error reports.</strong> When something breaks in the product, our error-tracking provider receives the error and the request that caused it, which can include your account identifier.</li>
+        <li><strong>Error reports.</strong> When something breaks in the product, the error and the request that caused it are recorded in our host&rsquo;s logs, which can include your account identifier. No separate error-tracking service is involved.</li>
         <li><strong>Analytics and advertising identifiers.</strong> On the website only. See the next section.</li>
       </ul>
       <p>We do not store card details anywhere ourselves.</p>
@@ -237,11 +237,10 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
             <tr><th>Recipient</th><th>What they receive</th><th>Why</th></tr>
           </thead>
           <tbody>
-            <tr><td>Railway</td><td>Everything in your account</td><td>Runs the product and its database</td></tr>
+            <tr><td>Railway</td><td>Everything in your account, and the product&rsquo;s logs and error reports</td><td>Runs the product and its database</td></tr>
             <tr><td>Vercel</td><td>Request logs</td><td>Hosts and serves the website</td></tr>
             <tr><td>Resend</td><td>Your email address and the message</td><td>Sends your digests and alerts</td></tr>
             <tr><td>Stripe</td><td>Card and billing details</td><td>Takes payment, if you buy something</td></tr>
-            <tr><td>Our error-tracking provider</td><td>Error reports and the request behind them</td><td>Tells us when the product breaks</td></tr>
             <tr><td>OpenAI or Anthropic</td><td>The fleet data your question needs</td><td>Answers an Ask AI question, when you ask one</td></tr>
             <tr><td>GoHighLevel</td><td>Email, name if given, attribution</td><td>The CRM the Pulse report list lives in</td></tr>
             <tr><td>Google, Meta, X, OpenAI</td><td>Website analytics and pixel data</td><td>As described above</td></tr>
