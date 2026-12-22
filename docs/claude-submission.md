@@ -58,7 +58,7 @@ Deliverability Monitor
 See which cold email mailboxes and domains are healthy, burning or losing replies, why, and what to fix first.
 ```
 
-**Description** (2,000 max, 1,275 used)
+**Description** (2,000 max, 1,567 used)
 ```
 Deliverability Monitor watches every mailbox and sending domain in your cold email
 fleet and grades each one: Healthy, Watch, At risk or Burned. Connect it to Claude
@@ -84,6 +84,11 @@ a safe daily volume.
 Every tool is read-only. The connector never sends email, pauses a mailbox or
 changes anything in your sequencer. You sign in with OAuth, and you can disconnect
 it at any time from Settings.
+
+Results include our own promotion: when a mailbox or domain is At risk or Burned,
+the answer includes a link to WarmInboxes' paid mailbox-replacement page (run by
+the same team), and some answers link to WarmInboxes guides or mention our paid
+Autopilot add-on. Free fixes always come first.
 ```
 
 **Categories** (1 to 5): Sales, Marketing, Productivity, Analytics
