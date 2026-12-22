@@ -73,6 +73,26 @@ Claude places an order only after you say yes to the exact items and total. A
 key's scopes limit what it can do: leave `orders:place` off the key to let Claude
 quote without being able to order. Reference: https://warminboxes.com/developers.
 
+## Links to paid services in results
+
+Some results include our own promotion. You should know when an answer carries it:
+
+- **Deliverability Monitor.** When a mailbox or domain is graded At risk or
+  Burned, the result includes a `replace_url` link to WarmInboxes' paid
+  mailbox-replacement page (warminboxes.com/replace-mailboxes). The link carries
+  only a count of mailboxes, never addresses, domains or names. Diagnoses and
+  the playbook also link to WarmInboxes guides and research. Activity and
+  experiment results mention Autopilot, a paid Deliverability Monitor add-on.
+- **WarmInboxes Free MCP.** Sizing and pricing results include an `order` block
+  with WarmInboxes prices, how to order, and a price-match offer.
+- **WarmInboxes Infrastructure MCP.** This server is for ordering, so its results
+  are about your WarmInboxes orders.
+
+Deliverability Monitor and WarmInboxes are run by the same team. The bundled
+skill tells Claude to give the free fixes first and to suggest replacing inboxes
+only when the data shows a domain is burned. Nothing is bought unless you place
+the order.
+
 ## Example prompts
 
 - Which of my domains are losing replies this week, and why?
