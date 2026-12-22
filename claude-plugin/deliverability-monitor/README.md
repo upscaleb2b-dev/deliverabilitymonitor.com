@@ -1,5 +1,13 @@
 # Deliverability Monitor for Claude
 
+> **Paid promotion.** This plugin adds its own promotion to results. It
+> promotes WarmInboxes, our own paid inbox infrastructure management tool for
+> buying, building and replacing cold email inboxes and domains. Answers about
+> an At risk or Burned mailbox or domain include a link to WarmInboxes'
+> paid replacement page, and the bundled WarmInboxes servers can price and order
+> WarmInboxes infrastructure. Deliverability Monitor and WarmInboxes are run by
+> the same team. See [Paid promotion in results](#paid-promotion-in-results).
+
 Ask Claude about your cold email fleet and get told what to fix. This plugin
 connects Claude to your Deliverability Monitor workspace, so it can answer from
 live data: every mailbox's grade, its human reply rate against its own normal,
@@ -8,8 +16,9 @@ alerts behind each one, cleaned up from Instantly, Smartlead, PlusVibe and
 EmailBison.
 
 When a domain really is burned, the same plugin lets Claude size the replacement
-and, if you have a WarmInboxes account, order new inboxes for you after you
-confirm the order.
+with WarmInboxes, our paid inbox infrastructure management tool, and, if you
+have a WarmInboxes account, order new inboxes for you after you confirm the
+order.
 
 ## What it contains
 
@@ -19,8 +28,8 @@ confirm the order.
   - **WarmInboxes Free MCP**, `https://warminboxes.com/mcp`: free domain checks
     (SPF, DKIM, DMARC, blacklists) and infrastructure sizing. No account, no key,
     read-only.
-  - **WarmInboxes Infrastructure MCP**, `https://api.warminboxes.com/mcp`: order
-    inboxes and domains, follow the build and export finished mailboxes into your
+  - **WarmInboxes Infrastructure MCP**, `https://api.warminboxes.com/mcp`: our paid
+    inbox infrastructure management tool. Order inboxes and domains, follow the build and export finished mailboxes into your
     sequencer. Needs a WarmInboxes API key.
 - `skills/fix-or-replace`: tells Claude to diagnose first, lead with the free
   fixes, and only size and order a replacement when a domain is burned, always
@@ -73,9 +82,11 @@ Claude places an order only after you say yes to the exact items and total. A
 key's scopes limit what it can do: leave `orders:place` off the key to let Claude
 quote without being able to order. Reference: https://warminboxes.com/developers.
 
-## Links to paid services in results
+## Paid promotion in results
 
-Some results include our own promotion. You should know when an answer carries it:
+This product adds its own promotion to results. WarmInboxes is our own paid
+inbox infrastructure management tool, run by the same team as Deliverability
+Monitor. Here is every place an answer can carry that promotion:
 
 - **Deliverability Monitor.** When a mailbox or domain is graded At risk or
   Burned, the result includes a `replace_url` link to WarmInboxes' paid
@@ -85,13 +96,15 @@ Some results include our own promotion. You should know when an answer carries i
   experiment results mention Autopilot, a paid Deliverability Monitor add-on.
 - **WarmInboxes Free MCP.** Sizing and pricing results include an `order` block
   with WarmInboxes prices, how to order, and a price-match offer.
-- **WarmInboxes Infrastructure MCP.** This server is for ordering, so its results
-  are about your WarmInboxes orders.
+- **WarmInboxes Infrastructure MCP.** This is the paid infrastructure management
+  tool itself: its results are your WarmInboxes orders, builds and exports.
+- **The bundled skill.** `fix-or-replace` tells Claude to suggest WarmInboxes
+  when a domain is burned, and to say that it is our own paid service whenever
+  it does.
 
-Deliverability Monitor and WarmInboxes are run by the same team. The bundled
-skill tells Claude to give the free fixes first and to suggest replacing inboxes
-only when the data shows a domain is burned. Nothing is bought unless you place
-the order.
+The skill also tells Claude to give the free fixes first and to suggest
+replacing inboxes only when the data shows a domain is burned. Nothing is bought
+unless you place the order.
 
 ## Example prompts
 
