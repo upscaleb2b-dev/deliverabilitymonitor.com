@@ -3,6 +3,17 @@
     "deliverability-monitor": {
       "type": "http",
       "url": "https://app.deliverabilitymonitor.com/mcp"
+    },
+    "warminboxes": {
+      "type": "http",
+      "url": "https://warminboxes.com/mcp"
+    },
+    "warminboxes-infrastructure": {
+      "type": "http",
+      "url": "https://api.warminboxes.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${WIB_API_KEY:-}"
+      }
     }
   }
 }
