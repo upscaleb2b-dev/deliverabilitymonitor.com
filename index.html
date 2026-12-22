@@ -4,31 +4,32 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Deliverability Monitor: never burn an inbox</title>
-<meta name="description" content="Every mailbox checked and graded daily against its own reply-rate baseline, with alerts that arrive with the fix. Grade any domain free, no sign-up." />
+<meta name="description" content="Every mailbox checked and graded daily against its own reply-rate baseline, with alerts that arrive with the fix. In closed beta, by application." />
 <link rel="canonical" href="https://www.deliverabilitymonitor.com/" />
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://www.deliverabilitymonitor.com/" />
 <meta property="og:title" content="Deliverability Monitor: never burn an inbox" />
 <meta property="og:description" content="Every mailbox checked and graded daily against its own reply-rate baseline, alerts that arrive with the fix, and an advisor inside the ChatGPT or Claude you already use." />
-<meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+<meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png?v=20261223" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Deliverability Monitor: the deliverability layer for AI-native outbound" />
+<meta property="og:image:alt" content="Never burn an inbox. Deliverability Monitor, in closed beta by application." />
 <meta property="og:site_name" content="Deliverability Monitor" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+<meta name="twitter:image" content="https://www.deliverabilitymonitor.com/assets/og.png?v=20261223" />
 
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" sizes="any" />
 <link rel="icon" href="/assets/icons/favicon-16.png" type="image/png" sizes="16x16" />
 <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180" />
-<meta name="theme-color" content="#F6F7F9" />
+<meta name="theme-color" content="#FFFFFF" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/css/home.css?v=20261222" />
+<link rel="stylesheet" href="/assets/css/base.css?v=20261223" />
+<link rel="stylesheet" href="/assets/css/home.css?v=20261223" />
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -84,13 +85,26 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
   <div class="hd-in">
     <a class="hd-word" style="display:inline-flex;align-items:center;gap:9px" href="/"><svg class="wordmark" width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.2 3.6 H10.2 A8.4 8.4 0 0 1 10.2 20.4 H3.2 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="5.1" y="8.7" width="7.8" height="6.3" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 9.4 L9 12.1 L12.5 9.4" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3 9.0 A4.6 4.6 0 0 1 18.3 15.0" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><path d="M21.0 6.4 A8.2 8.2 0 0 1 21.0 17.6" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>Deliverability Monitor</a>
     <nav class="hd-nav" aria-label="Main">
-      <a href="#problem">Why it matters</a>
-      <a href="#features">Features</a>
-      <a href="#ai">AI native</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#agencies">For agencies</a>
+      <a href="/what-we-monitor">What we monitor</a>
+      <a href="/how-it-works">How it works</a>
+      <a href="/ai-native">AI native</a>
+      <a href="/api-docs">API</a>
       <a href="/pulse">Cold Email Pulse</a>
+      <a href="/#pricing">Pricing</a>
     </nav>
+    <details class="hd-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Menu" onclick="this.parentNode.open = false">
+        <a href="/what-we-monitor">What we monitor</a>
+        <a href="/how-it-works">How it works</a>
+        <a href="/ai-native">AI native</a>
+        <a href="/api-docs">API</a>
+        <a href="/pulse">Cold Email Pulse</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/faq">Questions</a>
+        <a href="https://app.deliverabilitymonitor.com/">Sign in</a>
+      </nav>
+    </details>
     <a class="hd-sign" href="https://app.deliverabilitymonitor.com/">Sign in</a>
     <a class="btn btn-pri" href="/join">Apply</a>
   </div>
@@ -101,390 +115,234 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
   <!-- ══ hero ═══════════════════════════════════════════════════════ -->
   <section class="hero">
     <div class="wrap">
-      <span class="eyebrow-pill"><i class="dot"></i> Closed beta &middot; applications open</span>
-      <h1>Never burn an inbox</h1>
-      <p class="hero-sub">
-        Know an inbox is dying on day one, not three weeks later when your client asks
-        why the pipeline is dry. Every mailbox is checked and graded daily against its own reply-rate
-        baseline, and every alert arrives with the fix already attached.
-      </p>
-      <div class="hero-cta">
-        <a class="btn btn-pri btn-lg" href="/join">Apply for access</a>
-        <a class="btn btn-ghost btn-lg" href="/ai-native">Add to ChatGPT or Claude</a>
+      <div class="hero-top">
+        <div>
+          <p class="hero-access"><b>Closed beta.</b> Access is by application.</p>
+          <h1>Never burn <br />an inbox</h1>
+        </div>
+        <div class="hero-side">
+          <p>
+            Every mailbox you send from, checked and graded daily against its own
+            reply rate. When one starts to die you hear it from us, with the fix
+            attached. Not from your client, three weeks later.
+          </p>
+          <div class="acts">
+            <a class="btn btn-pri btn-lg" href="/join">Apply for access</a>
+            <a class="link" href="#product">See what's inside</a>
+          </div>
+        </div>
       </div>
 
-      <div class="probe">
-        <p class="probe-label">Or grade one domain right now, no sign-up</p>
-        <form id="domain-check">
-          <label class="sr-only" for="domain">Domain to check</label>
-          <input id="domain" name="domain" type="text" autocomplete="url" spellcheck="false" placeholder="yourdomain.com" />
-          <button class="btn btn-dark" type="submit">Check free</button>
-        </form>
-        <div id="domain-check-result" role="status" aria-live="polite" hidden></div>
-      </div>
-    </div>
-
-    <div class="wrap">
-      <!-- Cropped deliberately: the fold implies there is more below it. -->
-      <figure class="shot shot-hero">
-        <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img src="/assets/img/dashboard.webp" width="2000" height="1362"
-             alt="The Deliverability Monitor dashboard: 48 domains and 144 mailboxes monitored, an average deliverability score of 82, three open alerts, and reply-rate trend charts." />
+      <!-- The argument of the page, drawn: replies fall, bounces do not, and
+           the gap between the two notes is what the product is for. -->
+      <figure class="fall" role="img" aria-label="Illustration of one mailbox over five weeks. Human replies hold at their normal rate for two weeks, then fall away to almost nothing. Bounces stay normal throughout. Deliverability Monitor raises it at the start of the fall. Three weeks later, the client asks why the pipeline is dry.">
+        <div class="fall-head" aria-hidden="true"><b>How an inbox dies</b> <span>One mailbox, five weeks. Illustration.</span></div>
+        <div class="fall-plot" aria-hidden="true">
+          <div class="fall-gap"></div>
+          <p class="fall-note fn-us"><b>You hear from us</b> <span>Replies have left their normal. The fix still works.</span></p>
+          <p class="fall-note fn-them"><b>Your client asks</b> <span>The pipeline is dry and the list is spent.</span></p>
+          <div class="fall-track fall-replies">
+            <span>Human replies</span>
+            <svg viewBox="0 0 1000 200" preserveAspectRatio="none">
+              <path class="p-normal" d="M0 74 H1000" />
+              <path class="p-reply" d="M0 76 L40 70 L80 79 L120 71 L160 75 L200 68 L240 78 L280 72 L320 74 L360 79 L400 88 L440 101 L480 113 L520 126 L560 139 L600 150 L640 158 L680 167 L720 172 L760 178 L800 181 L840 185 L880 186 L920 188 L960 188 L1000 189" />
+            </svg>
+          </div>
+          <div class="fall-track fall-bounces">
+            <span>Bounces</span>
+            <svg viewBox="0 0 1000 60" preserveAspectRatio="none">
+              <path class="p-bounce" d="M0 44 L50 42 L100 45 L150 43 L200 44 L250 41 L300 44 L350 43 L400 45 L450 42 L500 44 L550 43 L600 42 L650 45 L700 43 L750 44 L800 42 L850 44 L900 43 L950 45 L1000 43" />
+            </svg>
+          </div>
+          <div class="fall-weeks"><span>Week 1</span> <span>Week 2</span> <span>Week 3</span> <span>Week 4</span> <span>Week 5</span></div>
+        </div>
       </figure>
-    </div>
-  </section>
 
-  <!-- ══ integrations ═══════════════════════════════════════════════ -->
-  <section class="strip">
-    <div class="wrap">
-      <p>Works with the stack you already run</p>
-      <div class="chips">
-        <span class="chip-int">Instantly</span>
-        <span class="chip-int">Smartlead</span>
-        <span class="chip-int">Google Workspace</span>
-        <span class="chip-int">Microsoft 365</span>
-        <span class="chip-int">Any SMTP</span>
-        <span class="chip-int">ChatGPT</span>
-        <span class="chip-int">Claude</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ the network ════════════════════════════════════════════════ -->
-  <section class="sec sec-center" id="pulse">
-    <div class="wrap">
-      <p class="eyebrow">Cold Email Pulse</p>
-      <h2>Join the network, see the Pulse first</h2>
-      <p class="sec-sub">
-        The top 1% of cold emailers have partnered up to share data and
-        improve reply rates: where replies are holding, where they are falling
-        away, and which providers have started tightening. Join us and you are
-        first to get the updates.
+      <p class="stack">
+        <span>Plugs into the sequencer you run</span>
+        <span>Instantly</span> <span>Smartlead</span> <span>PlusVibe</span> <span>EmailBison</span>
       </p>
-      <p class="sec-sub">
-        Connect your fleet and the numbers reach you live, as they move.
-        Everyone else reads them later, when the report is published.
-      </p>
-      <p class="sec-note">
-        Network figures only. No workspace, domain or mailbox is ever shown.
-      </p>
-      <div class="hero-cta">
-        <a class="btn btn-pri btn-lg" href="/join">Join the network</a>
-        <a class="btn btn-ghost btn-lg" href="/pulse">Read reports</a>
-      </div>
     </div>
   </section>
 
   <!-- ══ problem ════════════════════════════════════════════════════ -->
   <section class="sec" id="problem">
     <div class="wrap">
-      <p class="eyebrow">The problem</p>
-      <h2>Sequencers send. They don't tell you when a mailbox is dying.</h2>
-      <div class="cols">
-        <article class="card">
-          <span class="card-num">01</span>
-          <h3>A mailbox starts landing in spam</h3>
-          <p>Bounces look normal and your sequencer says it is sending. Only replies quietly fall, and nobody is watching them.</p>
+      <div class="sec-top">
+        <h2>Everyone who sends cold email loses inboxes. Almost nobody sees it happen.</h2>
+        <p class="lede">Agency or in-house, ten mailboxes or a thousand. It is the one failure every sender shares, and nothing in your stack is built to tell you.</p>
+      </div>
+      <div class="ruled">
+        <article>
+          <h3>It makes no sound</h3>
+          <p>Mail that lands in spam is still accepted. Bounces look normal and your sequencer says sent. All that changes is that people stop answering.</p>
         </article>
-        <article class="card">
-          <span class="card-num">02</span>
-          <h3>You keep sending on a dead inbox</h3>
-          <p>Every day it burns through more of your list. Leads you paid for and researched go nowhere.</p>
+        <article>
+          <h3>It spends your list</h3>
+          <p>Every day on a dying mailbox goes through more leads you paid for and researched. You don't get to email them again.</p>
         </article>
-        <article class="card">
-          <span class="card-num">03</span>
-          <h3>Your client notices before you do</h3>
-          <p>The pipeline is dry, replies stopped two weeks ago, and thousands of leads are burned and can't be emailed again.</p>
+        <article>
+          <h3>You are the last to know</h3>
+          <p>Replies stopped two weeks ago. The first person to mention it is the client asking where the meetings went.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ══ features ═══════════════════════════════════════════════════ -->
-  <section class="sec" id="features">
-    <div class="wrap">
-
-      <div class="row row-wide">
-        <div class="row-head">
-          <div class="row-copy">
-            <p class="eyebrow">Alerts</p>
-            <h2>Every alert comes with its fix</h2>
-            <p class="sec-sub">
-              Pause, re-warm, run a placement test or replace a burned mailbox, from the
-              alert itself. No tab-hopping, no guessing which account to open.
-            </p>
-          </div>
-          <ul>
-            <li>Reply rate measured against each mailbox's own baseline, auto-replies stripped out</li>
-            <li>Blacklists, bounces and authentication checked alongside it</li>
-            <li>Five placement tests a month, from real inboxes, free</li>
-          </ul>
+  <!-- ══ the network ════════════════════════════════════════════════ -->
+  <section class="sec" id="pulse">
+    <div class="wrap net">
+      <div>
+        <h2>Join the network, see the Pulse first</h2>
+        <p class="lede">
+          The top 1% of cold emailers have partnered up to share data and improve
+          reply rates: where replies are holding, where they are falling away, and
+          which providers have started tightening. So when yours drop, you know
+          whether it's you or everyone.
+        </p>
+        <div class="acts">
+          <a class="btn btn-pri btn-lg" href="/join">Join the network</a>
+          <a class="link" href="/pulse">Read the reports</a>
         </div>
-        <figure class="row-shot">
+      </div>
+      <div>
+        <dl class="net-when">
+          <div><dt>Inside the network</dt> <dd>Live, as the numbers move</dd></div>
+          <div><dt>Everyone else</dt> <dd>Later, once the report is published</dd></div>
+        </dl>
+        <p class="net-note">Network figures only. No workspace, domain or mailbox is ever shown.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ product ════════════════════════════════════════════════════ -->
+  <section class="sec" id="product">
+    <div class="wrap">
+      <div class="sec-top">
+        <h2>What you get when you're in</h2>
+        <p class="lede">One place that watches every mailbox and domain you send from, says which are slipping and why, and fixes them in your sequencer.</p>
+      </div>
+      <div class="stage">
+        <figure class="shot">
+          <img src="/assets/img/dashboard.webp?v=20261223" width="2000" height="1362"
+               alt="The Deliverability Monitor dashboard: 48 domains and 144 mailboxes monitored, an average deliverability score of 82, three open alerts, and reply-rate trend charts." />
+        </figure>
+      </div>
+
+      <div class="feat feat-wide">
+        <h3>Every alert comes with its fix</h3>
+        <div class="feat-side">
+          <p>Pause, re-warm, test or replace, from the alert itself. Reply rate is measured against each mailbox's own normal with auto-replies stripped out, and blacklists, bounces and authentication sit beside it as evidence.</p>
+        </div>
+        <figure class="shot">
           <img src="/assets/img/alerts.webp" width="2232" height="536" loading="lazy"
                alt="An alert feed: a mailbox whose reply rate fell from 1.2% to 0.6% with Pause and re-warm, Run placement test and Ask AI buttons; a domain listed on a blacklist with Replace 3 mailboxes; a mailbox disconnected from Instantly with Reconnect." />
         </figure>
       </div>
 
-      <div class="row">
-        <div class="row-copy">
-          <p class="eyebrow">Autopilot</p>
-          <h2>It fixes things while you sleep</h2>
-          <p class="sec-sub">
-            Set the rule once. When a mailbox slips, Autopilot pauses it in your
-            sequencer, re-warms it, tests it and puts it back to work. You approve
-            first, or let it run.
-          </p>
+      <div class="feat">
+        <div>
+          <h3>It fixes things while you sleep</h3>
+          <p>Set the rule once. When a mailbox slips, Autopilot pauses it in your sequencer, re-warms it, tests it and puts it back to work. You approve each step, or let it run. Every action is logged and can be undone.</p>
         </div>
-        <figure class="row-shot">
+        <figure class="shot">
           <img src="/assets/img/autopilot.webp" width="1800" height="1126" loading="lazy"
                alt="The Autopilot screen, showing rules and the automatic actions they take when a mailbox degrades." />
         </figure>
       </div>
 
-      <div class="row row-flip">
-        <div class="row-copy">
-          <p class="eyebrow">Reply rescue</p>
-          <h2>A retired domain still has pipeline in <span class="nb">it&nbsp;<span class="soon-pill">soon</span></span></h2>
-          <p class="sec-sub">
-            Replies do not stop when you stop sending. Prospects answer two weeks
-            late, out of office, from a phone, after a holiday. If the domain
-            is gone, every one of those bounces into nothing and you never know it
-            happened.
-          </p>
-          <ul>
-            <li>Mail to a retired domain forwards to an inbox you own</li>
-            <li>Late replies still land, with the campaign they came from attached</li>
-            <li>Nothing is sent from the dead domain. It only receives.</li>
-          </ul>
-        </div>
-        <figure class="row-shot flow">
-          <div class="flow-node is-dead">
-            <span class="flow-tag t-dead">burned</span>
-            <div><b>getacme-mail.com</b> <span>Retired 12 days ago. Sending stopped.</span></div>
-          </div>
-          <div class="flow-arrow" aria-hidden="true">&#8595;&nbsp; forwarded</div>
-          <div class="flow-node is-live">
-            <span class="flow-tag t-live">live</span>
-            <div><b>jake@acmeoutreach.co</b> <span>4 replies recovered this week.</span></div>
-          </div>
-        </figure>
-      </div>
-
-      <div class="row">
-        <div class="row-copy">
-          <p class="eyebrow">DNS change alerts</p>
-          <h2>Told the day a record changes, not the month <span class="nb">after&nbsp;<span class="soon-pill">soon</span></span></h2>
-          <p class="sec-sub">
-            SPF, DKIM, DMARC, MX and the nameservers themselves are checked every
-            day and compared with yesterday. When one is edited, weakened or
-            disappears, you hear about it, with the old value beside the new one,
-            so you can see what actually moved.
-          </p>
-          <ul>
-            <li>Someone changes the nameservers at the registrar and the new zone
-              is empty, so every record goes at once</li>
-            <li>A vendor expands an include and pushes SPF past the lookup limit</li>
-            <li>DMARC is set to <code>p=none</code> to debug something and never set back</li>
-            <li>A domain lapses and quietly takes Reply rescue forwarding with it</li>
-          </ul>
-        </div>
-        <figure class="row-shot diff">
-          <div class="diff-head">
-            <b>getacme-mail.com</b>
-            <span>Changed since yesterday 06:00</span>
-          </div>
-
-          <div class="diff-row">
-            <div class="diff-name">Nameservers</div>
-            <div class="diff-line diff-was"><i>was</i> <span>ns1.cloudflare.com · ns2.cloudflare.com</span></div>
-            <div class="diff-line diff-now"><i>now</i> <span>ns1.registrar-dns.net · ns2.registrar-dns.net</span></div>
-            <p class="diff-note">Changed at the registrar. The new zone is empty, and everything below follows from it.</p>
-          </div>
-
-          <div class="diff-row">
-            <div class="diff-name">DMARC</div>
-            <div class="diff-line diff-gone"><i>gone</i> <span>no record at _dmarc.getacme-mail.com</span></div>
-            <p class="diff-note">Present yesterday with p=reject. Nothing is enforcing now.</p>
-          </div>
-
-          <div class="diff-row">
-            <div class="diff-name">MX</div>
-            <div class="diff-line diff-gone"><i>gone</i> <span>no MX records</span></div>
-            <p class="diff-note">Mail to this domain is bouncing, replies included.</p>
-          </div>
-        </figure>
-      </div>
-
-
-      <div class="row row-flip">
-        <div class="row-copy">
-          <p class="eyebrow">Weekly reports</p>
-          <h2>The week, on your <span class="nb">letterhead&nbsp;<span class="soon-pill">soon</span></span></h2>
-          <p class="sec-sub">
-            Every Friday morning, one page per client: each mailbox and domain
-            graded, what moved since last week, and what to do about it. It lands
-            while there is still a working day left, so a problem gets fixed on
-            Friday instead of discovered on Monday.
-          </p>
-          <ul>
-            <li>Grades and changes, not a raw export your client has to interpret</li>
-            <li>Your logo and your colours, on the email and on the report page behind it</li>
-            <li>Your client reads your report, not a tool they could go and buy</li>
-            <li>The same page is in the app whenever you want it, not only on Friday</li>
-          </ul>
-        </div>
-        <figure class="row-shot rep">
-          <div class="rep-head">
-            <p class="rep-brand">Acme Outreach<span>Deliverability report</span></p>
-            <p class="rep-when">Week to Friday<br />19 December</p>
-          </div>
-          <div class="rep-row">
-            <span class="rep-dom">acmeoutreach.co</span>
-            <span class="rep-grade g-a">A</span>
-            <span class="rep-move">steady</span>
-          </div>
-          <div class="rep-row">
-            <span class="rep-dom">getacme-mail.com</span>
-            <span class="rep-grade g-d">D</span>
-            <span class="rep-move down">down from B</span>
-          </div>
-          <div class="rep-row">
-            <span class="rep-dom">tryacme.io</span>
-            <span class="rep-grade g-a">A</span>
-            <span class="rep-move up">up from C</span>
-          </div>
-          <p class="rep-foot">
-            <b>One domain needs attention.</b> getacme-mail.com lost half its reply
-            rate this week with bounces normal, which reads as spam placement.
-          </p>
-        </figure>
-      </div>
-
-      <div class="row">
-        <div class="row-copy">
-          <p class="eyebrow">Your brand</p>
-          <h2>Your name leads, ours <span class="nb">follows&nbsp;<span class="soon-pill">soon</span></span></h2>
-          <p class="sec-sub">
-            Set your company name, pick a colour and upload a logo once. Every
-            report your client opens then carries it: the Friday roundup, the
-            client report, the Cold Email Pulse, and the report page behind them.
-          </p>
-          <ul>
-            <li>The email arrives from <b>Growth Labs Deliverability Monitor</b>, so your name leads and ours sits behind it</li>
-            <li>Your logo and a band of your colour, with a plain-text version for the apps that refuse HTML</li>
-            <li>A live preview beside the fields, so you see the email before a client does</li>
-            <li>The sending address stays ours, so there is no DNS to add and no new domain to warm</li>
-          </ul>
-        </div>
-        <figure class="row-shot bmail">
-          <div class="bmail-bar"></div>
-          <div class="bmail-head">
-            <span class="bmail-logo">GL</span>
-            <div class="bmail-who">
-              <p class="bmail-from">Growth Labs Deliverability Monitor</p>
-              <p class="bmail-to">to anna@northwind.co</p>
+      <div class="inside">
+        <article>
+          <figure>
+            <div class="sheet">
+              <p class="rep-head"><b>Northwind</b> <span>Week to Friday 19 December</span></p>
+              <p class="rep-row">northwindhq.com <span class="is-ok">Healthy</span></p>
+              <p class="rep-row">getnorthwind.co <span class="is-risk">At risk</span></p>
+              <p class="rep-row">trynorthwind.io <span class="is-ok">Recovered</span></p>
+              <p class="rep-foot">One domain needs attention. Replies on getnorthwind.co halved this week while bounces stayed normal, which points to spam placement.</p>
             </div>
-          </div>
-          <div class="bmail-body">
-            <p class="bmail-subj">Your deliverability report, week to 19 December</p>
-            <p class="bmail-line">
-              Three domains checked and graded every day this week. One needs
-              attention before Monday.
-            </p>
-            <span class="bmail-btn">Open the full report</span>
-          </div>
-        </figure>
+          </figure>
+          <h3>A client report every Friday</h3>
+          <p>One page per client in plain sentences: what moved, what burned, what was fixed and what still needs doing. Email it, or send them the link.</p>
+        </article>
+
+        <article>
+          <figure>
+            <div class="sheet mail">
+              <div class="mail-head"><span class="mail-logo">GL</span> <div><b>Growth Labs Deliverability Monitor</b> <span>to anna@northwindhq.com</span></div></div>
+              <div class="mail-body">
+                <b>Your deliverability report, week to 19 December</b>
+                <p>Three domains graded. One needs attention before Monday.</p>
+                <span class="mail-btn">Open the full report</span>
+              </div>
+            </div>
+          </figure>
+          <h3>Your name on it, not a tool they could buy</h3>
+          <p>Your logo, your colour, your company in the sender line, on the email and the page behind it. It goes out from our address, so there is no DNS to set up.</p>
+        </article>
+
+        <article>
+          <figure>
+            <div class="hop">
+              <p class="sheet is-gone"><b>getnorthwind.co</b> <span>Burned and retired. Its mailboxes are gone.</span></p>
+              <span class="hop-line">late replies forwarded</span>
+              <p class="sheet"><b>anna@northwindhq.com</b> <span>An inbox you still read.</span></p>
+            </div>
+          </figure>
+          <h3>Replies outlive the domain</h3>
+          <p>People answer weeks late. Cancel a burned domain's mailboxes and those replies bounce. Reply Rescue forwards them to an inbox you still read, and keeps checking that it works.</p>
+        </article>
+
+        <article>
+          <figure>
+            <div class="sheet">
+              <p class="rep-head"><b>getnorthwind.co</b> <span>Since the last check</span></p>
+              <div class="dns-row"><b>DMARC weakened</b> <code class="was"><span>was</span> <span>v=DMARC1; p=reject</span></code> <code class="now"><span>now</span> <span>v=DMARC1; p=none</span></code></div>
+              <div class="dns-row"><b>MX removed</b> <code class="was"><span>was</span> <span>smtp.google.com</span></code> <code class="now"><span>now</span> <span>no record. Replies are bouncing.</span></code></div>
+            </div>
+          </figure>
+          <h3>Know when a record moves</h3>
+          <p>SPF, DKIM, DMARC and MX are compared with the last check. If one is edited or disappears, you see the old value beside the new one.</p>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- ══ AI band ════════════════════════════════════════════════════ -->
-  <section class="band" id="ai">
-    <div class="band-in">
-      <div class="band-grid">
+  <section class="band on-ink" id="ai">
+    <div class="wrap">
+      <div class="sec-top">
+        <h2>An advisor inside the AI you already use</h2>
+        <p class="lede">Ask why a mailbox dropped. It reads your fleet and the playbooks of operators who run cold email every day, then answers with an ordered plan.</p>
+      </div>
+      <figure class="ask">
+        <p class="ask-q">Why did anna@getnorthwind.co drop, and what should I do?</p>
+        <div class="ask-a">
+          <p>Its reply rate halved, from its usual 1.2% to 0.6%, while bounces stayed normal and the domain is clean. That usually means mail is landing in spam rather than being rejected.</p>
+          <p>In order:</p>
+          <ol>
+            <li>Pause it in both campaigns and keep warmup running for 7 days.</li>
+            <li>Run a placement test now.</li>
+            <li>If the test shows mostly spam, replace it rather than nursing it back.</li>
+          </ol>
+        </div>
+      </figure>
+      <div class="band-ways">
         <div>
-          <p class="eyebrow">AI native</p>
-          <h2>An advisor inside the AI you already use</h2>
-          <p class="sec-sub">
-            Ask ChatGPT or Claude why a mailbox dropped. It reads your fleet and the
-            playbooks of operators who run cold email every day, then answers with an
-            ordered plan, not a dashboard to go and interpret.
-          </p>
-          <ul>
-            <li>A remote MCP server: nothing to install, no key to get</li>
-            <li>Published in Claude's plugin directory, so it adds in one click</li>
-            <li>Every tool read-only: it reports, it never sends</li>
-            <li>Or sign in with ChatGPT and Ask AI keeps working inside the app</li>
-          </ul>
-          <pre class="endpoint"><span class="c">// add this endpoint to any MCP client</span>
-https://www.deliverabilitymonitor.com/mcp</pre>
-          <p class="band-cta"><a class="btn btn-pri" href="https://claude.ai/plugins/id/plugin_017J7wBA5erjrGjEGdcfpSd8?via=directory" target="_blank" rel="noopener">Add the Claude plugin</a></p>
+          <h3>In Claude</h3>
+          <p>Published in Claude's directory. Fourteen tools over your own fleet, all of them read-only.</p>
+          <a class="link" href="https://claude.ai/plugins/id/plugin_017J7wBA5erjrGjEGdcfpSd8?via=directory" target="_blank" rel="noopener">Add the Claude plugin</a>
         </div>
-        <figure class="band-shot">
-          <img src="/assets/img/askai.webp" width="1800" height="1126" loading="lazy"
-               alt="The Ask AI advisor answering why a mailbox dropped: reply rate halved while bounces stayed normal, so mail is landing in spam, followed by a three-step plan and action buttons." />
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ API ════════════════════════════════════════════════════════ -->
-  <section class="sec" id="api">
-    <div class="wrap">
-      <div class="row row-flip">
-        <div class="row-copy">
-          <p class="eyebrow">The API</p>
-          <h2>Everything the dashboard shows, as JSON</h2>
-          <p class="sec-sub">
-            The same graded data behind the dashboard and the MCP server, over
-            plain HTTPS, so you can put inbox health inside your own product,
-            your own reporting, or whatever you run your agency on.
-          </p>
-          <ul>
-            <li>One source: the dashboard, the AI advisor and the API all read the same record</li>
-            <li>Authentication, parameters and responses are documented in full</li>
-            <li>White-label it and your customers see your name, not ours</li>
-          </ul>
-          <div class="hero-cta">
-            <a class="btn btn-pri btn-lg" href="https://docs.deliverabilitymonitor.com/" target="_blank" rel="noopener">Read the API docs</a>
-            <a class="btn btn-ghost btn-lg" href="/api-docs">See the endpoints</a>
-          </div>
+        <div>
+          <h3>In ChatGPT, or any MCP client</h3>
+          <p>One remote endpoint to add, nothing to install. Or sign in with ChatGPT to power Ask AI in the app.</p>
+          <a class="link" href="/ai-native">See every way in</a>
         </div>
-        <figure>
-          <pre class="endpoint"><span class="c">// every domain you monitor, graded</span>
-GET /v1/domains/:domain/health
-
-{
-  "domain": "getacme-mail.com",
-  "inbox_rate": 0.942,
-  "spam_rate": 0.031,
-  "blacklists": ["example-rbl"],
-  "auth": { "spf": "pass", "dkim": "pass", "dmarc": "none" },
-  "risk": "medium"
-}</pre>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ setup ══════════════════════════════════════════════════════ -->
-  <section class="sec">
-    <div class="wrap">
-      <div class="row row-flip">
-        <div class="row-copy">
-          <p class="eyebrow">Setup</p>
-          <h2>Connected in five minutes</h2>
-          <ul>
-            <li><strong>Connect your sequencer.</strong> Paste an Instantly or Smartlead API key. Your mailboxes and campaigns come in automatically.</li>
-            <li><strong>Bring your own AI.</strong> Add the connector to ChatGPT or Claude, or sign in with ChatGPT to power Ask AI in the app.</li>
-            <li><strong>Get your first grades.</strong> Health grades in minutes, a daily digest every morning, and alerts the moment something needs you.</li>
-          </ul>
+        <div>
+          <h3>In your own product</h3>
+          <p>Ask the API whether a mailbox is safe to send from before you send. Grades, campaigns and fixes, as JSON.</p>
+          <a class="link" href="https://docs.deliverabilitymonitor.com/" target="_blank" rel="noopener">Read the API docs</a>
         </div>
-        <figure class="row-shot">
-          <img src="/assets/img/onboarding.webp" width="1800" height="1126" loading="lazy"
-               alt="The onboarding screen: connecting a sequencer and an AI assistant during setup." />
-        </figure>
       </div>
     </div>
   </section>
@@ -492,22 +350,21 @@ GET /v1/domains/:domain/health
   <!-- ══ agencies ═══════════════════════════════════════════════════ -->
   <section class="sec" id="agencies">
     <div class="wrap">
-      <p class="eyebrow">For agencies</p>
-      <h2>Hear about it from us, not from your client</h2>
-      <div class="cols">
-        <article class="card">
+      <h2 style="max-width:16ch">For agencies who would rather call first</h2>
+      <div class="ruled ruled-4">
+        <article>
           <h3>One view per client</h3>
-          <p>Filter the whole fleet by client inboxes and campaign, and see each client's health at a glance.</p>
+          <p>Filter the whole fleet by client and campaign, and see which one needs you today.</p>
         </article>
-        <article class="card">
-          <h3>Reports you can send</h3>
-          <p>A white-labelled page every Friday, plus a client-safe link any time, so the conversation starts with what you already fixed.</p>
+        <article>
+          <h3>Proof you can send</h3>
+          <p>A report under your own brand every Friday, so the conversation starts with what you already fixed.</p>
         </article>
-        <article class="card">
-          <h3>Fixes without the busywork</h3>
-          <p>Reconnects, pauses and re-warms run by themselves on Autopilot, instead of someone checking every account by hand.</p>
+        <article>
+          <h3>No morning rounds</h3>
+          <p>Pauses, re-warms and reconnects run on Autopilot, instead of someone opening every account by hand.</p>
         </article>
-        <article class="card">
+        <article>
           <h3>People who answer</h3>
           <p>Operators who run cold email every day, reachable by email around the clock. No ticket queue.</p>
         </article>
@@ -517,51 +374,25 @@ GET /v1/domains/:domain/health
 
   <!-- ══ pricing ════════════════════════════════════════════════════ -->
   <section class="sec" id="pricing">
-    <div class="wrap sec-center">
-      <p class="eyebrow">Pricing</p>
-      <h2>Watching is free. You pay when we step in.</h2>
-      <p class="sec-sub">
-        Monitoring stays free for good. You only pay when Autopilot fixes something for
-        you, or when you put the monitor inside your own product.
-      </p>
-    </div>
     <div class="wrap">
-      <div class="price-grid">
-        <article class="price price-hi">
-          <h3>Monitoring</h3>
-          <span class="amt">Free</span>
-          <span class="per">for good, once you are in</span>
-          <ul>
-            <li>Every mailbox checked and graded daily</li>
-            <li>Reply-rate baselines and alerts</li>
-            <li>Blacklist, bounce and auth checks</li>
-            <li>Five placement tests a month</li>
-            <li>MCP server and API</li>
-          </ul>
+      <div class="sec-top">
+        <h2>Getting in is the hard part. Watching is free.</h2>
+        <p class="lede">The beta is limited by places, not by price. You pay when we step in and fix something, or when you put the monitor inside your own product.</p>
+      </div>
+      <div class="cost">
+        <article class="cost-row">
+          <h3>Monitoring <strong>Free, for good</strong></h3>
+          <p>Every mailbox checked and graded daily, alerts with their fix, blacklist, bounce and authentication checks, five placement tests a month, the AI advisor and the API.</p>
           <a class="btn btn-pri" href="/join">Apply for access</a>
         </article>
-        <article class="price">
-          <h3>Prevention</h3>
-          <span class="amt">Per action</span>
-          <span class="per">included on mailboxes bought from us</span>
-          <ul>
-            <li>Everything in Monitoring</li>
-            <li>Autopilot pauses, re-warms and retests</li>
-            <li>Automatic reconnects</li>
-            <li>Replacement mailboxes on request</li>
-          </ul>
+        <article class="cost-row">
+          <h3>Prevention <strong>Per action</strong></h3>
+          <p>Autopilot pauses, re-warms, retests and reconnects for you, with replacement mailboxes on request. Included on mailboxes bought from us.</p>
           <a class="btn btn-ghost" href="mailto:hello@deliverabilitymonitor.com?subject=Prevention%20pricing">Talk to us</a>
         </article>
-        <article class="price">
-          <h3>Embedded</h3>
-          <span class="amt">White label</span>
-          <span class="per">inside your own product</span>
-          <ul>
-            <li>Side panel or inline strip</li>
-            <li>Your logo, colours and font</li>
-            <li>The AI advisor under your name</li>
-            <li>Partner API and webhooks</li>
-          </ul>
+        <article class="cost-row">
+          <h3>Embedded <strong>White label</strong></h3>
+          <p>The monitor and its advisor inside your own product, under your name and in your colours, with a partner API and webhooks.</p>
           <a class="btn btn-ghost" href="mailto:hello@deliverabilitymonitor.com?subject=Embedding%20inbox%20health">Talk to us</a>
         </article>
       </div>
@@ -569,16 +400,17 @@ GET /v1/domains/:domain/health
   </section>
 
   <!-- ══ FAQ ════════════════════════════════════════════════════════ -->
-  <section class="sec sec-qa" id="faq">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">Questions</p>
-        <h2>The ones people actually ask</h2>
-      </div>
+  <section class="sec" id="faq">
+    <div class="wrap qa-grid">
+      <h2>Before you apply</h2>
       <div class="qa">
         <details>
+          <summary>How do I get in?</summary>
+          <p>Apply with a few details about how you send. When there is a place for you, we email your invite. You then connect your sequencer with an API key and the first grades follow.</p>
+        </details>
+        <details>
           <summary>Is monitoring really free?</summary>
-          <p>Yes, for good. You pay only for Prevention, per action it takes for you, or for a white-label setup. While we are in closed beta the limit is on places, not on price.</p>
+          <p>Yes, for good, and there is no card. You pay only for Prevention, per action it takes for you, or for a white-label setup.</p>
         </details>
         <details>
           <summary>Do I need to buy inboxes from you?</summary>
@@ -598,40 +430,46 @@ GET /v1/domains/:domain/health
 
 </main>
 
-<!-- ══ closing ══════════════════════════════════════════════════════ -->
-<section class="close">
-  <div class="wrap">
-    <h2>Ask for a place in the beta</h2>
-    <p class="sec-sub" style="margin-left:auto;margin-right:auto">
-      Free forever for the people we let in, on any inbox provider. About five
-      minutes to set up once you are through.
-    </p>
-    <div class="hero-cta">
+<section class="end on-ink">
+  <div class="end-in">
+    <h2>Ask for a place</h2>
+    <div>
+      <p>A few questions about how you send. When there is a place for you, we email your invite.</p>
       <a class="btn btn-pri btn-lg" href="/join">Apply for access</a>
-      <a class="btn btn-ghost btn-lg" href="/preview">See the product</a>
     </div>
   </div>
 </section>
 
-<footer class="ft">
-  <div class="ft-in">
-    <span>Deliverability Monitor · Every mailbox checked and graded daily</span>
-    <nav class="ft-links" aria-label="Footer">
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <b>Deliverability Monitor</b>
+      <p>Every mailbox checked and graded daily. In closed beta, by application.</p>
+    </div>
+    <nav aria-label="Product">
+      <b>Product</b>
       <a href="/what-we-monitor">What we monitor</a>
       <a href="/how-it-works">How it works</a>
       <a href="/ai-native">AI native</a>
       <a href="/api-docs">API</a>
-      <a href="/faq">FAQ</a>
-      <a href="/pulse">Cold Email Pulse</a>
       <a href="/preview">Preview</a>
+    </nav>
+    <nav aria-label="Reading">
+      <b>Reading</b>
+      <a href="/pulse">Cold Email Pulse</a>
+      <a href="/inbox-health-monitoring">Inbox health</a>
+      <a href="/blacklist-monitoring">Blacklists</a>
+      <a href="/spf-monitoring">SPF</a>
+      <a href="/dmarc-monitoring">DMARC</a>
+    </nav>
+    <nav aria-label="Company">
+      <b>Company</b>
+      <a href="/faq">Questions</a>
+      <a href="mailto:hello@deliverabilitymonitor.com">Contact</a>
       <a href="/terms">Terms</a>
       <a href="/privacy">Privacy</a>
-      <a href="https://burnedinbox.com" target="_blank" rel="noopener">Free tools</a>
-      <a href="mailto:hello@deliverabilitymonitor.com">Contact</a>
     </nav>
   </div>
 </footer>
-
-<script src="/assets/js/home.js?v=20261222" defer></script>
 </body>
 </html>

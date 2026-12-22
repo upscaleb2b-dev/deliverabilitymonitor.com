@@ -4,31 +4,32 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>What we monitor · Deliverability Monitor</title>
-<meta name="description" content="Inboxes, sending domains, SPF/DKIM/DMARC, blacklists, placement signals, campaign health and benchmarks: one layer over your sending operation." />
+<meta name="description" content="Human reply rate against each mailbox's own normal, with bounces, blocklists, SPF, DKIM, DMARC, MX, expiry, lead lists and placement as the evidence." />
 <link rel="canonical" href="https://www.deliverabilitymonitor.com/what-we-monitor" />
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://www.deliverabilitymonitor.com/what-we-monitor" />
 <meta property="og:title" content="What we monitor · Deliverability Monitor" />
-<meta property="og:description" content="Inboxes, sending domains, SPF/DKIM/DMARC, blacklists, placement signals, campaign health and benchmarks: one layer over your sending operation." />
-<meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+<meta property="og:description" content="Human reply rate against each mailbox's own normal, with bounces, blocklists, SPF, DKIM, DMARC, MX, expiry, lead lists and placement as the evidence." />
+<meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png?v=20261223" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Deliverability Monitor: the deliverability layer for AI-native outbound" />
+<meta property="og:image:alt" content="Never burn an inbox. Deliverability Monitor, in closed beta by application." />
 <meta property="og:site_name" content="Deliverability Monitor" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+<meta name="twitter:image" content="https://www.deliverabilitymonitor.com/assets/og.png?v=20261223" />
 
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" sizes="any" />
 <link rel="icon" href="/assets/icons/favicon-16.png" type="image/png" sizes="16x16" />
 <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180" />
-<meta name="theme-color" content="#F6F7F9" />
+<meta name="theme-color" content="#FFFFFF" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/css/style.css?v=20261222" />
+<link rel="stylesheet" href="/assets/css/base.css?v=20261223" />
+<link rel="stylesheet" href="/assets/css/style.css?v=20261223" />
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -80,140 +81,157 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 /></noscript>
 
-<header class="site-head">
-  <div class="site-head-inner">
-    <a class="site-word" style="display:inline-flex;align-items:center;gap:9px" href="/"><svg class="wordmark" width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.2 3.6 H10.2 A8.4 8.4 0 0 1 10.2 20.4 H3.2 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="5.1" y="8.7" width="7.8" height="6.3" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 9.4 L9 12.1 L12.5 9.4" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3 9.0 A4.6 4.6 0 0 1 18.3 15.0" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><path d="M21.0 6.4 A8.2 8.2 0 0 1 21.0 17.6" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>Deliverability Monitor</a>
-    <nav class="site-nav" aria-label="Main">
+<header class="hd">
+  <div class="hd-in">
+    <a class="hd-word" style="display:inline-flex;align-items:center;gap:9px" href="/"><svg class="wordmark" width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.2 3.6 H10.2 A8.4 8.4 0 0 1 10.2 20.4 H3.2 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="5.1" y="8.7" width="7.8" height="6.3" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 9.4 L9 12.1 L12.5 9.4" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3 9.0 A4.6 4.6 0 0 1 18.3 15.0" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><path d="M21.0 6.4 A8.2 8.2 0 0 1 21.0 17.6" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>Deliverability Monitor</a>
+    <nav class="hd-nav" aria-label="Main">
       <a href="/what-we-monitor" aria-current="page">What we monitor</a>
       <a href="/how-it-works">How it works</a>
       <a href="/ai-native">AI native</a>
       <a href="/api-docs">API</a>
-      <a href="/faq">FAQ</a>
       <a href="/pulse">Cold Email Pulse</a>
+      <a href="/#pricing">Pricing</a>
     </nav>
-    <a class="site-signin" href="https://app.deliverabilitymonitor.com/">Sign in</a>
-    <a class="site-cta" href="/join">Apply</a>
+    <details class="hd-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Menu" onclick="this.parentNode.open = false">
+        <a href="/what-we-monitor" aria-current="page">What we monitor</a>
+        <a href="/how-it-works">How it works</a>
+        <a href="/ai-native">AI native</a>
+        <a href="/api-docs">API</a>
+        <a href="/pulse">Cold Email Pulse</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/faq">Questions</a>
+        <a href="https://app.deliverabilitymonitor.com/">Sign in</a>
+      </nav>
+    </details>
+    <a class="hd-sign" href="https://app.deliverabilitymonitor.com/">Sign in</a>
+    <a class="btn btn-pri" href="/join">Apply</a>
   </div>
 </header>
 
 <main>
   <section id="monitor" class="section">
     <header class="section-head">
-      <h1>Connect &amp; monitor everything</h1>
+      <h1>What we monitor</h1>
       <p class="section-sub">
-        One layer over your whole sending operation: inboxes, infrastructure,
-        placement signals, campaign health and benchmarks.
+        Reply rate decides the grade. Everything else is evidence for why it
+        moved. That order matters, because a mailbox in spam looks healthy on
+        every other chart.
       </p>
     </header>
-
-    <div class="monitor-grid">
-      <article class="panel">
-        <h3><span class="panel-idx">01</span> Inboxes</h3>
-        <ul class="list">
-          <li>Google Workspace inboxes <span class="chip chip-beta">beta</span></li>
-          <li>Microsoft 365 / Outlook inboxes <span class="chip chip-beta">beta</span></li>
-          <li>SMTP &amp; custom inboxes <span class="chip chip-soon">soon</span></li>
-          <li>Warmup pool health <span class="chip chip-soon">soon</span></li>
-        </ul>
-      </article>
-
-      <article class="panel">
-        <h3><span class="panel-idx">02</span> Infrastructure</h3>
-        <ul class="list">
-          <li>Sending domains &amp; subdomains <span class="chip chip-beta">beta</span></li>
-          <li>SPF · DKIM · DMARC · MX <span class="chip chip-beta">beta</span></li>
-          <li>Blacklist monitoring <span class="chip chip-beta">beta</span></li>
-          <li>TLD degradation tracking <span class="chip chip-alpha">alpha</span></li>
-        </ul>
-      </article>
-
-      <article class="panel">
-        <h3><span class="panel-idx">03</span> Placement signals</h3>
-        <ul class="list">
-          <li>Inbox placement tests <span class="chip chip-beta">beta</span></li>
-          <li>Google Postmaster Tools <span class="chip chip-beta">beta</span></li>
-          <li>Bounces &amp; spam reports <span class="chip chip-beta">beta</span></li>
-          <li>Shadow banning detection <span class="chip chip-alpha">alpha</span></li>
-        </ul>
-      </article>
-
-      <article class="panel">
-        <h3><span class="panel-idx">04</span> Campaign health</h3>
-        <ul class="list">
-          <li>Reply rate drop alerts <span class="chip chip-beta">beta</span></li>
-          <li>Click rate drop alerts <span class="chip chip-beta">beta</span></li>
-          <li>Sequencing tool sync <span class="chip chip-soon">soon</span></li>
-          <li>Lead &amp; list health <span class="chip chip-soon">soon</span></li>
-        </ul>
-      </article>
-
-      <article class="panel">
-        <h3><span class="panel-idx">05</span> Benchmarks</h3>
-        <ul class="list">
-          <li>Industry deliverability benchmarks <span class="chip chip-alpha">alpha</span></li>
-          <li>ESP segmentation trends <span class="chip chip-alpha">alpha</span></li>
-          <li>Peer cohort comparison <span class="chip chip-soon">soon</span></li>
-          <li>Historical placement trends <span class="chip chip-soon">soon</span></li>
-        </ul>
-      </article>
-
-      <article class="panel">
-        <h3><span class="panel-idx">06</span> Integrations</h3>
-        <ul class="list">
-          <li>Instantly <span class="chip chip-soon">soon</span></li>
-          <li>Smartlead <span class="chip chip-soon">soon</span></li>
-          <li>Clay <span class="chip chip-soon">soon</span></li>
-          <li>Your CRM / webhook <span class="chip chip-soon">soon</span></li>
-        </ul>
-      </article>
+    <div class="ledgers">
+      <section class="ledger">
+        <div>
+          <h2>Mailboxes</h2>
+          <p>Checked and graded daily: Healthy, Watch, At risk or Burned.</p>
+        </div>
+        <dl>
+          <div><dt>Human reply rate</dt> <dd>Replies per email sent, against that mailbox's own normal. Out-of-office and other auto-replies are left out where the sequencer reports them.</dd></div>
+          <div><dt>Bounces, by reason</dt> <dd>A full mailbox is not a reputation problem, so it isn't counted as one.</dd></div>
+          <div><dt>Connection</dt> <dd>Whether the sequencer can still send from it, and a reconnect when it can't.</dd></div>
+          <div><dt>Burn risk</dt> <dd>The chance of it burning in the next 14 days, and a safe daily volume until then.</dd></div>
+        </dl>
+      </section>
+      <section class="ledger">
+        <div>
+          <h2>Domains</h2>
+          <p>A domain is marked down only when most of its mailboxes are losing replies.</p>
+        </div>
+        <dl>
+          <div><dt>SPF, DKIM, DMARC and MX</dt> <dd>Read on every domain check and compared with the last one, so an edit or a missing record shows up with its old value.</dd></div>
+          <div><dt>Blocklists</dt> <dd>Spamhaus DBL, SURBL, URIBL and Abusix. A list that refuses to answer is recorded as unknown, never as clean.</dd></div>
+          <div><dt>Expiry</dt> <dd>Before a lapse takes the sending domain with it.</dd></div>
+          <div><dt>Lifecycle</dt> <dd>Warming, active, resting, retired, with a nudge to rest a domain before it burns.</dd></div>
+        </dl>
+      </section>
+      <section class="ledger">
+        <div>
+          <h2>Campaigns</h2>
+          <p>So a bad list doesn't get blamed on a good mailbox.</p>
+        </div>
+        <dl>
+          <div><dt>Lead list bounces</dt> <dd>When bounces jump across every mailbox in a campaign, the list is the problem, and that is what the alert says.</dd></div>
+          <div><dt>Replies by provider</dt> <dd>Which mailboxes Google or Microsoft recipients have stopped answering.</dd></div>
+          <div><dt>Placement tests</dt> <dd>Where your mail lands in real inboxes, by the provider it is sent from and to.</dd></div>
+        </dl>
+      </section>
+      <section class="ledger">
+        <div>
+          <h2>The network</h2>
+          <p>What everyone else is seeing.</p>
+        </div>
+        <dl>
+          <div><dt>Cold Email Pulse</dt> <dd>Live human reply rates across the workspaces we monitor. When yours drop, it tells you whether it's you or everyone.</dd></div>
+        </dl>
+      </section>
+      <section class="ledger">
+        <div>
+          <h2>Connections</h2>
+          <p>An API key from your sequencer is all it needs.</p>
+        </div>
+        <dl>
+          <div><dt>Sequencers</dt> <dd>Instantly, Smartlead, PlusVibe and EmailBison.</dd></div>
+          <div><dt>Assistants</dt> <dd><a href="/ai-native">Claude, ChatGPT and any MCP client</a>.</dd></div>
+          <div><dt>Where things go</dt> <dd>Email and Slack for alerts. A Google Sheet or a webhook for interested leads.</dd></div>
+        </dl>
+      </section>
     </div>
 
-    <div class="legal" style="margin-top:40px">
-      <h2>Monitoring, in depth</h2>
-      <p>
-        Longer pieces on the four signals that change most often, and on what a single
-        point-in-time check cannot tell you about any of them.
-      </p>
+    <div class="legal reading">
+      <h2>In depth</h2>
       <ul class="list-plain">
-        <li><a href="/blacklist-monitoring">Blacklist monitoring</a>: daily sweeps, and why a refused lookup is not a clean result</li>
-        <li><a href="/spf-monitoring">SPF monitoring</a>: the lookup limit you cross without noticing</li>
-        <li><a href="/dmarc-monitoring">DMARC record monitoring</a>: including the duplicate record that switches DMARC off</li>
-        <li><a href="/inbox-health-monitoring">Inbox health monitoring</a>: per-mailbox reply-rate baselines</li>
+        <li><a href="/inbox-health-monitoring">Inbox health</a>: why an average hides a dying mailbox</li>
+        <li><a href="/blacklist-monitoring">Blacklists</a>: why a refused lookup is not a clean result</li>
+        <li><a href="/spf-monitoring">SPF</a>: the lookup limit you cross without noticing</li>
+        <li><a href="/dmarc-monitoring">DMARC</a>: the duplicate record that switches it off</li>
       </ul>
-    </div>
-  </section>
-
-  <!-- ══ closing cta ══════════════════════════════════════════════ -->
-  <section class="cta">
-    <div class="cta-inner">
-      <h2>Built for the future of outbound</h2>
-      <p class="section-sub">
-        Monitoring is free for good, on any inbox provider. About five minutes to set up.
-      </p>
-      <a class="cta-btn" href="/join">apply for access <span aria-hidden="true">&gt;</span></a>
     </div>
   </section>
 </main>
 
-<footer class="site-foot">
-  <div class="site-foot-inner">
-    <span>Deliverability Monitor · Every mailbox checked and graded daily</span>
-    <nav class="site-foot-links" aria-label="Footer">
+<section class="end on-ink">
+  <div class="end-in">
+    <h2>Ask for a place</h2>
+    <div>
+      <p>A few questions about how you send. When there is a place for you, we email your invite.</p>
+      <a class="btn btn-pri btn-lg" href="/join">Apply for access</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <b>Deliverability Monitor</b>
+      <p>Every mailbox checked and graded daily. In closed beta, by application.</p>
+    </div>
+    <nav aria-label="Product">
+      <b>Product</b>
       <a href="/what-we-monitor">What we monitor</a>
       <a href="/how-it-works">How it works</a>
       <a href="/ai-native">AI native</a>
       <a href="/api-docs">API</a>
-      <a href="/faq">FAQ</a>
-      <a href="/pulse">Cold Email Pulse</a>
       <a href="/preview">Preview</a>
+    </nav>
+    <nav aria-label="Reading">
+      <b>Reading</b>
+      <a href="/pulse">Cold Email Pulse</a>
+      <a href="/inbox-health-monitoring">Inbox health</a>
+      <a href="/blacklist-monitoring">Blacklists</a>
+      <a href="/spf-monitoring">SPF</a>
+      <a href="/dmarc-monitoring">DMARC</a>
+    </nav>
+    <nav aria-label="Company">
+      <b>Company</b>
+      <a href="/faq">Questions</a>
+      <a href="mailto:hello@deliverabilitymonitor.com">Contact</a>
       <a href="/terms">Terms</a>
       <a href="/privacy">Privacy</a>
-      <a href="https://burnedinbox.com" target="_blank" rel="noopener">Free tools</a>
-      <a href="mailto:hello@deliverabilitymonitor.com">Contact</a>
     </nav>
   </div>
 </footer>
 
-<script src="/assets/js/app.js?v=20261222" defer></script>
+<script src="/assets/js/app.js?v=20261223" defer></script>
 </body>
 </html>
