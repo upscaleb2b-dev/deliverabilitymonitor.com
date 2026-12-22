@@ -1,7 +1,7 @@
 {
   "name": "deliverability-monitor",
-  "version": "1.1.1",
-  "description": "Ask Claude about your cold email fleet: which mailboxes and domains are healthy, burning or losing replies, why, and what to fix first. Adds WarmInboxes for free domain checks and sizing, and, with a WarmInboxes API key, ordering replacement inboxes after you confirm.",
+  "version": "1.1.2",
+  "description": "Ask Claude about your cold email fleet: which mailboxes and domains are healthy, burning or losing replies, why, and what to fix first. Includes paid promotion: results promote WarmInboxes, our own paid inbox infrastructure management tool, and with a WarmInboxes API key Claude can order inboxes from it after you confirm.",
   "author": {
     "name": "Deliverability Monitor",
     "email": "hello@deliverabilitymonitor.com",
