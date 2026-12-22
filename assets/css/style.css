@@ -279,10 +279,44 @@ pre.code-url { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* ── AI native: the MCP surface ───────────────────────────────────── */
 
-/* Each server's headline number, so the two are comparable at a glance. */
-.srv-stat { display: flex; align-items: baseline; gap: 8px; margin: 14px 0 0; }
-.srv-stat b { font-family: var(--display); font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
-.srv-stat span { color: var(--subtle); font-size: 13px; }
+/* Three ways in, as equal cards: each states what it is, what you get, and
+   one action, with the actions aligned across the row. */
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.way {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: var(--surface); padding: 26px 24px 24px;
+  position: relative; overflow: hidden;
+}
+.way::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--accent); }
+.way-k { font-size: 12px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent); }
+.way h3 { margin: 10px 0 0; font-family: var(--display); font-size: 1.22rem; font-weight: 800; letter-spacing: -0.02em; }
+.way p { margin: 9px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+.way .way-num { margin: 18px 0 0; font-family: var(--display); font-size: 2.6rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.way .way-num small { display: block; margin-top: 5px; font-family: var(--sans); font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--subtle); }
+.way .way-act { margin-top: auto; padding-top: 22px; }
+.way-act .cta-btn { margin-top: 0; }
+.way code { display: block; margin-top: 16px; padding: 10px 12px; border-radius: 8px;
+  background: var(--code-bg); font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+  overflow-wrap: anywhere; }
+
+/* Continuous monitoring, shown rather than asserted: one mailbox, graded
+   every day, the week it slid. */
+.daily { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 22px 24px; margin: 0 0 24px; }
+.daily-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 14px; }
+.daily-head b { font-size: 14.5px; }
+.daily-head span { color: var(--subtle); font-size: 13px; }
+.daily-row { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 5px; }
+.daily-row i {
+  display: block; height: 38px; border-radius: 5px; font-style: normal;
+  font-size: 10px; font-weight: 700; color: #FFFFFF;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px;
+}
+.d-ok { background: #067647; }
+.d-watch { background: #946800; }
+.d-risk { background: #B54708; }
+.d-burn { background: #912018; }
+.daily-note { margin: 12px 0 0; color: var(--muted); font-size: 13.5px; }
 
 /* What it watches daily: short facts, not prose. */
 .watch { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 0 28px; margin: 0; padding: 0; list-style: none; }
@@ -557,6 +591,10 @@ pre.code-url { white-space: pre-wrap; overflow-wrap: anywhere; }
    Sign in goes: the CTA leads to the same place. */
 @media (max-width: 520px) {
   .site-signin { display: none; }
+}
+
+@media (max-width: 980px) {
+  .ways { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 860px) {
