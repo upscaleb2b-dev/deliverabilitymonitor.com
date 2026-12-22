@@ -220,6 +220,11 @@ h2 {
 .row-flip .row-copy { order: 2; }
 /* Flipped rows still give the screenshot the wider column. */
 .row-flip { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+/* A collapsed grid track is 1fr, which is minmax(auto, 1fr): wide content
+   such as a long JSON line then pushes the track past the viewport. The
+   two-column tracks already say minmax(0, ...); this covers the children
+   once the grid is single-column. */
+.row > *, .band-grid > *, .row-wide .row-head > * { min-width: 0; }
 
 /* A banner-shaped shot reads at full width or not at all. */
 .row-wide { display: block; }
