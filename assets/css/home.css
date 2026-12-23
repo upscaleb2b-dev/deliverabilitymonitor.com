@@ -178,6 +178,7 @@ h1 { font-size: clamp(3.3rem, 9.2vw, 7.6rem); font-weight: 600; line-height: 0.9
 .cost-row p { max-width: 56ch; color: var(--muted); font-size: 16px; }
 .cost-row .btn { min-width: 158px; }
 .cost-row.is-soon h3, .cost-row.is-soon p, .cost-row.is-soon strong { color: var(--subtle); }
+.soon { display: inline-block; margin-bottom: 14px; padding: 6px 12px; border-radius: 999px; background: var(--wash); color: var(--muted); font-size: 14px; font-weight: 500; }
 .cost-soon { min-width: 158px; padding: 9px 16px; border-radius: 999px; background: var(--wash); color: var(--muted); font-size: 15px; font-weight: 500; text-align: center; }
 
 /* ── questions ────────────────────────────────────────────────────── */
