@@ -206,13 +206,7 @@ h1 { font-size: clamp(3.3rem, 9.2vw, 7.6rem); font-weight: 600; line-height: 0.9
   .hero-top, .sec-top { align-items: start; }
   .ruled, .inside, .band-ways { grid-template-columns: minmax(0, 1fr); }
   .ruled { margin-top: 48px; gap: 32px; }
-  .stage { margin-top: 44px; padding: 24px 0 0 24px; }
-  .stage .shot { border-radius: 12px 0 0 0; border-right: 0; }
-  /* Shrunk to a phone these are unreadable, so show the left of them at a
-     size that can be read instead of all of them at one that cannot. */
-  .stage .shot img, .feat-wide .shot img { width: 760px; max-width: none; }
-  .feat .shot img { width: 640px; max-width: none; }
-  .feat-wide .shot img { width: 800px; }
+  .stage { margin-top: 44px; padding: 24px 24px 0; }
   .feat { margin-top: 84px; gap: 28px; }
   .inside { margin-top: 96px; gap: 64px; }
   .inside figure { min-height: 0; padding: 22px 18px; }
@@ -228,6 +222,13 @@ h1 { font-size: clamp(3.3rem, 9.2vw, 7.6rem); font-weight: 600; line-height: 0.9
   .fn-them { top: 144px; max-width: 17ch; font-size: 14px; }
   .stack { gap: 6px 20px; font-size: 15px; }
   .stack span:first-child { flex-basis: 100%; }
+}
+
+/* Phones get their own captures of these screens (see the <picture> sources
+   in index.html), so nothing is cropped or shrunk past reading. */
+@media (max-width: 640px) {
+  .stage { padding: 16px; }
+  .stage .shot { max-height: none; border: 1px solid var(--line); border-radius: 10px; }
 }
 
 @media (max-width: 560px) {
