@@ -5,7 +5,7 @@
 > authentication, so a dying inbox is caught on day one rather than three weeks
 > later. In closed beta. Create an account at
 > https://app.deliverabilitymonitor.com/#signup, or apply by form at
-> https://www.deliverabilitymonitor.com/join. Monitoring is free; you pay only when Autopilot acts for you or you white-label it. Built for agencies and
+> https://www.deliverabilitymonitor.com/join. Monitoring is free. White label is priced separately, and Autopilot is coming soon. Built for agencies and
 > outbound teams running Instantly, Smartlead, PlusVibe or EmailBison.
 
 ## Use it from an AI assistant
