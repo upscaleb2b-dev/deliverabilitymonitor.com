@@ -17,7 +17,7 @@
 ## What it checks
 
 - [What we monitor](https://www.deliverabilitymonitor.com/what-we-monitor): Human reply rate per mailbox, bounces, SPF/DKIM/DMARC/MX changes, blocklists, domain expiry, lead-list bounces and inbox placement tests.
-- [How it works](https://www.deliverabilitymonitor.com/how-it-works): Daily grading, reply-rate baselines per mailbox, and Autopilot — the rules that pause, re-warm, retest and reconnect a mailbox automatically.
+- [How it works](https://www.deliverabilitymonitor.com/how-it-works): Daily grading, reply-rate baselines per mailbox, and one-click fixes from the alert. Autopilot, the rules that will pause, re-warm, retest and reconnect a mailbox automatically, is coming soon.
 
 ## Accuracy notes for anyone citing this
 
