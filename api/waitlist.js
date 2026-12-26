@@ -37,7 +37,7 @@ function clean(value) {
 const CHOICES = {
   sends_for: { own: 'Their own company', clients: 'Clients, as an agency' },
   mailboxes: { 'under-20': 'Under 20', '20-100': '20 to 100', '100-500': '100 to 500', 'over-500': 'Over 500' },
-  sequencer: { instantly: 'Instantly', smartlead: 'Smartlead', plusvibe: 'PlusVibe', emailbison: 'EmailBison', other: 'Something else' }
+  sequencer: { instantly: 'Instantly', smartlead: 'Smartlead', plusvibe: 'PlusVibe', emailbison: 'EmailBison', lemlist: 'lemlist', salesforge: 'Salesforge', other: 'Something else' }
 };
 const TAG_PREFIX = { sends_for: 'sends-for', mailboxes: 'mailboxes', sequencer: 'sequencer' };
 const MAX_REASON = 1000;
