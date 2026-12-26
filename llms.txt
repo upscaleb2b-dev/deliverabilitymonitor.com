@@ -7,7 +7,7 @@
 > https://app.deliverabilitymonitor.com/#signup, or apply by form at
 > https://www.deliverabilitymonitor.com/join. Monitoring is free. White label is priced separately, and Autopilot is coming soon. A tool for the
 > cold email community: it works with mailboxes from any provider, and the shared network data is
-> the valuable part. Built for agencies and outbound teams running Instantly, Smartlead, PlusVibe or EmailBison.
+> the valuable part. Built for agencies and outbound teams running Instantly, Smartlead, PlusVibe, EmailBison, lemlist or Salesforge.
 
 ## Use it from an AI assistant
 
