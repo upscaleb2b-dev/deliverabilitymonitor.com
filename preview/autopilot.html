@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Autopilot · Deliverability Monitor preview</title>
-<meta name="description" content="Rules and automatic actions that pause, throttle or rotate sending when a signal degrades." />
-<!-- These are design mock-ups of a product in closed beta, not content for
-     search. They stay out of the sitemap and out of the index. -->
-<meta name="robots" content="noindex, follow" />
+<title>Autopilot preview (coming soon) · Deliverability Monitor</title>
+<meta name="description" content="Coming soon: Autopilot rules that will pause, re-warm, retest and reconnect mailboxes when replies drop or bounces spike. Mock-up with sample data." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Autopilot preview (coming soon) · Deliverability Monitor" />
+<meta property="og:description" content="Coming soon: Autopilot rules that will pause, re-warm, retest and reconnect mailboxes when replies drop or bounces spike. Mock-up with sample data." />
 <link rel="canonical" href="https://www.deliverabilitymonitor.com/preview/autopilot" />
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" sizes="any" />
 <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
@@ -76,7 +76,7 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 /></noscript>
 <div style="background:#101828;color:#F6F7F9;font-family:Inter,system-ui,sans-serif;font-size:13px;line-height:1.5;padding:10px 20px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:center;text-align:center">
   <strong style="font-weight:600">Design preview</strong>
-  <span style="color:#98A2B3">Deliverability Monitor is in closed beta. Autopilot is coming soon. This screen is a mock-up with illustrative data, not a working product.</span>
+  <span style="color:#98A2B3">The product is live, in closed beta. Autopilot is coming soon. This screen is a mock-up with sample data.</span>
   <a href="/" style="color:#4ADE80;text-decoration:none;font-weight:600;white-space:nowrap">Back to the site &rsaquo;</a>
 </div>
 <div class="dc-canvas">
@@ -113,7 +113,7 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
 <div>
 <div style="color: #475467; font-weight: 500">What happened</div>
-<p style="margin: 6px 0 0; font-size: 15px">Reply rate on <strong>jake@getacme-mail.com</strong> fell from its 1.2% baseline to 0.6% over 7 days, on 210 sends. Bounces are normal and the domain is not blacklisted.</p>
+<p style="margin: 6px 0 0; font-size: 15px">Reply rate on <strong>jake@getacme.example</strong> fell from its 1.2% baseline to 0.6% over 7 days, on 210 sends. Bounces are normal and the domain is not blacklisted.</p>
 </div>
 <div>
 <div style="color: #475467; font-weight: 500">What Autopilot will do</div>
@@ -168,9 +168,9 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 <th scope="col" style="width: 10%; color: #475467; font-weight: 500; background: #F9FAFB"><br></th>
 </tr></thead>
 <tbody>
-<tr><td>Today, 09:12</td><th scope="row" style="font-weight: 500">sara@tryacme.io</th><td>Reconnected to Instantly</td><td>Connection dropped at 07:40</td><td><a href="#">Undo</a></td></tr>
-<tr><td>Yesterday, 18:03</td><th scope="row" style="font-weight: 500">leo@getnorthwind.io</th><td>Paused, lead list flagged</td><td>Bounce rate spiked in 24 hours</td><td><a href="#">Undo</a></td></tr>
-<tr><td>Mon, 10:30</td><th scope="row" style="font-weight: 500">mia@acmehq-mail.com</th><td>Resumed sending</td><td>Placement test passed after re-warm</td><td><a href="#">Undo</a></td></tr>
+<tr><td>Today, 09:12</td><th scope="row" style="font-weight: 500">sara@tryacme.example</th><td>Reconnected to Instantly</td><td>Connection dropped at 07:40</td><td><a href="#">Undo</a></td></tr>
+<tr><td>Yesterday, 18:03</td><th scope="row" style="font-weight: 500">leo@getnorthwind.example</th><td>Paused, lead list flagged</td><td>Bounce rate spiked in 24 hours</td><td><a href="#">Undo</a></td></tr>
+<tr><td>Mon, 10:30</td><th scope="row" style="font-weight: 500">mia@acmehq.example</th><td>Resumed sending</td><td>Placement test passed after re-warm</td><td><a href="#">Undo</a></td></tr>
 </tbody>
 </table>
 </div>

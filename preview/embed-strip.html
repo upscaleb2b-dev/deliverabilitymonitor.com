@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Embeddable health strip · Deliverability Monitor preview</title>
-<meta name="description" content="A compact inbox health strip for embedding in another product." />
-<!-- These are design mock-ups of a product in closed beta, not content for
-     search. They stay out of the sitemap and out of the index. -->
-<meta name="robots" content="noindex, follow" />
+<title>Embeddable health strip preview · Deliverability Monitor</title>
+<meta name="description" content="A compact inbox health strip to embed in your own product, with score, reply rate and open alerts. Mock-up with sample data." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Embeddable health strip preview · Deliverability Monitor" />
+<meta property="og:description" content="A compact inbox health strip to embed in your own product, with score, reply rate and open alerts. Mock-up with sample data." />
 <link rel="canonical" href="https://www.deliverabilitymonitor.com/preview/embed-strip" />
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" sizes="any" />
 <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
@@ -75,6 +75,11 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 /></noscript>
 
+<div style="background:#101828;color:#F6F7F9;font-family:Inter,system-ui,sans-serif;font-size:13px;line-height:1.5;padding:10px 20px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:center;text-align:center">
+  <strong style="font-weight:600">Design preview</strong>
+  <span style="color:#98A2B3">The product is live, in closed beta. This screen is a mock-up with sample data.</span>
+  <a href="/" style="color:#4ADE80;text-decoration:none;font-weight:600;white-space:nowrap">Back to the site &rsaquo;</a>
+</div>
 <div class="dc-canvas">
 <div style="width: 960px; height: 380px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: {{radius}}px; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: #101828; font-size: 13px; padding: 16px 20px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
@@ -96,12 +101,12 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 <div style="display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #E4E7EC; border-radius: 8px">
 <span style="padding: 2px 8px; border-radius: 999px; background: #FFF4E5; color: #93370D; font-weight: 600; font-size: 11px">At risk</span>
-<span style="flex: 1 1 auto; min-width: 0">jake@getacme-mail.com reply rate fell from its 1.2% baseline to 0.6%</span>
+<span style="flex: 1 1 auto; min-width: 0">jake@getacme.example reply rate fell from its 1.2% baseline to 0.6%</span>
 <button type="button" style="padding: 6px 10px; border-radius: 6px; border: none; background: #1D4ED8; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Pause and re-warm</button>
 </div>
 <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #E4E7EC; border-radius: 8px">
 <span style="padding: 2px 8px; border-radius: 999px; background: #FEE4E2; color: #B42318; font-weight: 600; font-size: 11px">Burned</span>
-<span style="flex: 1 1 auto; min-width: 0">acmeoutreach.co is on a major blacklist, 3 mailboxes affected</span>
+<span style="flex: 1 1 auto; min-width: 0">acmeoutreach.example is on a major blacklist, 3 mailboxes affected</span>
 <button type="button" style="padding: 6px 10px; border-radius: 6px; border: none; background: #1D4ED8; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Pause 3 mailboxes</button>
 </div>
 </div>

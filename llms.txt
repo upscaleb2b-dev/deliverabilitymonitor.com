@@ -31,7 +31,17 @@
 - [FAQ](https://www.deliverabilitymonitor.com/faq): Pricing, data handling, what the score does and does not mean.
 - [Privacy](https://www.deliverabilitymonitor.com/privacy): What is stored and for how long. API keys are stored encrypted and never shown again; mailbox passwords are never requested.
 - [Terms](https://www.deliverabilitymonitor.com/terms)
-- [Product preview](https://www.deliverabilitymonitor.com/preview): Static screens of the app, for illustration.
+
+## What the app looks like
+
+The app itself is behind a login. These pages show its screens as mock-ups, with sample data. The product is live, in closed beta.
+
+- [Product preview](https://www.deliverabilitymonitor.com/preview): All the screens in one place.
+- [Dashboard](https://www.deliverabilitymonitor.com/preview/dashboard): Fleet overview, alerts with their fixes, trends and the mailbox table.
+- [Setup](https://www.deliverabilitymonitor.com/preview/onboarding): Connect a sequencer, bring your own AI, get the first report.
+- [Ask AI](https://www.deliverabilitymonitor.com/preview/ask-ai): The advisor explaining why a mailbox lost its replies.
+- [Autopilot](https://www.deliverabilitymonitor.com/preview/autopilot): Coming soon.
+- [Health panel](https://www.deliverabilitymonitor.com/preview/embed-panel) and [health strip](https://www.deliverabilitymonitor.com/preview/embed-strip): Widgets to embed in another product.
 
 ## Optional
 
