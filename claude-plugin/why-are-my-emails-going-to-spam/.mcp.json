@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "email-spam-check": {
+      "type": "http",
+      "url": "https://app.deliverabilitymonitor.com/free/mcp"
+    }
+  }
+}
