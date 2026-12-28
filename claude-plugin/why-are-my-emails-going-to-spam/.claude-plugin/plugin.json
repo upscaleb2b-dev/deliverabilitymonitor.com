@@ -1,0 +1,29 @@
+{
+  "name": "why-are-my-emails-going-to-spam",
+  "displayName": "Why Are My Emails Going to Spam?",
+  "version": "1.0.0",
+  "description": "Find out why your emails go to spam and what to fix first. Give Claude your domain: it checks SPF, DKIM, DMARC, MX and blocklists, reads the headers of an email that landed in spam, and asks about your list, volume and copy. No account needed.",
+  "author": {
+    "name": "Deliverability Monitor",
+    "email": "hello@deliverabilitymonitor.com",
+    "url": "https://www.deliverabilitymonitor.com"
+  },
+  "homepage": "https://www.deliverabilitymonitor.com",
+  "repository": "https://github.com/upscaleb2b-dev/deliverabilitymonitor.com",
+  "license": "MIT",
+  "icon": "./logo.png",
+  "documentationUrl": "https://app.deliverabilitymonitor.com/connect",
+  "supportUrl": "https://www.deliverabilitymonitor.com",
+  "privacyPolicyUrl": "https://app.deliverabilitymonitor.com/privacy",
+  "termsOfServiceUrl": "https://www.deliverabilitymonitor.com/terms",
+  "keywords": [
+    "blacklist check",
+    "cold email",
+    "dkim",
+    "dmarc",
+    "email deliverability",
+    "email going to spam",
+    "spam checker",
+    "spf"
+  ]
+}
