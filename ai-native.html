@@ -11,24 +11,25 @@
 <meta property="og:url" content="https://www.deliverabilitymonitor.com/ai-native" />
 <meta property="og:title" content="Built AI native · Deliverability Monitor" />
 <meta property="og:description" content="Skills for Claude, prompt packs for GPT and Grok, and a native MCP server. Call the deliverability layer from whatever your team already reasons in." />
-<meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+<meta property="og:image" content="https://www.deliverabilitymonitor.com/assets/og.png?v=20261224" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Deliverability Monitor: the deliverability layer for AI-native outbound" />
+<meta property="og:image:alt" content="Never burn an inbox. Deliverability Monitor, in closed beta." />
 <meta property="og:site_name" content="Deliverability Monitor" />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://www.deliverabilitymonitor.com/assets/og.png" />
+<meta name="twitter:image" content="https://www.deliverabilitymonitor.com/assets/og.png?v=20261224" />
 
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" sizes="any" />
 <link rel="icon" href="/assets/icons/favicon-16.png" type="image/png" sizes="16x16" />
 <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180" />
-<meta name="theme-color" content="#F6F7F9" />
+<meta name="theme-color" content="#FFFFFF" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/css/style.css?v=20261221" />
+<link rel="stylesheet" href="/assets/css/base.css?v=20261224" />
+<link rel="stylesheet" href="/assets/css/style.css?v=20261224" />
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -80,19 +81,32 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 /></noscript>
 
-<header class="site-head">
-  <div class="site-head-inner">
-    <a class="site-word" style="display:inline-flex;align-items:center;gap:9px" href="/"><svg class="wordmark" width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.2 3.6 H10.2 A8.4 8.4 0 0 1 10.2 20.4 H3.2 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="5.1" y="8.7" width="7.8" height="6.3" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 9.4 L9 12.1 L12.5 9.4" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3 9.0 A4.6 4.6 0 0 1 18.3 15.0" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><path d="M21.0 6.4 A8.2 8.2 0 0 1 21.0 17.6" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>Deliverability Monitor</a>
-    <nav class="site-nav" aria-label="Main">
+<header class="hd">
+  <div class="hd-in">
+    <a class="hd-word" style="display:inline-flex;align-items:center;gap:9px" href="/"><svg class="wordmark" width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.2 3.6 H10.2 A8.4 8.4 0 0 1 10.2 20.4 H3.2 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="5.1" y="8.7" width="7.8" height="6.3" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 9.4 L9 12.1 L12.5 9.4" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3 9.0 A4.6 4.6 0 0 1 18.3 15.0" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><path d="M21.0 6.4 A8.2 8.2 0 0 1 21.0 17.6" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>Deliverability Monitor</a>
+    <nav class="hd-nav" aria-label="Main">
       <a href="/what-we-monitor">What we monitor</a>
       <a href="/how-it-works">How it works</a>
       <a href="/ai-native" aria-current="page">AI native</a>
       <a href="/api-docs">API</a>
-      <a href="/faq">FAQ</a>
       <a href="/pulse">Cold Email Pulse</a>
+      <a href="/#pricing">Pricing</a>
     </nav>
-    <a class="site-signin" href="https://app.deliverabilitymonitor.com/">Sign in</a>
-    <a class="site-cta" href="https://app.deliverabilitymonitor.com/">Start free</a>
+    <details class="hd-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Menu" onclick="this.parentNode.open = false">
+        <a href="/what-we-monitor">What we monitor</a>
+        <a href="/how-it-works">How it works</a>
+        <a href="/ai-native" aria-current="page">AI native</a>
+        <a href="/api-docs">API</a>
+        <a href="/pulse">Cold Email Pulse</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/faq">Questions</a>
+        <a href="https://app.deliverabilitymonitor.com/">Log in</a>
+      </nav>
+    </details>
+    <a class="hd-sign" href="https://app.deliverabilitymonitor.com/">Log in</a>
+    <a class="btn btn-pri" href="https://app.deliverabilitymonitor.com/#signup">Sign up</a>
   </div>
 </header>
 
@@ -106,30 +120,168 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
       </p>
     </header>
 
-    <h2 class="group-head">Available now</h2>
+    <h2 class="group-head">Three ways in</h2>
     <p class="group-sub">
-      Working today, on any MCP client, with no account and nothing to install.
+      The same graded data, reached however suits you: through Claude, through
+      any MCP client, or straight over HTTPS into something you built.
     </p>
 
-    <div class="ai-grid">
-      <article class="panel">
-        <span class="chip chip-beta panel-chip">live</span>
-        <h3>MCP server</h3>
+    <div class="ways">
+      <article class="way">
+        <span class="way-k">Claude plugin</span>
+        <h3>One click, inside Claude</h3>
         <p>
-          A remote Model Context Protocol server over streamable HTTP. Add the endpoint to
-          any MCP client. Nothing to install, no key to get, and every tool is read-only.
-          It reports; it never sends mail or changes anything.
+          Published in Claude's directory. Adds the fleet tools and a
+          fix-or-replace skill without pasting an endpoint into settings.
         </p>
-        <pre class="code code-url"><code>https:<span class="c-dim">//</span>www.deliverabilitymonitor.com<span class="c-dim">/</span>mcp
-<span class="c-green">✓</span> 6 tools registered
-<span class="c-dim">  auth · spf · dkim · dmarc · mx · blocklists</span></code></pre>
+        <p class="way-num">14<small>read-only tools, your fleet</small></p>
+        <p class="way-act">
+          <a class="btn btn-pri" href="https://claude.ai/plugins/id/plugin_017J7wBA5erjrGjEGdcfpSd8?via=directory" target="_blank" rel="noopener">Add it in Claude</a>
+        </p>
       </article>
+
+      <article class="way">
+        <span class="way-k">MCP endpoint</span>
+        <h3>Any client, no account</h3>
+        <p>
+          A remote Model Context Protocol server over streamable HTTP. Reads the
+              public DNS of a domain, with nothing installed and no key to get.
+        </p>
+        <p class="way-num">6<small>read-only tools, any domain</small></p>
+        <code>https://www.deliverabilitymonitor.com/mcp</code>
+        <p class="way-act">
+          <a class="btn btn-pri" href="/api-docs">See what it returns</a>
+        </p>
+      </article>
+
+      <article class="way">
+        <span class="way-k">REST API</span>
+        <h3>Into your own product</h3>
+        <p>
+          Everything the dashboard shows, as JSON, so you can put inbox health in
+          your own reporting or white-label it for your clients.
+        </p>
+        <p class="way-num">JSON<small>over plain HTTPS</small></p>
+        <p class="way-act">
+          <a class="btn btn-pri" href="https://docs.deliverabilitymonitor.com/" target="_blank" rel="noopener">Read the API docs</a>
+        </p>
+      </article>
+    </div>
+
+    <h2 class="group-head">It does not wait to be asked</h2>
+    <p class="group-sub">
+      This is the part a one-off lookup cannot do. Every mailbox is
+        checked and graded daily, so an answer comes from a running
+      record rather than from a check started the moment you asked.
+    </p>
+
+    <div class="daily">
+      <div class="daily-head">
+        <b>anna@getnorthwind.co</b>
+        <span>Graded daily, last 14 days. Illustration.</span>
+      </div>
+      <div class="daily-row" role="img" aria-label="Fourteen days of daily grades for one mailbox: eight days healthy, two on watch, two at risk, then burned.">
+          <i class="d-ok"></i><i class="d-ok"></i><i class="d-ok"></i><i class="d-ok"></i><i class="d-ok"></i><i class="d-ok"></i><i class="d-ok"></i><i class="d-ok"></i><i class="d-watch"></i><i class="d-watch"></i><i class="d-risk"></i><i class="d-risk"></i><i class="d-burn"></i><i class="d-burn"></i>
+        </div>
+        <p class="daily-key"><span><i class="d-ok"></i>Healthy</span> <span><i class="d-watch"></i>Watch</span> <span><i class="d-risk"></i>At risk</span> <span><i class="d-burn"></i>Burned</span></p>
+        <p class="daily-note">
+        Bounces stayed normal the whole way down. Only the reply rate moved, which
+        is why a bounce-rate alert would have said nothing until day fourteen.
+      </p>
+    </div>
+
+    <ul class="watch">
+      <li><b>Reply rate against its own baseline.</b> Each mailbox compared with its normal, not a global average</li>
+      <li><b>Human replies only.</b> Auto-replies and bounces separated out before anything is counted</li>
+      <li><b>Bounces by reason.</b> So a full mailbox is not read as a reputation problem</li>
+      <li><b>SPF, DKIM, DMARC and MX.</b> Compared with the last check, so a change shows up with its old value</li>
+      <li><b>Blacklist listings.</b> Across the major zones, with refusals reported as unknown rather than clean</li>
+      <li><b>Domain expiry.</b> Before a lapse takes the sending domain with it</li>
+      <li><b>Measured inbox placement.</b> By sending provider and recipient provider, not guessed</li>
+      <li><b>Burn risk.</b> Each mailbox's chance of burning inside 14 days, and a safe daily volume</li>
+    </ul>
+
+    <h2 class="group-head">All fourteen tools</h2>
+    <p class="group-sub">
+      Every one read-only, and annotated as such. None of them sends email, pauses a
+      mailbox or changes anything in your sequencer. It reports; it never acts.
+    </p>
+
+    <div class="tools">
+      <div class="tool-group">
+        <h3>The fleet</h3>
+        <p>Where things stand</p>
+        <dl>
+          <dt>get_fleet_health</dt><dd>The whole fleet in one read: counts by grade, reply-rate trend, open alerts</dd>
+          <dt>list_mailboxes</dt><dd>Grade, score, reply rates, bounces and failing signals</dd>
+          <dt>list_domains</dt><dd>SPF, DKIM, DMARC, blacklist listings and expiry</dd>
+          <dt>get_analytics</dt><dd>Sends, replies, bounces by reason and positives, per domain and campaign</dd>
+          <dt>get_recent_activity</dt><dd>Alerts raised and resolved, and actions taken</dd>
+        </dl>
+      </div>
+
+      <div class="tool-group">
+        <h3>Why</h3>
+        <p>Cause, not symptom</p>
+        <dl>
+          <dt>diagnose</dt><dd>Everything known about one mailbox or domain</dd>
+          <dt>diagnose_campaign</dt><dd>Whether the problem is the mailboxes, the list or the copy</dd>
+          <dt>get_deliverability_playbook</dt><dd>The rules for reading these numbers</dd>
+        </dl>
+      </div>
+
+      <div class="tool-group">
+        <h3>Before you send</h3>
+        <p>Decide, then send</p>
+        <dl>
+          <dt>get_burn_risk</dt><dd>Chance of burning in 14 days, and the safe daily volume</dd>
+          <dt>safe_to_send</dt><dd>Whether this mailbox should send cold email right now</dd>
+          <dt>prelaunch_check</dt><dd>Burn risk for a campaign before it starts</dd>
+        </dl>
+      </div>
+
+      <div class="tool-group">
+        <h3>The network</h3>
+        <p>You against everyone</p>
+        <dl>
+          <dt>get_cold_email_pulse</dt><dd>Whether a reply drop is yours or happening to everyone</dd>
+          <dt>get_routing</dt><dd>Measured placement by sender and recipient provider</dd>
+          <dt>get_experiments</dt><dd>Which fix actually recovered mailboxes, by random assignment</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="edge">
+      <h3>The part a general model cannot work out</h3>
+      <p>
+        Any good model can read a DNS record. None of them can tell you whether the
+        thing that just happened to your replies is happening to everyone else, because
+        that answer only exists in data somebody collected. These four come from ours.
+      </p>
+      <div class="edge-grid">
+        <article>
+          <h4>Cold Email Pulse</h4>
+          <p>Live human reply rates across the cold email workspaces we monitor, split by sending mailbox and recipient provider. It answers the first question worth asking when replies fall: is this me? <code>get_cold_email_pulse</code></p>
+        </article>
+        <article>
+          <h4>Measured placement</h4>
+          <p>Where mail actually landed, by sending provider and recipient provider pair, from real inboxes. Not a reputation score inferred from public records. <code>get_routing</code></p>
+        </article>
+        <article>
+          <h4>Randomised experiments</h4>
+          <p>Which remedy recovered mailboxes, by random assignment rather than by whoever shouted loudest on a podcast. Pause, re-warm, rotate, replace: the data says which, and when. <code>get_experiments</code></p>
+        </article>
+        <article>
+          <h4>Operator playbooks</h4>
+          <p>The reading rules from people who run cold email every day, so the model interprets a 0.4% reply rate the way an operator would rather than as a number. <code>get_deliverability_playbook</code></p>
+        </article>
+      </div>
     </div>
 
     <h2 class="group-head">Coming soon</h2>
     <p class="group-sub">
-      Four more ways in, none of them available yet. Until each one lands, the MCP server
-      above already covers the same checks from any client that speaks MCP.
+Three more ways in, none of them available yet. Until each one lands, the MCP
+      server and the Claude plugin above already cover the same checks.
     </p>
 
     <div class="ai-grid ai-grid-2">
@@ -145,20 +297,12 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 
       <article class="panel">
         <span class="chip chip-soon panel-chip">soon</span>
-        <h3>Claude connector</h3>
+        <h3>More skills for Claude</h3>
         <p>
-          The same server, listed in Claude's directory so it can be added in one click
-          instead of pasting an endpoint into settings.
-        </p>
-      </article>
-
-      <article class="panel">
-        <span class="chip chip-soon panel-chip">soon</span>
-        <h3>Skills for Claude</h3>
-        <p>
-          Drop-in skills that go past single lookups: audit a whole sending domain, read
-          placement history, and come back with an ordered fix rather than a table of
-          records.
+          The plugin above already ships one skill, which decides whether a mailbox is
+          worth fixing or past saving. These go further than single lookups: audit a
+          whole sending domain, read placement history, and come back with an ordered
+          fix rather than a table of records.
         </p>
         <ul class="list list-plain">
           <li>Audit every domain in a fleet in one pass</li>
@@ -183,38 +327,52 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
       </article>
     </div>
   </section>
-
-  <!-- ══ closing cta ══════════════════════════════════════════════ -->
-  <section class="cta">
-    <div class="cta-inner">
-      <h2>Built for the future of outbound</h2>
-      <p class="section-sub">
-        Monitoring is free for good, on any inbox provider. About five minutes to set up.
-      </p>
-      <a class="cta-btn" href="https://app.deliverabilitymonitor.com/">start free, no card <span aria-hidden="true">&gt;</span></a>
-    </div>
-  </section>
 </main>
 
-<footer class="site-foot">
-  <div class="site-foot-inner">
-    <span>Deliverability Monitor · Every mailbox checked and graded daily</span>
-    <nav class="site-foot-links" aria-label="Footer">
+<section class="end on-ink">
+  <div class="end-in">
+    <h2>Be the first to know</h2>
+    <div>
+      <p>Create your account, connect your sequencer, and see which mailboxes are slipping.</p>
+      <a class="btn btn-pri btn-lg" href="https://app.deliverabilitymonitor.com/#signup">Create your account</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <b>Deliverability Monitor</b>
+      <p>Built for the cold email community, on the data it shares. In closed beta.</p>
+    </div>
+    <nav aria-label="Product">
+      <b>Product</b>
       <a href="/what-we-monitor">What we monitor</a>
       <a href="/how-it-works">How it works</a>
       <a href="/ai-native">AI native</a>
       <a href="/api-docs">API</a>
-      <a href="/faq">FAQ</a>
-      <a href="/pulse">Cold Email Pulse</a>
       <a href="/preview">Preview</a>
+    </nav>
+    <nav aria-label="Reading">
+      <b>Reading</b>
+      <a href="/pulse">Cold Email Pulse</a>
+      <a href="/inbox-health-monitoring">Inbox health</a>
+      <a href="/blacklist-monitoring">Blacklists</a>
+      <a href="/spf-monitoring">SPF</a>
+      <a href="/dmarc-monitoring">DMARC</a>
+    </nav>
+    <nav aria-label="Company">
+      <b>Company</b>
+      <a href="/faq">Questions</a>
+      <a href="/join">Apply by form</a>
+      <a href="mailto:hello@deliverabilitymonitor.com">Contact</a>
       <a href="/terms">Terms</a>
       <a href="/privacy">Privacy</a>
-      <a href="https://burnedinbox.com" target="_blank" rel="noopener">Free tools</a>
-      <a href="mailto:hello@deliverabilitymonitor.com">Contact</a>
     </nav>
   </div>
 </footer>
 
-<script src="/assets/js/app.js?v=20261221" defer></script>
+<script src="/assets/js/app.js?v=20261224" defer></script>
+<script src="/assets/js/site.js?v=20261224" defer></script>
 </body>
 </html>
