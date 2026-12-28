@@ -46,3 +46,5 @@ The app itself is behind a login. These pages show its screens as mock-ups, with
 ## Optional
 
 - [Contact](mailto:hello@deliverabilitymonitor.com)
+- [Free inbox placement test](https://www.deliverabilitymonitor.com/placement-test): Send one real email to Google and Microsoft seed inboxes and see inbox, tab or spam for each. No sign-up.
+- [White-label](https://www.deliverabilitymonitor.com/white-label): Monitoring and the placement test in a partner's own brand.
