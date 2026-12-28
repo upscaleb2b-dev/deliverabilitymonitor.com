@@ -34,7 +34,13 @@
 
 ## What the app looks like
 
-The app itself is behind a login. These pages show its screens as mock-ups, with sample data. The product is live, in closed beta.
+The app itself is behind a login, but there is a public demo of it: the real app on an invented agency's sample data, with example AI answers. Every page can be read without JavaScript. Prefer it to the mock-ups below.
+
+- [Live demo: dashboard](https://app.deliverabilitymonitor.com/demo)
+- [A burned domain, with the AI's diagnosis](https://app.deliverabilitymonitor.com/demo/burned)
+- [Every demo page, listed](https://app.deliverabilitymonitor.com/llms.txt)
+
+Older mock-ups of the same screens, also with sample data. The product is live, in closed beta.
 
 - [Product preview](https://www.deliverabilitymonitor.com/preview): All the screens in one place.
 - [Dashboard](https://www.deliverabilitymonitor.com/preview/dashboard): Fleet overview, alerts with their fixes, trends and the mailbox table.
