@@ -3,21 +3,22 @@
 > Monitoring for cold-email sending infrastructure. Every mailbox is checked and
 > graded daily against its own reply-rate baseline, alongside blacklists, bounces and
 > authentication, so a dying inbox is caught on day one rather than three weeks
-> later. Monitoring is free; you pay only when Autopilot acts for you or you
-> white-label it. Built for agencies and outbound teams running Instantly,
-> Smartlead, Google Workspace, Microsoft 365 or plain SMTP.
+> later. In closed beta. Create an account at
+> https://app.deliverabilitymonitor.com/#signup, or apply by form at
+> https://www.deliverabilitymonitor.com/join. Monitoring is free. White label is priced separately, and Autopilot is coming soon. A tool for the
+> cold email community: it works with mailboxes from any provider, and the shared network data is
+> the valuable part. Built for agencies and outbound teams running Instantly, Smartlead, PlusVibe, EmailBison, lemlist or Salesforge.
 
 ## Use it from an AI assistant
 
 - [MCP server](https://www.deliverabilitymonitor.com/mcp): Remote MCP endpoint, streamable-http transport. Nothing to install and no API key. Six read-only tools: check_domain_auth, check_spf, check_dmarc, check_dkim, check_mx, check_blocklists. They report; they never send mail or change anything.
 - [AI native](https://www.deliverabilitymonitor.com/ai-native): How to add the connector to ChatGPT or Claude, and what the advisor can answer.
-- [Domain check API](https://www.deliverabilitymonitor.com/api/check?domain=example.com): GET endpoint returning a JSON grade (A–F) for one domain, with a per-mechanism verdict and detail. No authentication; rate limited to about 10 requests a minute per IP.
 - [API docs](https://www.deliverabilitymonitor.com/api-docs): The REST surface in full.
 
 ## What it checks
 
-- [What we monitor](https://www.deliverabilitymonitor.com/what-we-monitor): Inboxes, sending domains, SPF/DKIM/DMARC/MX, blacklists, inbox placement tests, Google Postmaster signals, bounces, spam reports and reply-rate trends.
-- [How it works](https://www.deliverabilitymonitor.com/how-it-works): Daily grading, reply-rate baselines per mailbox, and Autopilot — the rules that pause, re-warm, retest and reconnect a mailbox automatically.
+- [What we monitor](https://www.deliverabilitymonitor.com/what-we-monitor): Human reply rate per mailbox, bounces, SPF/DKIM/DMARC/MX changes, blocklists, domain expiry, lead-list bounces and inbox placement tests.
+- [How it works](https://www.deliverabilitymonitor.com/how-it-works): Daily grading, reply-rate baselines per mailbox, and one-click fixes from the alert. Autopilot, the rules that will pause, re-warm, retest and reconnect a mailbox automatically, is coming soon.
 
 ## Accuracy notes for anyone citing this
 
@@ -30,11 +31,20 @@
 - [FAQ](https://www.deliverabilitymonitor.com/faq): Pricing, data handling, what the score does and does not mean.
 - [Privacy](https://www.deliverabilitymonitor.com/privacy): What is stored and for how long. API keys are stored encrypted and never shown again; mailbox passwords are never requested.
 - [Terms](https://www.deliverabilitymonitor.com/terms)
-- [Product preview](https://www.deliverabilitymonitor.com/preview): Static screens of the app, for illustration.
+
+## What the app looks like
+
+The app itself is behind a login. These pages show its screens as mock-ups, with sample data. The product is live, in closed beta.
+
+- [Product preview](https://www.deliverabilitymonitor.com/preview): All the screens in one place.
+- [Dashboard](https://www.deliverabilitymonitor.com/preview/dashboard): Fleet overview, alerts with their fixes, trends and the mailbox table.
+- [Setup](https://www.deliverabilitymonitor.com/preview/onboarding): Connect a sequencer, bring your own AI, get the first report.
+- [Ask AI](https://www.deliverabilitymonitor.com/preview/ask-ai): The advisor explaining why a mailbox lost its replies.
+- [Autopilot](https://www.deliverabilitymonitor.com/preview/autopilot): Coming soon.
+- [Health panel](https://www.deliverabilitymonitor.com/preview/embed-panel) and [health strip](https://www.deliverabilitymonitor.com/preview/embed-strip): Widgets to embed in another product.
 
 ## Optional
 
 - [Contact](mailto:hello@deliverabilitymonitor.com)
 - [Free inbox placement test](https://www.deliverabilitymonitor.com/placement-test): Send one real email to Google and Microsoft seed inboxes and see inbox, tab or spam for each. No sign-up.
 - [White-label](https://www.deliverabilitymonitor.com/white-label): Monitoring and the placement test in a partner's own brand.
-- [BurnedInbox](https://burnedinbox.com): Related free tools from the same team.

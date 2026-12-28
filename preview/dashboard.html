@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Dashboard · Deliverability Monitor preview</title>
-<meta name="description" content="The main Deliverability Monitor view: inbox health, placement, domain and blacklist status at a glance." />
-<!-- These are design mock-ups of a product in closed beta, not content for
-     search. They stay out of the sitemap and out of the index. -->
-<meta name="robots" content="noindex, follow" />
+<title>Dashboard preview · Deliverability Monitor</title>
+<meta name="description" content="See the Deliverability Monitor dashboard: every mailbox and domain graded, with open alerts, reply-rate trends and the fix for each. Mock-up with sample data." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Dashboard preview · Deliverability Monitor" />
+<meta property="og:description" content="See the Deliverability Monitor dashboard: every mailbox and domain graded, with open alerts, reply-rate trends and the fix for each. Mock-up with sample data." />
 <link rel="canonical" href="https://www.deliverabilitymonitor.com/preview/dashboard" />
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" sizes="any" />
 <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
@@ -76,7 +76,7 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 /></noscript>
 <div style="background:#101828;color:#F6F7F9;font-family:Inter,system-ui,sans-serif;font-size:13px;line-height:1.5;padding:10px 20px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:center;text-align:center">
   <strong style="font-weight:600">Design preview</strong>
-  <span style="color:#98A2B3">Deliverability Monitor is in closed beta. This screen is a mock-up with illustrative data, not a working product.</span>
+  <span style="color:#98A2B3">The product is live, in closed beta. This screen is a mock-up with sample data.</span>
   <a href="/" style="color:#4ADE80;text-decoration:none;font-weight:600;white-space:nowrap">Back to the site &rsaquo;</a>
 </div>
 <div class="dc-canvas">
@@ -94,7 +94,6 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 <a href="#tests" style="padding: 10px 12px; border-radius: 8px; color: #344054; text-decoration: none">Placement tests</a>
 <a href="/preview/onboarding" style="padding: 10px 12px; border-radius: 8px; color: #344054; text-decoration: none">Connections</a>
 </nav>
-<span style="padding: 6px 10px; border-radius: 999px; background: #F2F4F7; color: #344054; font-size: 13px">Free plan</span>
 <a href="/preview/ask-ai" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; background: #1D4ED8; color: #FFFFFF; text-decoration: none; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"></path></svg>Ask AI</a>
 </div>
 </header>
@@ -106,7 +105,7 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 <p style="margin: 6px 0 0; color: #475467">Checked daily. Last check today at 06:00.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
-<span style="color: #475467">3 of 5 free placement tests left this month</span>
+<span style="color: #475467">3 of 5 placement tests left this month</span>
 <button type="button" style="padding: 10px 16px; border-radius: 8px; border: 1px solid #D0D5DD; background: #FFFFFF; color: #101828; font: inherit; font-weight: 600; cursor: pointer">Run placement test</button>
 </div>
 </div>
@@ -149,7 +148,7 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 <div style="padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; border-bottom: 1px solid #E4E7EC">
 <span style="padding: 4px 10px; border-radius: 999px; background: #FFF4E5; color: #93370D; font-weight: 600; font-size: 13px">At risk</span>
 <div style="flex: 1 1 380px; min-width: 0">
-<div style="font-weight: 600">jake@getacme-mail.com: reply rate fell from its 1.2% baseline to 0.6%</div>
+<div style="font-weight: 600">jake@getacme.example: reply rate fell from its 1.2% baseline to 0.6%</div>
 <div style="color: #475467; margin-top: 2px">Over the last 7 days on 210 sends. Bounces normal, no blacklist hits.</div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -161,18 +160,18 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 <div style="padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; border-bottom: 1px solid #E4E7EC">
 <span style="padding: 4px 10px; border-radius: 999px; background: #FEE4E2; color: #B42318; font-weight: 600; font-size: 13px">Burned</span>
 <div style="flex: 1 1 380px; min-width: 0">
-<div style="font-weight: 600">acmeoutreach.co is listed on a major blacklist</div>
+<div style="font-weight: 600">acmeoutreach.example is listed on a major blacklist</div>
 <div style="color: #475467; margin-top: 2px">3 mailboxes on this domain, used in 2 campaigns. Bounces up since Tuesday.</div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
-<button type="button" style="padding: 10px 14px; border-radius: 8px; border: none; background: #1D4ED8; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Replace 3 mailboxes</button>
+<button type="button" style="padding: 10px 14px; border-radius: 8px; border: none; background: #1D4ED8; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Pause 3 mailboxes</button>
 <a href="/preview/ask-ai" style="padding: 10px 14px; border-radius: 8px; border: 1px solid #D0D5DD; color: #101828; text-decoration: none; font-weight: 500">Ask AI</a>
 </div>
 </div>
 <div style="padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
 <span style="padding: 4px 10px; border-radius: 999px; background: #FFF4E5; color: #93370D; font-weight: 600; font-size: 13px">At risk</span>
 <div style="flex: 1 1 380px; min-width: 0">
-<div style="font-weight: 600">sara@tryacme.io disconnected from Instantly</div>
+<div style="font-weight: 600">sara@tryacme.example disconnected from Instantly</div>
 <div style="color: #475467; margin-top: 2px">2 hours ago. Not sending in 1 campaign.</div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -223,12 +222,12 @@ src="https://www.facebook.com/tr?id=1825568108268829&ev=PageView&noscript=1"
 <th scope="col" style="width: 15%; color: #475467; font-weight: 500; background: #F9FAFB">Fix</th>
 </tr></thead>
 <tbody>
-<tr><th scope="row" style="font-weight: 500">jake@acmeoutreach.co</th><td>21</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #FEE4E2; color: #B42318; font-weight: 600; font-size: 12px">Burned</span></td><td>Google</td><td>SaaS founders Q1</td><td>Acme Corp</td><td>0.1%</td><td><a href="#">Replace</a></td></tr>
-<tr><th scope="row" style="font-weight: 500">jake@getacme-mail.com</th><td>58</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #FFF4E5; color: #93370D; font-weight: 600; font-size: 12px">At risk</span></td><td>Google</td><td>SaaS founders Q1</td><td>Acme Corp</td><td>0.6%</td><td><a href="/preview/autopilot">Pause and re-warm</a></td></tr>
-<tr><th scope="row" style="font-weight: 500">sara@tryacme.io</th><td>64</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #FFF4E5; color: #93370D; font-weight: 600; font-size: 12px">At risk</span></td><td>Microsoft 365</td><td>Agency owners US</td><td>Northwind</td><td>0.9%</td><td><a href="#">Reconnect</a></td></tr>
-<tr><th scope="row" style="font-weight: 500">mia@acmehq-mail.com</th><td>74</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #F2F4F7; color: #344054; font-weight: 600; font-size: 12px">Watch</span></td><td>Azure</td><td>Agency owners US</td><td>Northwind</td><td>1.0%</td><td><a href="#">Run placement test</a></td></tr>
-<tr><th scope="row" style="font-weight: 500">leo@getnorthwind.io</th><td>91</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #E7F6EC; color: #067647; font-weight: 600; font-size: 12px">Healthy</span></td><td>Google</td><td>Agency owners US</td><td>Northwind</td><td>1.4%</td><td style="color: #475467">None needed</td></tr>
-<tr><th scope="row" style="font-weight: 500">ana@trynorthwind.co</th><td>94</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #E7F6EC; color: #067647; font-weight: 600; font-size: 12px">Healthy</span></td><td>Azure</td><td>SaaS founders Q1</td><td>Acme Corp</td><td>1.6%</td><td style="color: #475467">None needed</td></tr>
+<tr><th scope="row" style="font-weight: 500">jake@acmeoutreach.example</th><td>21</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #FEE4E2; color: #B42318; font-weight: 600; font-size: 12px">Burned</span></td><td>Google</td><td>SaaS founders Q1</td><td>Acme Corp</td><td>0.1%</td><td><a href="#">Pause</a></td></tr>
+<tr><th scope="row" style="font-weight: 500">jake@getacme.example</th><td>58</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #FFF4E5; color: #93370D; font-weight: 600; font-size: 12px">At risk</span></td><td>Google</td><td>SaaS founders Q1</td><td>Acme Corp</td><td>0.6%</td><td><a href="/preview/autopilot">Pause and re-warm</a></td></tr>
+<tr><th scope="row" style="font-weight: 500">sara@tryacme.example</th><td>64</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #FFF4E5; color: #93370D; font-weight: 600; font-size: 12px">At risk</span></td><td>Microsoft 365</td><td>Agency owners US</td><td>Northwind</td><td>0.9%</td><td><a href="#">Reconnect</a></td></tr>
+<tr><th scope="row" style="font-weight: 500">mia@acmehq.example</th><td>74</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #F2F4F7; color: #344054; font-weight: 600; font-size: 12px">Watch</span></td><td>Azure</td><td>Agency owners US</td><td>Northwind</td><td>1.0%</td><td><a href="#">Run placement test</a></td></tr>
+<tr><th scope="row" style="font-weight: 500">leo@getnorthwind.example</th><td>91</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #E7F6EC; color: #067647; font-weight: 600; font-size: 12px">Healthy</span></td><td>Google</td><td>Agency owners US</td><td>Northwind</td><td>1.4%</td><td style="color: #475467">None needed</td></tr>
+<tr><th scope="row" style="font-weight: 500">ana@trynorthwind.example</th><td>94</td><td><span style="padding: 3px 8px; border-radius: 999px; background: #E7F6EC; color: #067647; font-weight: 600; font-size: 12px">Healthy</span></td><td>Azure</td><td>SaaS founders Q1</td><td>Acme Corp</td><td>1.6%</td><td style="color: #475467">None needed</td></tr>
 </tbody>
 </table>
 </div>

@@ -102,7 +102,7 @@ currently claims none of these rather than inventing them.
 | What | Where |
 | --- | --- |
 | `robots.txt` | Allows everything, disallows `/api/`, points to the sitemap |
-| `sitemap.xml` | All seven pages with `lastmod`, `changefreq`, `priority` |
+| `sitemap.xml` | Every indexed page with `lastmod`, `changefreq`, `priority` |
 | Canonicals | `www` absolute URL per page; apex 308-redirects to `www` |
 | Titles / descriptions | Unique per page, titles ≤60 chars, descriptions ≤160 |
 | Open Graph / Twitter | `summary_large_image` + `/assets/og.png` (1200×630) |
